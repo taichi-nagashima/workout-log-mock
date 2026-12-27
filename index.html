@@ -8128,6 +8128,104 @@ html[data-theme="ios"] .bold-weight.swipeb-cardio #plateCalcBtn { display: none;
     html[data-theme="ios"] .swipeb-hint, html[data-theme="ios"] .swipeb-prevchip,
     html[data-theme="ios"] .input-display { transition: none !important; }
 }
+
+/* ============================================================
+   CRAFT V3 (2026-12-27) — 4投稿+リンク先原則の適用
+   Apple HIG主軸トークン / impeccable自己批評 / emil motion /
+   no-slop-ui（装飾・絵文字・任意着色の除去）。仕様は DESIGN.md。
+   iOSテーマのみ。senior・他テーマ不変。
+   ============================================================ */
+html[data-theme="ios"]{
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-7:32px;
+  --r-s:12px;--r-m:16px;--r-l:20px;
+  --ease-spring:cubic-bezier(.32,.72,0,1);--dur:240ms;
+  --label-2:#6C6C70;--sep:rgba(60,60,67,.12);
+}
+@media (prefers-color-scheme:dark){html[data-theme="ios"]{--label-2:#98989F;--sep:rgba(84,84,88,.36)}}
+
+/* モーション統一: overshoot廃止・soft settle・240ms上限（emil） */
+html[data-theme="ios"] .nav-item svg,
+html[data-theme="ios"] .toast,
+html[data-theme="ios"] .mock-tab-enter{transition-timing-function:var(--ease-spring)!important;animation-timing-function:var(--ease-spring)!important}
+html[data-theme="ios"] .mock-tab-enter{animation-duration:var(--dur)!important}
+html[data-theme="ios"] .nav-item.active svg{transform:none}
+html[data-theme="ios"] button{transition:transform 120ms var(--ease-spring),background-color 160ms ease,color 160ms ease}
+html[data-theme="ios"] button:active{transform:scale(.97)}
+html[data-theme="ios"] :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ヘッダー: 計器らしく静かに */
+html[data-theme="ios"] .header-title{font-size:17px;font-weight:700;letter-spacing:-.01em}
+html[data-theme="ios"] header .sound-test-btn,html[data-theme="ios"] header button{min-height:44px;border-radius:999px}
+
+/* ヒーロー: 統計にヘアライン区切り、数字は白のみ */
+html[data-theme="ios"] .bold-hero-stats{gap:0}
+html[data-theme="ios"] .bold-hero-stat{padding-right:var(--sp-4);margin-right:var(--sp-4);border-right:1px solid rgba(255,255,255,.16)}
+html[data-theme="ios"] .bold-hero-stat:last-child{border-right:none;padding-right:0;margin-right:0}
+html[data-theme="ios"] .bold-hero-date{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+/* カテゴリ: 選択は黒（青は主要操作専用） */
+html[data-theme="ios"] .cat-btn{border-radius:999px;min-height:44px;padding:0 var(--sp-4);font-size:15px;font-weight:600}
+html[data-theme="ios"] .cat-btn.active{background:#000!important;color:#FFF!important}
+@media (prefers-color-scheme:dark){html[data-theme="ios"] .cat-btn.active{background:#FFF!important;color:#000!important}}
+
+/* 種目カード: 前回バーを静かな行に */
+html[data-theme="ios"] .bold-exercise .prev-info-bar{background:transparent!important;padding:var(--sp-2) 0 0!important;color:var(--label-2);font-size:13px;border-top:1px solid var(--sep);border-radius:0}
+
+/* 重量|回数: 2枚のカードでなく1枚のコンソール。基線・高さ統一、余白圧縮 */
+html[data-theme="ios"] #tab-workout{gap:var(--sp-3)}
+html[data-theme="ios"] .bold-weight{border-radius:var(--r-l) 0 0 var(--r-l);border-right:none;margin-right:-12px;padding:var(--sp-4)}
+html[data-theme="ios"] .bold-reps{border-radius:0 var(--r-l) var(--r-l) 0;border-left:1px solid var(--sep);padding:var(--sp-4)}
+html[data-theme="ios"] .bold-weight .section-label,html[data-theme="ios"] .bold-reps .section-label{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--label-2)}
+html[data-theme="ios"] .bold-weight .input-display,html[data-theme="ios"] .bold-reps .input-display{min-height:64px;display:flex;align-items:baseline;justify-content:center;padding:var(--sp-2) 0;font-variant-numeric:tabular-nums}
+html[data-theme="ios"] #plateCalcBtn{background:transparent!important;color:var(--accent);font-size:13px;font-weight:600;min-height:44px;margin-top:0}
+
+/* 記録バー: 1行で収める、主要操作だけ青 */
+html[data-theme="ios"] .record-action-row{padding:var(--sp-2);border-radius:var(--r-l)}
+html[data-theme="ios"] .record-exec-btn{font-size:15px;font-weight:700;white-space:nowrap;padding:var(--sp-4) var(--sp-3);border-radius:var(--r-m);min-height:56px}
+html[data-theme="ios"] .record-skip-btn{border-radius:var(--r-m);min-height:56px}
+
+/* 統計: 無彩色・単位小型・1行（任意着色の除去） */
+html[data-theme="ios"] .stat-card{padding:var(--sp-4)}
+html[data-theme="ios"] .stat-value{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--text-main)!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+html[data-theme="ios"] .stat-label,html[data-theme="ios"] .stat-card .section-label{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--label-2)}
+
+/* カレンダー: 凡例は小さく、選択はリング */
+html[data-theme="ios"] .cal-legend,html[data-theme="ios"] #tab-calendar .legend{font-size:11px;color:var(--label-2)}
+html[data-theme="ios"] .cal-date.selected{box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* 種目マスター: 行圧縮・メタ1行・重複リンク除去（DOMは残す） */
+html[data-theme="ios"] .exercise-row{padding:var(--sp-3) var(--sp-4);min-height:56px}
+html[data-theme="ios"] .exercise-info h4{font-size:15px;font-weight:600}
+html[data-theme="ios"] .exercise-meta{font-size:12px;color:var(--label-2);flex-wrap:nowrap;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme="ios"] .exercise-meta a{display:none}
+html[data-theme="ios"] #tab-master .search-row input{border-radius:var(--r-s);min-height:44px;font-size:16px}
+html[data-theme="ios"] #tab-master .search-row button{border-radius:var(--r-s);min-height:44px}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-theme="ios"] *,html[data-theme="ios"] *::before,html[data-theme="ios"] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+html[data-theme="ios"] .bold-reps .swipeb-hint{display:none}
+html[data-theme="ios"] .bold-reps .input-display{margin-top:34px}
+html[data-theme="ios"] .bold-reps .swipeb-hint{display:none}
+html[data-theme="ios"] .bold-reps .input-display{margin-top:34px}
+/* Antigravityレビュー修正 */
+html[data-theme="ios"] .exercise-meta>span:nth-last-child(-n+2){display:none}
+html[data-theme="ios"] .record-exec-btn{white-space:normal;font-size:14px;line-height:1.35}
+html[data-theme="ios"] .stat-value{font-size:clamp(24px,7.5vw,32px)}
+html[data-theme="ios"] #tab-workout>.bold-weight,html[data-theme="ios"] #tab-workout>.bold-reps{width:50%}
+html[data-theme="ios"] .bold-weight{margin-right:0}
+html[data-theme="ios"] .bold-reps .input-display{margin-top:22px}
+html[data-theme="ios"] header .sound-test-btn,html[data-theme="ios"] header button{min-height:36px;min-width:44px}
+html[data-theme="ios"] .sound-test-btn[title="アラーム音のテスト再生"]::before{content:"音確認";font-size:13px;font-weight:600}
+html[data-theme="ios"] .bold-weight .input-display,html[data-theme="ios"] .bold-reps .input-display{padding-left:24px;padding-right:24px}
+html[data-theme="ios"] #plateCalcBtn{color:var(--mock-accent-text)}
+html[data-theme="ios"] .cal-date.selected{box-shadow:none}
+html[data-theme="ios"] .mock-tab-enter{animation-duration:160ms!important}
+html[data-theme="ios"] .bold-hero-stat{padding-right:8px;margin-right:8px}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme="ios"] *,html[data-theme="ios"] *::before,html[data-theme="ios"] *::after{animation:none!important;transition:none!important}
+  html[data-theme="ios"] button:active{transform:none}
+}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -8779,6 +8877,34 @@ html[data-theme="ios"] .bold-weight.swipeb-cardio #plateCalcBtn { display: none;
     }
     setup(wArea, 'weight');
     setup(rArea, 'reps');
+})();
+
+/* CRAFT V3 JS: iOSテーマ時のみ絵文字アイコンと冗長ラベルを除去。
+   機能記号(★✕✓)は対象外。他テーマでは原文復元（senior不変）。 */
+(function(){
+  var EMOJI=/[\u{1F000}-\u{1FAFF}\uFE0F]/gu;
+  var saved=new WeakMap(), timer=null;
+  function isIos(){return document.documentElement.getAttribute('data-theme')==='ios';}
+  function clean(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){
+      var p=n.parentElement; if(!p||p.closest('script,style,textarea,#howtoModal,#diagResult'))continue;
+      var t=n.nodeValue; if(!t)continue;
+      if(!/[\u{1F000}-\u{1FAFF}]|\(WEIGHT\)|\(REPS\)|\(TIME\)/u.test(t))continue;
+      var c=t.replace(EMOJI,'').replace(/^\s+/,'')
+        .replace('重量 (WEIGHT)','重量').replace('回数 (REPS)','回数').replace('時間 (TIME)','時間');
+      if(c!==t){ if(!saved.has(n))saved.set(n,t); n.nodeValue=c; }
+    }
+  }
+  function restore(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){ if(saved.has(n)){n.nodeValue=saved.get(n);saved.delete(n);} }
+  }
+  function apply(){ if(isIos())clean(document.body); else restore(document.body); }
+  function schedule(){ if(!isIos()&&saved.size===0)return; clearTimeout(timer); timer=setTimeout(apply,30); }
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+  apply();
 })();
     </script>
 </body>
