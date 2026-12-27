@@ -8242,6 +8242,114 @@ html:not([data-theme="senior"]) .nav-bar{
 @media (max-width:400px){
   html:not([data-theme="senior"]) .nav-bar{left:12px;right:12px;max-width:calc(100vw - 24px)}
 }
+
+/* ============================================================
+   AUDIT FIX (2026-12-27) — 完成監査で見つけた崩れ・不整合の修正
+   iOSテーマのみ。senior・他テーマ不変。仕様は DESIGN.md。
+   ============================================================ */
+/* 1) 375px種目検索行: 入力が縮まず「＋種目追加」が画面外へ切れていた */
+html[data-theme="ios"] #tab-master .search-row{display:flex;gap:8px;box-sizing:border-box}
+html[data-theme="ios"] #tab-master .search-row input{flex:1 1 auto;min-width:0;width:auto}
+html[data-theme="ios"] #tab-master .add-ex-btn{flex:0 0 auto;white-space:nowrap;padding:0 12px}
+
+/* 2) フローティングタイマー: 巨大ピルがヒーロー/検索を覆っていた→1行コンパクト */
+html[data-theme="ios"] .floating-timer-bar{
+  left:12px;right:12px;transform:none;width:auto;box-sizing:border-box;
+  top:calc(70px + env(safe-area-inset-top));
+  border-radius:20px;padding:8px 12px;
+  display:none;align-items:center;justify-content:space-between;gap:8px}
+html[data-theme="ios"] .floating-timer-bar.show,
+html[data-theme="ios"] .floating-timer-bar.active{display:flex}
+html[data-theme="ios"] .ft-left{font-size:15px;font-weight:600;white-space:nowrap;display:flex;align-items:baseline;gap:6px}
+html[data-theme="ios"] #floatingTimeLeft{font-size:17px!important;font-variant-numeric:tabular-nums}
+html[data-theme="ios"] .ft-controls{display:flex;gap:8px}
+html[data-theme="ios"] .ft-btn{min-height:44px;padding:0 12px;font-size:13px}
+
+/* 3) トースト: ヘッダーを覆っていた→タブバー上へ */
+html[data-theme="ios"] .toast{
+  top:auto;bottom:calc(96px + env(safe-area-inset-bottom));
+  max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;
+  transform:translateX(-50%) translateY(24px);opacity:0;pointer-events:none}
+html[data-theme="ios"] .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* 4) タップ領域44px（DESIGN仕様）: ヘッダー/小ボタン/閉じる/チップ */
+html[data-theme="ios"] header .sound-test-btn,
+html[data-theme="ios"] header button{min-height:44px}
+html[data-theme="ios"] .action-icon-btn{min-height:44px;padding-top:0;padding-bottom:0}
+html[data-theme="ios"] .close-modal{width:44px;height:44px;min-width:44px;border-radius:999px;flex:0 0 auto}
+html[data-theme="ios"] .pref-chip{min-height:44px}
+html[data-theme="ios"] .detail-toggle-btn{min-height:44px}
+html[data-theme="ios"] .unit-toggle button{min-height:36px;min-width:44px}
+/* ヘッダーが高くなった分、検索stickyの位置を合わせる */
+html[data-theme="ios"] #tab-master .search-row{top:calc(70px + env(safe-area-inset-top))}
+
+/* 5) 重量|回数コンソール: 高さ240pxの空洞を圧縮（基線は維持） */
+html[data-theme="ios"] .bold-weight,html[data-theme="ios"] .bold-reps{padding:12px 16px}
+html[data-theme="ios"] .bold-weight .input-group,html[data-theme="ios"] .bold-reps .input-group{gap:4px}
+html[data-theme="ios"] .bold-weight .input-display,html[data-theme="ios"] .bold-reps .input-display{min-height:56px;padding-top:4px;padding-bottom:4px}
+html[data-theme="ios"] .bold-reps .input-display{margin-top:14px}
+html[data-theme="ios"] .swipeb-hint{font-size:11px;line-height:1.4}
+
+/* 6) 記録ボタン: 2行折れ→即記録を細くし1行に収める */
+html[data-theme="ios"] .record-exec-btn{flex:1 1 auto;min-width:0;padding:12px 8px;font-size:14px;white-space:nowrap}
+html[data-theme="ios"] .record-skip-btn{flex:0 0 84px;padding:12px 4px}
+html[data-theme="ios"] .rb-chunk{white-space:nowrap}
+
+/* 7) 開始シートバー: 黒い巨大2行→1行56px */
+html[data-theme="ios"] #startSheetBtn{
+  min-height:56px;padding:12px 16px;font-size:15px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:20px}
+
+/* 8) 統計・PRの任意着色を除去、単位はJSで小型化（.stat-unit） */
+html[data-theme="ios"] #modalPrWeight{color:var(--text-main)!important}
+html[data-theme="ios"] .pr-badge{background:color-mix(in srgb,#34C759 16%,transparent);color:#248A3D}
+@media (prefers-color-scheme:dark){html[data-theme="ios"] .pr-badge{color:#30D158}}
+html[data-theme="ios"] .stat-unit{font-size:.45em;font-weight:700;color:var(--label-2);margin-left:2px}
+
+/* 9) ピッカー行: 「今日実施」が語中で折れていた */
+html[data-theme="ios"] #exercisePickerList .exercise-row{display:flex;align-items:center;gap:8px;text-align:left}
+html[data-theme="ios"] #exercisePickerList .exercise-row>span:first-child{flex:1 1 auto;min-width:0}
+html[data-theme="ios"] #exercisePickerList .exercise-row>span:not(:first-child){flex:0 0 auto;white-space:nowrap}
+
+/* 10) ヒーローリング: ラベル無しの内側青リング（セット数/12）は誤読を招くため消す */
+html[data-theme="ios"] .bold-ring .prog2{display:none}
+
+/* 11) チャート切替: 選択状態を黒ピルで明示（青同士で判別不能だった） */
+html[data-theme="ios"] #btnChartWeight.accent,html[data-theme="ios"] #btnChart1RM.accent{
+  background:#000!important;color:#FFF!important}
+@media (prefers-color-scheme:dark){
+  html[data-theme="ios"] #btnChartWeight.accent,html[data-theme="ios"] #btnChart1RM.accent{
+    background:#FFF!important;color:#000!important}}
+
+/* 12) テーマ説明の不自然な折れを緩和 */
+html[data-theme="ios"] .theme-opt .tdesc{text-wrap:pretty}
+/* 監査再計測の追加修正: 375px開始シート省略・日付バッジ/編集のタップ領域 */
+@media (max-width:400px){html[data-theme="ios"] #startSheetBtn{font-size:14px}}
+html[data-theme="ios"] .date-badge{min-height:44px;display:flex;align-items:center}
+html[data-theme="ios"] .action-icon-btn{min-width:44px}
+html[data-theme="ios"] .record-exec-btn{font-size:clamp(11.5px,3.2vw,14px);letter-spacing:-.02em;overflow:hidden}
+html[data-theme="ios"] .record-skip-btn{flex-basis:76px}
+
+/* AUDIT FIX R2: Antigravity最終監査 Critical/High 対応 */
+html[data-theme="ios"] .cal-date.selected{color:#FFF!important}
+@media (prefers-color-scheme:dark){html[data-theme="ios"] .cal-date.selected{background:#FFF!important;color:#000!important}}
+html[data-theme="ios"] #summaryModal .modal-content{background:var(--card-bg)!important;border:1px solid var(--border)!important;color:var(--text-main)}
+html[data-theme="ios"] #summaryModal h3{color:var(--text-main)!important}
+html[data-theme="ios"] #summaryCardContent{color:var(--text-main)}
+html[data-theme="ios"] .close-btn{width:44px;height:44px;min-width:44px;border-radius:999px;background:var(--mock-fill);border:none;color:var(--text-sub);font-size:17px;flex:0 0 auto}
+html[data-theme="ios"] body.has-floating-timer #tab-master .search-row{top:calc(138px + env(safe-area-inset-top))}
+html[data-theme="ios"] #recommendBody button{white-space:normal!important;max-width:100%;box-sizing:border-box;text-align:left}
+html[data-theme="ios"] .routine-item-row input[type="number"]{padding:8px 4px!important;text-align:center;min-height:44px;box-sizing:border-box}
+html[data-theme="ios"] .search-input{padding-left:16px}
+html[data-theme="ios"] .bold-reps .input-display{margin-top:20px}
+html[data-theme="ios"] .rpe-chip,html[data-theme="ios"] .sug-pill,html[data-theme="ios"] .timer-btn{min-height:44px}
+html[data-theme="ios"] #plateTarget{min-height:44px}
+html[data-theme="ios"] .mock-check-fx circle{animation-duration:240ms!important;animation-timing-function:cubic-bezier(.32,.72,0,1)!important}
+html[data-theme="ios"] .toast{transition-duration:240ms!important}
+html[data-theme="ios"] .modal.open .modal-content{animation-duration:240ms!important;transition-duration:240ms!important}
+html[data-theme="ios"] .bold-ring .prog{transition-duration:240ms!important}
+html[data-theme="ios"] .bold-ring .track:nth-of-type(3){display:none}
+html[data-theme="ios"] .record-exec-btn{font-size:15px}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -8920,6 +9028,97 @@ html:not([data-theme="senior"]) .nav-bar{
   function schedule(){ if(!isIos()&&saved.size===0)return; clearTimeout(timer); timer=setTimeout(apply,30); }
   new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+  apply();
+})();
+
+/* AUDIT FIX JS (2026-12-27): iOSテーマのみ。
+   1) Craft V3の絵文字除去が漏らしたBMP記号(⚡⏱⚙🏆等)とplaceholder内絵文字を除去
+   2) 統計数字の単位(kg/日)を小型化（DESIGN: 単位は数字の0.45倍）
+   3) フォームガイド外部画像が読めない時の壊れたアイコン+巨大altを隠す
+   他テーマでは原文復元（senior不変）。 */
+(function(){
+  var EMOJI=/[\u{1F000}-\u{1FAFF}\uFE0F⚡⏱⚙🏁🏆🔍✨⚖✏⚠📋📥]/gu;
+  var saved=new WeakMap(), savedPh=new WeakMap(), timer=null;
+  function isIos(){return document.documentElement.getAttribute('data-theme')==='ios';}
+  function clean(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){
+      var p=n.parentElement; if(!p||p.closest('script,style,textarea,#howtoModal,#diagResult'))continue;
+      var t=n.nodeValue; if(!t||!EMOJI.test(t))continue; EMOJI.lastIndex=0;
+      var c=t.replace(EMOJI,'').replace(/^\s+/,'');
+      if(c!==t){ if(!saved.has(n))saved.set(n,t); n.nodeValue=c; }
+    }
+    document.querySelectorAll('input[placeholder]').forEach(function(el){
+      var t=el.getAttribute('placeholder'); if(!t||!EMOJI.test(t))return; EMOJI.lastIndex=0;
+      if(!savedPh.has(el))savedPh.set(el,t);
+      el.setAttribute('placeholder',t.replace(EMOJI,'').replace(/^\s+/,''));
+    });
+    /* 統計単位の小型化: "14,213 kg" / "11日" / "40kg" */
+    ['statVolume','statDays','modalPrWeight','modal1rm'].forEach(function(id){
+      var el=document.getElementById(id); if(!el||el.querySelector('.stat-unit'))return;
+      var m=(el.textContent||'').trim().match(/^([\d,]+(?:\.\d+)?)\s*(kg|lb|日|回)$/);
+      if(m) el.innerHTML=m[1]+'<span class="stat-unit">'+m[2]+'</span>';
+    });
+  }
+  function restore(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){ if(saved.has(n)){n.nodeValue=saved.get(n);saved.delete(n);} }
+    document.querySelectorAll('input[placeholder]').forEach(function(el){
+      if(savedPh.has(el)){el.setAttribute('placeholder',savedPh.get(el));savedPh.delete(el);}
+    });
+    document.querySelectorAll('.stat-unit').forEach(function(s){
+      s.replaceWith(document.createTextNode(s.textContent));
+    });
+  }
+  function apply(){ if(isIos())clean(); else restore(); }
+  function schedule(){ clearTimeout(timer); timer=setTimeout(apply,30); }
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(function(muts){
+    /* 自分の単位ラップで無限ループしないよう、stat-unit追加だけの変化は無視 */
+    var relevant=muts.some(function(m){
+      return ![...m.addedNodes].every(function(x){return x.nodeType===1&&x.classList&&x.classList.contains('stat-unit');});
+    });
+    if(relevant) schedule();
+  }).observe(document.body,{childList:true,subtree:true});
+  /* 壊れたフォームガイド画像を隠す（iOSのみ・他テーマは従来表示） */
+  document.addEventListener('error',function(e){
+    var t=e.target;
+    if(isIos()&&t&&t.tagName==='IMG'&&t.closest('#exGuideBody,#exGuideCard')) t.style.display='none';
+  },true);
+  apply();
+})();
+/* AUDIT FIX R2 JS: 記録ボタン短縮(120s/2桁セットでも1行)・画像wrap非表示と復元 */
+(function(){
+  function isIos(){return document.documentElement.getAttribute('data-theme')==='ios';}
+  var timer=null;
+  function apply(){
+    var el=document.getElementById('recordBtnText'); if(!el)return;
+    var m=(el.textContent||'').match(/第\s*(\d+)\s*セットを記録\s*&\s*(\d+)秒タイマー開始/);
+    if(isIos()&&m){
+      var short='第'+m[1]+'セット記録・'+m[2]+'s';
+      if(el.textContent!==short) el.textContent=short;
+    }else if(!isIos()){
+      var m2=(el.textContent||'').match(/第(\d+)セット記録・(\d+)s/);
+      if(m2) el.innerHTML='<span class="rb-chunk">第 '+m2[1]+' セットを記録 &</span> <span class="rb-chunk">'+m2[2]+'秒タイマー開始</span>';
+    }
+    if(!isIos()){
+      document.querySelectorAll('[data-audit-hidden]').forEach(function(x){
+        x.style.display=''; x.removeAttribute('data-audit-hidden');
+      });
+    }
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(apply,30);}
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true});
+  document.addEventListener('error',function(e){
+    var t=e.target;
+    if(isIos()&&t&&t.tagName==='IMG'){
+      var wrap=t.closest('.ex-anim-wrap');
+      if(wrap&&!wrap.hasAttribute('data-audit-hidden')){
+        wrap.setAttribute('data-audit-hidden','1'); wrap.style.display='none';
+      }
+    }
+  },true);
   apply();
 })();
     </script>
