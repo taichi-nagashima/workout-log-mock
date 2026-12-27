@@ -8488,7 +8488,7 @@ html[data-theme="ios"] .bold-weight.swipeb-cardio #plateCalcBtn { display: none;
 
 
 /* 案B: 巨大数字スワイプ調整（iOSテーマのみ。senior/他テーマは従来操作のまま）
-   - 左右ドラッグ: 距離に応じて加速。刻み 重量2.5kg(5lb)/回数1
+   - 左右ドラッグ: 距離に応じて加速。刻み 重量1kg(2lb)/回数1（長押し・矢印キーも同刻み）
    - 長押し: 左半分=− / 右半分=＋、押し続けで加速
    - タップ: 直接入力（数値キーボード）
    - 前回チップ1つだけ残す。既存 adjustWeight/adjustReps 経由で記録フロー不変 */
@@ -8666,12 +8666,10 @@ html[data-theme="ios"] .bold-weight.swipeb-cardio #plateCalcBtn { display: none;
             if (kind === 'reps') return 1;
             var cardio = (typeof currentExerciseIsCardio === 'function') && currentExerciseIsCardio();
             if (cardio) return 0.5;
-            return (typeof isLbUnit === 'function' && isLbUnit()) ? 5 : 2.5;
+            return (typeof isLbUnit === 'function' && isLbUnit()) ? 2 : 1;
         }
         function fineValue() {
-            if (kind === 'reps') return 1;
-            var cardio = (typeof currentExerciseIsCardio === 'function') && currentExerciseIsCardio();
-            return cardio ? 0.5 : 1; /* 長押しは1kg/1lb刻みで微調整到達可能に */
+            return stepValue(); /* 長押しもドラッグと同刻み（1kg/2lb/回数1/有酸素0.5）で統一 */
         }
         function applySteps(n, fine, discrete) {
             if (!n) return;
@@ -8736,9 +8734,11 @@ html[data-theme="ios"] .bold-weight.swipeb-cardio #plateCalcBtn { display: none;
             area.classList.add('swipeb-active');
             area.classList.toggle('swipeb-dir-l', dx < -4);
             area.classList.toggle('swipeb-dir-r', dx > 4);
-            /* 距離で加速: 基本14px/刻み + 二次項 */
+            /* 距離で加速: 重量は1kg刻みなので10px/刻み+強い二次項（28px≈+3kg、150px≈+22kg）、回数は従来14px/刻み */
             var a = Math.abs(dx);
-            var target = Math.sign(dx) * Math.floor(a / 14 + Math.pow(a / 75, 2));
+            var pxPer = kind === 'weight' ? 10 : 14;
+            var accel = kind === 'weight' ? 55 : 75;
+            var target = Math.sign(dx) * Math.floor(a / pxPer + Math.pow(a / accel, 2));
             if (target !== st.applied) {
                 /* 基準値からの目標値で計算し、下限クランプ後の折り返しワープを防ぐ */
                 var cardio2 = (typeof currentExerciseIsCardio === 'function') && currentExerciseIsCardio();
