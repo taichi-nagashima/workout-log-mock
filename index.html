@@ -7793,6 +7793,239 @@ html:not([data-theme="senior"]) .mock-tab-enter { animation: mockTabEnter 0.16s 
 /* 軽微: アクセント文字のコントラスト寄せ */
 html[data-theme="ios"] .cal-date.today-mark { color: var(--mock-accent-text); border-color: var(--mock-accent-text); }
 html[data-theme="ios"] #floatingTimeLeft { color: var(--mock-accent-text) !important; }
+
+/* ============================================================
+   BOLD V2 (2026-12-27) — 画面構成・情報設計の作り直し
+   ユーザー評価「そんなに変わってなくない？機能に対するデザインも
+   変えちゃっていいよ」への回答。iOSテーマのみ。senior/他テーマ不変。
+   Before: カテゴリ→おすすめ→ルーティン→種目→重量(縦)→回数(縦)→記録
+   After : 今日ヒーロー(リング/セット/負荷) → 種目 → 重量|回数 横並び
+           巨大コンソール → 下部固定記録バー → 今日の記録 → ルーティン等
+   ============================================================ */
+html[data-theme="ios"] .container { padding: 8px 16px 8px; }
+html[data-theme="ios"] header { border-bottom: none; background: color-mix(in srgb, var(--bg-color) 78%, transparent); }
+html[data-theme="ios"] .header-title { font-size: 1rem; }
+html[data-theme="ios"] .sound-test-btn[title="アラーム音のテスト再生"] { font-size: 0; padding: 6px 10px; }
+html[data-theme="ios"] .sound-test-btn[title="アラーム音のテスト再生"]::before { content: "🔊"; font-size: 0.875rem; }
+
+/* --- 記録タブを flex 化して順序そのものを組み替える --- */
+html[data-theme="ios"] #tab-workout.active { display: flex; flex-wrap: wrap; gap: 12px; }
+html[data-theme="ios"] #tab-workout > * { width: 100%; margin-bottom: 0; }
+html[data-theme="ios"] #boldHero { order: 0; }
+html[data-theme="ios"] #workoutCatScroll { order: 1; }
+html[data-theme="ios"] .bold-exercise { order: 2; }
+html[data-theme="ios"] .bold-weight { order: 3; width: calc(50% - 6px); }
+html[data-theme="ios"] .bold-reps { order: 4; width: calc(50% - 6px); }
+html[data-theme="ios"] #timerCard { order: 6; }
+html[data-theme="ios"] #rpeToggleBtn { order: 7; }
+html[data-theme="ios"] #rpeRow { order: 8; }
+html[data-theme="ios"] .record-action-row { order: 5; }
+html[data-theme="ios"] #todaySetsCard { order: 9; }
+html[data-theme="ios"] #startSheetBtn { order: 10; }
+html[data-theme="ios"] #onboardBanner { order: 11; }
+html[data-theme="ios"] #recommendCard { order: 12; }
+html[data-theme="ios"] #routineCard { order: 13; }
+html[data-theme="ios"] .summary-banner-btn { order: 14; }
+
+/* --- 今日ヒーロー（Fitness風・黒カード＋リング＋巨大数字） --- */
+#boldHero { display: none; }
+html[data-theme="ios"] #boldHero {
+    display: flex; align-items: center; gap: 18px;
+    background: linear-gradient(145deg, #1C1C1E 0%, #000000 72%);
+    color: #FFFFFF; border-radius: 28px; padding: 22px 20px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+}
+.bold-hero-main { flex: 1; min-width: 0; }
+.bold-hero-date { font-size: 0.8125rem; font-weight: 600; color: #AEAEB2; letter-spacing: 0.04em; }
+.bold-hero-title { font-size: 2.125rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin: 2px 0 14px; }
+.bold-hero-stats { display: flex; gap: 22px; }
+.bold-hero-stat b { display: block; font-size: 1.625rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.bold-hero-stat span { font-size: 0.75rem; font-weight: 600; color: #AEAEB2; }
+.bold-hero-stat .g { color: #30D158; } .bold-hero-stat .b { color: #64D2FF; } .bold-hero-stat .o { color: #FF9F0A; }
+.bold-ring { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
+.bold-ring svg { transform: rotate(-90deg); }
+.bold-ring .track { stroke: rgba(255,255,255,0.16); }
+.bold-ring .prog { stroke: #30D158; stroke-linecap: round; transition: stroke-dashoffset 0.7s cubic-bezier(0.22,1,0.36,1); }
+.bold-ring .prog2 { stroke: #64D2FF; stroke-linecap: round; transition: stroke-dashoffset 0.7s cubic-bezier(0.22,1,0.36,1); }
+.bold-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.bold-ring-label b { font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.bold-ring-label span { font-size: 0.625rem; font-weight: 700; color: #AEAEB2; margin-top: 3px; }
+
+/* --- 種目カード: 選択が主役 --- */
+html[data-theme="ios"] .bold-exercise { border-radius: 24px; padding: 18px; }
+html[data-theme="ios"] .bold-exercise .picker-display {
+    background-color: transparent; min-height: 0; padding: 4px 0 2px;
+    font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; text-align: left;
+}
+html[data-theme="ios"] .bold-exercise #exerciseSelect { display: none; }
+html[data-theme="ios"] .bold-exercise .prev-info-bar { margin-top: 10px; font-weight: 600; }
+html[data-theme="ios"] #currentSetLabel { color: var(--mock-accent-text); font-size: 0.9375rem; font-weight: 800; }
+
+/* --- 重量|回数コンソール --- */
+html[data-theme="ios"] .bold-weight, html[data-theme="ios"] .bold-reps { border-radius: 24px; padding: 16px 14px; }
+html[data-theme="ios"] .bold-weight .input-display, html[data-theme="ios"] .bold-reps .input-display {
+    font-size: clamp(2.6rem, 13.5vw, 3.4rem); padding: 10px 2px 6px; white-space: nowrap;
+}
+html[data-theme="ios"] .bold-weight .swipe-hint, html[data-theme="ios"] .bold-reps .swipe-hint { display: none; }
+html[data-theme="ios"] .bold-weight .btn-row, html[data-theme="ios"] .bold-reps .btn-row { gap: 6px; }
+html[data-theme="ios"] .bold-weight .adjust-btn, html[data-theme="ios"] .bold-reps .adjust-btn {
+    min-height: 40px; border-radius: 999px; font-size: 0.8125rem; padding: 0 4px;
+}
+html[data-theme="ios"] .bold-weight .main-adjust, html[data-theme="ios"] .bold-reps .main-adjust {
+    min-height: 56px; border-radius: 18px; font-size: 1.625rem;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+html[data-theme="ios"] #plateCalcBtn { width: 100%; margin-top: 8px; }
+
+/* --- 記録バー: 下部固定ガラス（片手完結） --- */
+html[data-theme="ios"] .record-action-row {
+    position: sticky; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 60;
+    padding: 8px; border-radius: 26px;
+    background: var(--mock-glass);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid var(--border); box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+}
+html[data-theme="ios"] .record-exec-btn { border-radius: 20px; padding: 18px 10px; font-size: 1.0625rem; }
+html[data-theme="ios"] .record-skip-btn { border-radius: 20px; }
+
+/* --- 今日の記録: タイムライン化 --- */
+html[data-theme="ios"] #todaySetsCard { border-radius: 24px; }
+html[data-theme="ios"] #todayLogHeaderLabel { font-size: 1.0625rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.01em; }
+html[data-theme="ios"] #todayTotalSetsBadge {
+    background: color-mix(in srgb, var(--success) 16%, transparent); color: #1D7A38;
+    border-radius: 999px; padding: 4px 10px; font-weight: 800;
+}
+html[data-theme="ios"] .set-item-card { padding: 14px 4px; }
+html[data-theme="ios"] #startSheetBtn {
+    background: #000000; color: #FFFFFF; border-radius: 20px; padding: 18px 16px;
+    font-size: 1rem; font-weight: 700; text-align: left;
+}
+@media (prefers-color-scheme: dark) {
+    html[data-theme="ios"] #startSheetBtn { background: #FFFFFF; color: #000000; }
+    html[data-theme="ios"] #todayTotalSetsBadge { color: #30D158; }
+    html[data-theme="ios"] #boldHero { box-shadow: none; border: 1px solid rgba(255,255,255,0.12); }
+}
+
+/* --- カレンダー: 統計ヒーロー＋ヒートマップ --- */
+html[data-theme="ios"] #tab-calendar.active { display: flex; flex-direction: column; gap: 12px; }
+html[data-theme="ios"] #tab-calendar > * { margin-bottom: 0 !important; }
+html[data-theme="ios"] #weeklyGoalCard {
+    background: linear-gradient(145deg, #1C1C1E, #000 72%); color: #FFF;
+    border-radius: 28px; padding: 22px 20px;
+}
+html[data-theme="ios"] #weeklyGoalCard .section-label { color: #AEAEB2; font-size: 0.8125rem; }
+html[data-theme="ios"] #weeklyGoalText { font-size: 1.75rem !important; font-weight: 800; letter-spacing: -0.02em; }
+html[data-theme="ios"] #weeklyGoalBar { background: #30D158 !important; }
+html[data-theme="ios"] #streakText { color: #AEAEB2 !important; font-weight: 600; }
+html[data-theme="ios"] .stats-grid { gap: 12px; }
+html[data-theme="ios"] .stat-card { border-radius: 24px; padding: 18px; }
+html[data-theme="ios"] .stat-value { font-size: 2.25rem; font-weight: 800; }
+html[data-theme="ios"] #statDays { color: var(--mock-accent-text); }
+html[data-theme="ios"] #statVolume { color: #B25000; }
+@media (prefers-color-scheme: dark) { html[data-theme="ios"] #statVolume { color: #FFB340; } }
+html[data-theme="ios"] .cal-date { border-radius: 50%; aspect-ratio: 1; font-weight: 600; }
+html[data-theme="ios"] .cal-date.has-record { background: color-mix(in srgb, var(--success) 20%, transparent); font-weight: 800; }
+html[data-theme="ios"] .cal-date.selected { background: #000; color: #FFF; }
+@media (prefers-color-scheme: dark) { html[data-theme="ios"] .cal-date.selected { background: #FFF; color: #000; } }
+
+/* --- 種目マスター: iOSグループリスト --- */
+html[data-theme="ios"] #tab-master .search-row { position: sticky; top: 8px; z-index: 40; }
+html[data-theme="ios"] .exercise-list { display: flex; flex-direction: column; gap: 0; background: var(--card-bg); border-radius: 24px; overflow: hidden; }
+html[data-theme="ios"] .exercise-row {
+    border-radius: 0; box-shadow: none; padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+html[data-theme="ios"] .exercise-row:last-child { border-bottom: none; }
+
+/* --- ナビ: ラベルはJSで 今日/履歴/種目 に（ios時のみ） --- */
+html[data-theme="ios"] .nav-item { font-size: 0.75rem; }
+html[data-theme="ios"] .nav-item.active { background: #000; color: #FFF; }
+@media (prefers-color-scheme: dark) { html[data-theme="ios"] .nav-item.active { background: #FFF; color: #000; } }
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="ios"] .bold-ring .prog, html[data-theme="ios"] .bold-ring .prog2 { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    html[data-theme="ios"] .record-action-row { background: var(--card-bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* --- 390px撮影で見つけた修正 --- */
+html[data-theme="ios"] #tab-workout > .bold-weight,
+html[data-theme="ios"] #tab-workout > .bold-reps { width: calc(50% - 6px); }
+html[data-theme="ios"] .bold-exercise .picker-display {
+    font-size: 1.5rem; white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all;
+}
+html[data-theme="ios"] .exercise-meta { flex-wrap: wrap; row-gap: 2px; }
+html[data-theme="ios"] .exercise-meta > * { white-space: nowrap; }
+html[data-theme="ios"] .exercise-info { min-width: 0; }
+html[data-theme="ios"] .exercise-info h4 { font-size: 1.0625rem; letter-spacing: -0.01em; }
+html[data-theme="ios"] .toast { font-size: 0.8125rem; padding: 10px 16px; line-height: 1.45; }
+html[data-theme="ios"] .bold-weight .section-label, html[data-theme="ios"] .bold-reps .section-label { font-size: 0.75rem; }
+html[data-theme="ios"] #exercisePickerLabel { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+html[data-theme="ios"] #boldHero { padding: 18px 20px; }
+html[data-theme="ios"] .bold-hero-title { font-size: 1.875rem; margin-bottom: 10px; }
+html[data-theme="ios"] .bold-hero-stat b { font-size: 1.375rem; }
+html[data-theme="ios"] .bold-ring { width: 88px; height: 88px; }
+html[data-theme="ios"] .bold-ring svg { width: 88px; height: 88px; }
+html[data-theme="ios"] .bold-exercise { padding: 14px 16px; }
+html[data-theme="ios"] .bold-weight .section-label, html[data-theme="ios"] .bold-reps .section-label { white-space: nowrap; }
+html[data-theme="ios"] .bold-weight .unit-toggle { transform: scale(0.88); transform-origin: right center; }
+html[data-theme="ios"] .bold-weight .input-group { display: flex; flex-direction: column; }
+html[data-theme="ios"] .bold-weight #plateCalcBtn { order: 9; }
+html[data-theme="ios"] .bold-weight .section-label { font-size: 0.6875rem; }
+html[data-theme="ios"] .bold-weight .unit-toggle { transform: none; }
+
+/* --- Antigravity R1 修正 --- */
+html[data-theme="ios"] .record-action-row { position: static; }
+html[data-theme="ios"] #routineSessionBar { order: 1; margin-bottom: 0 !important; }
+html[data-theme="ios"] body.has-floating-timer .container { padding-top: 70px; }
+html[data-theme="ios"] #tab-master .search-row { top: calc(62px + env(safe-area-inset-top)); background: var(--bg-color); padding: 6px 0; }
+html[data-theme="ios"] .bold-exercise .picker-display { background-color: transparent; padding-right: 28px; }
+html[data-theme="ios"] .bold-weight .unit-toggle button { padding: 4px 8px; }
+html[data-theme="ios"] .bold-weight .btn-row:not(:last-child), html[data-theme="ios"] .bold-reps .btn-row:not(:last-child) {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+}
+html[data-theme="ios"] .bold-reps .btn-row:not(:last-child) { grid-template-columns: repeat(2, 1fr); }
+html[data-theme="ios"] .bold-weight .adjust-btn, html[data-theme="ios"] .bold-reps .adjust-btn { min-height: 44px; }
+html[data-theme="ios"] .bold-weight .input-display, html[data-theme="ios"] .bold-reps .input-display {
+    font-size: clamp(2.2rem, 11vw, 3rem);
+}
+html[data-theme="ios"] .bold-ring-label b { font-size: 1.0625rem; }
+html[data-theme="ios"] #weeklyGoalText { color: #FFFFFF !important; font-size: 1.375rem !important; text-align: right; }
+html[data-theme="ios"] #weeklyGoalCard > div:first-child { flex-wrap: wrap; gap: 6px; }
+html[data-theme="ios"] #weeklyGoalCard > div:nth-child(2) { background: rgba(255,255,255,0.16) !important; }
+html[data-theme="ios"] .record-exec-btn { background: #0062CC; }
+@media (prefers-color-scheme: dark) { html[data-theme="ios"] .record-exec-btn { background: #0070E0; } }
+@media (prefers-reduced-transparency: reduce) {
+    html[data-theme="ios"] header { background: var(--card-bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+html[data-theme="ios"] .bold-weight .adjust-btn, html[data-theme="ios"] .bold-reps .adjust-btn { height: 48px; }
+html[data-theme="ios"] .bold-weight .main-adjust, html[data-theme="ios"] .bold-reps .main-adjust { height: 56px; }
+html[data-theme="ios"] .bold-exercise .picker-display { position: relative; }
+
+/* --- Anti-slop (@neropursue「Say goodbye to AI slop」反映) ---
+   汎用グラデーション/無意味な装飾を排し、実コンテンツ（数字・記録）で見せる。
+   角丸・影・境界・余白・文字階層を統一。色は状態・操作・コンテンツのみ。
+   モーションは操作の手応え（soft settle、reduce motion対応済み）。 */
+html[data-theme="ios"] #boldHero { background: #000000; border-radius: 24px; box-shadow: none; }
+html[data-theme="ios"] #weeklyGoalCard { background: #000000; border-radius: 24px; box-shadow: none; }
+html[data-theme="ios"] .bold-hero-stat b { color: #FFFFFF; }
+html[data-theme="ios"] .bold-exercise, html[data-theme="ios"] .bold-weight,
+html[data-theme="ios"] .bold-reps, html[data-theme="ios"] #todaySetsCard,
+html[data-theme="ios"] .stat-card { border-radius: 20px; box-shadow: none; border: 1px solid var(--border); }
+html[data-theme="ios"] .record-action-row { box-shadow: none; border-radius: 24px; }
+html[data-theme="ios"] .record-exec-btn { box-shadow: none; }
+html[data-theme="ios"] button:active { transform: scale(0.98); transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+html[data-theme="ios"] .exercise-list { border-radius: 20px; border: 1px solid var(--border); }
+
+/* Antigravity R2 修正 */
+html[data-theme="ios"] .record-action-row { z-index: auto; bottom: auto; }
+html[data-theme="ios"] .bold-weight .input-group > div:first-child { flex-wrap: wrap; gap: 4px; }
+html[data-theme="ios"] .record-skip-btn .skip-sub { color: #48484A; }
+@media (prefers-color-scheme: dark) {
+  html[data-theme="ios"] .cal-date.today-mark.has-record { color: #FFFFFF; }
+  html[data-theme="ios"] .cal-date.selected .cal-dot { box-shadow: 0 0 0 1px rgba(0,0,0,0.35); }
+  html[data-theme="ios"] .record-skip-btn .skip-sub { color: #AEAEB2; }
+}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -8027,6 +8260,126 @@ html[data-theme="ios"] #floatingTimeLeft { color: var(--mock-accent-text) !impor
             if (header && header.nextSibling) settings.insertBefore(note, header.nextSibling);
             else settings.appendChild(note);
         }
+    }
+})();
+
+/* BOLD V2 JS: 今日ヒーロー注入＋カード分類＋ナビ改名（ios時のみ表示。
+   senior/他テーマではヒーロー非表示・ラベル復元。既存関数は無変更） */
+(function () {
+    'use strict';
+    var tab = document.getElementById('tab-workout');
+    if (!tab || document.getElementById('boldHero')) return;
+
+    /* カード分類（CSSの order / 横並び用） */
+    var picker = document.getElementById('exercisePickerBtn');
+    if (picker) { var c = picker.closest('.card'); if (c) c.classList.add('bold-exercise'); }
+    var w = document.getElementById('weightSwipeArea');
+    if (w) { var wc = w.closest('.card'); if (wc) wc.classList.add('bold-weight'); }
+    var r = document.getElementById('repsSwipeArea');
+    if (r) { var rc = r.closest('.card'); if (rc) rc.classList.add('bold-reps'); }
+
+    var hero = document.createElement('section');
+    hero.id = 'boldHero';
+    hero.setAttribute('aria-label', '今日のサマリー');
+    hero.innerHTML =
+        '<div class="bold-hero-main">' +
+          '<div class="bold-hero-date" id="boldHeroDate"></div>' +
+          '<div class="bold-hero-title" id="boldHeroTitle">今日</div>' +
+          '<div class="bold-hero-stats">' +
+            '<div class="bold-hero-stat"><b class="g" id="boldSets">0</b><span>セット</span></div>' +
+            '<div class="bold-hero-stat"><b class="b" id="boldVol">0</b><span id="boldVolUnit">kg 総負荷</span></div>' +
+            '<div class="bold-hero-stat"><b class="o" id="boldWeek">-</b><span>今週</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bold-ring" aria-hidden="true">' +
+          '<svg width="104" height="104" viewBox="0 0 104 104">' +
+            '<circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="10"/>' +
+            '<circle class="prog" id="boldRingWeek" cx="52" cy="52" r="46" fill="none" stroke-width="10"/>' +
+            '<circle class="track" cx="52" cy="52" r="34" fill="none" stroke-width="10"/>' +
+            '<circle class="prog2" id="boldRingSets" cx="52" cy="52" r="34" fill="none" stroke-width="10"/>' +
+          '</svg>' +
+          '<div class="bold-ring-label"><b id="boldRingPct">0%</b><span>週目標</span></div>' +
+        '</div>';
+    tab.insertBefore(hero, tab.firstChild);
+
+    function ring(el, ratio, radius) {
+        if (!el) return;
+        var circ = 2 * Math.PI * radius;
+        var clamped = Math.max(0, Math.min(1, ratio || 0));
+        el.style.strokeDasharray = circ.toFixed(1);
+        el.style.strokeDashoffset = (circ * (1 - clamped)).toFixed(1);
+    }
+    function update() {
+        try {
+            var sets = 0, vol = 0;
+            if (typeof workoutLogs !== 'undefined' && typeof currentDayStr !== 'undefined') {
+                var logs = workoutLogs[currentDayStr] || [];
+                sets = logs.length;
+                logs.forEach(function (s) { vol += (Number(s.weight) || 0) * (Number(s.reps) || 0); });
+            }
+            var unit = (typeof wUnitPref === 'function') ? wUnitPref() : 'kg';
+            var volDisp = (typeof dispVol === 'function') ? dispVol(vol) : Math.round(vol);
+            document.getElementById('boldSets').textContent = sets;
+            document.getElementById('boldVol').textContent = volDisp.toLocaleString('ja-JP');
+            document.getElementById('boldVolUnit').textContent = unit + ' 総負荷';
+            var dayStr = (typeof currentDayStr !== 'undefined') ? currentDayStr : null;
+            var d = dayStr ? new Date(dayStr + 'T00:00:00') : new Date();
+            var days = ['日', '月', '火', '水', '木', '金', '土'];
+            document.getElementById('boldHeroDate').textContent =
+                (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + days[d.getDay()] + '曜日';
+            var isToday = (typeof getRealTodayStr !== 'function') || !dayStr || dayStr === getRealTodayStr();
+            document.getElementById('boldHeroTitle').textContent = isToday ? '今日' : 'その日';
+            /* 週目標は本番renderWeeklyGoalと同じ日曜起点で直接計算（記録直後も最新） */
+            var goal = (typeof getWeeklyGoal === 'function') ? getWeeklyGoal() : 3;
+            var done = 0;
+            if (typeof workoutLogs !== 'undefined' && typeof getRealTodayStr === 'function') {
+                var sun = new Date(getRealTodayStr() + 'T00:00:00');
+                sun.setDate(sun.getDate() - sun.getDay());
+                for (var i = 0; i < 7; i++) {
+                    var key = sun.getFullYear() + '-' + String(sun.getMonth() + 1).padStart(2, '0') + '-' + String(sun.getDate()).padStart(2, '0');
+                    if ((workoutLogs[key] || []).length > 0) done++;
+                    sun.setDate(sun.getDate() + 1);
+                }
+            }
+            document.getElementById('boldWeek').textContent = goal ? done + '/' + goal : '-';
+            ring(document.getElementById('boldRingWeek'), goal ? done / goal : 0, 46);
+            ring(document.getElementById('boldRingSets'), sets / 12, 34);
+            document.getElementById('boldRingPct').textContent =
+                (goal ? Math.round(done / goal * 100) : 0) + '%';
+        } catch (e) {}
+    }
+    update();
+    setTimeout(update, 600); setTimeout(update, 1800);
+    if (window.MutationObserver) {
+        var target = document.getElementById('todaySetsList');
+        if (target) new MutationObserver(update).observe(target, { childList: true, subtree: true });
+        var wgEl = document.getElementById('weeklyGoalText');
+        if (wgEl) new MutationObserver(update).observe(wgEl, { childList: true, characterData: true, subtree: true });
+    }
+    if (typeof recordSet === 'function') {
+        var prevRecord = recordSet;
+        recordSet = function () { var v = prevRecord.apply(this, arguments); setTimeout(update, 30); return v; };
+    }
+    if (typeof switchTab === 'function') {
+        var prevSwitch = switchTab;
+        switchTab = function () { var v = prevSwitch.apply(this, arguments); setTimeout(update, 30); return v; };
+    }
+
+    /* ナビ改名: ios時のみ 今日/履歴/種目、他テーマでは元の文言へ復元 */
+    var labels = { 'nav-workout': ['記録', '今日'], 'nav-calendar': ['カレンダー', '履歴'], 'nav-master': ['種目マスター', '種目'] };
+    function syncLabels() {
+        var ios = document.documentElement.getAttribute('data-theme') === 'ios';
+        Object.keys(labels).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            var nodes = Array.prototype.filter.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+            if (nodes.length) nodes[nodes.length - 1].textContent = '\n            ' + labels[id][ios ? 1 : 0] + '\n        ';
+        });
+        if (ios) update();
+    }
+    syncLabels();
+    if (window.MutationObserver) {
+        new MutationObserver(syncLabels).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 })();
     </script>
