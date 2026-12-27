@@ -8026,6 +8026,108 @@ html[data-theme="ios"] .record-skip-btn .skip-sub { color: #48484A; }
   html[data-theme="ios"] .cal-date.selected .cal-dot { box-shadow: 0 0 0 1px rgba(0,0,0,0.35); }
   html[data-theme="ios"] .record-skip-btn .skip-sub { color: #AEAEB2; }
 }
+
+
+
+/* ============================================================
+   案B (2026-12-27): 重量・回数は巨大数字スワイプ調整
+   ユーザー選択「B」。ボタン羅列を全廃し、ドラッグ/長押し/タップ入力。
+   iOSテーマのみ。senior/他テーマは従来ボタン維持。
+   ============================================================ */
+html[data-theme="ios"] .bold-weight .btn-row,
+html[data-theme="ios"] .bold-reps .btn-row { display: none !important; }
+
+html[data-theme="ios"] .bold-weight .input-display,
+html[data-theme="ios"] .bold-reps .input-display {
+    position: relative;
+    touch-action: pan-y;
+    user-select: none; -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    cursor: grab;
+    border-radius: 18px;
+    padding: 18px 2px 14px;
+    transition: background-color .18s ease;
+    outline: none;
+}
+html[data-theme="ios"] .bold-weight .input-display:focus-visible,
+html[data-theme="ios"] .bold-reps .input-display:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+html[data-theme="ios"] .input-display.swipeb-active {
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+    cursor: grabbing;
+}
+html[data-theme="ios"] .input-display .swipeb-num {
+    display: inline-block;
+    will-change: transform;
+}
+/* ドラッグ方向のゴースト − / ＋（長押し・ドラッグ中だけ） */
+.swipeb-ghost {
+    position: absolute; top: 50%; transform: translateY(-50%) scale(.8);
+    font-size: 1.5rem; font-weight: 800; color: var(--accent, #007AFF);
+    opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease;
+}
+.swipeb-ghost.l { left: 6px; } .swipeb-ghost.r { right: 6px; }
+html[data-theme="ios"] .input-display.swipeb-active .swipeb-ghost { opacity: .28; transform: translateY(-50%) scale(1); }
+html[data-theme="ios"] .input-display.swipeb-dir-l .swipeb-ghost.l,
+html[data-theme="ios"] .input-display.swipeb-dir-r .swipeb-ghost.r { opacity: 1; }
+
+/* 前回チップ（唯一残すボタン） */
+.swipeb-prevchip { display: none; }
+html[data-theme="ios"] .swipeb-prevchip {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin: 10px auto 0; padding: 8px 14px; min-height: 44px; white-space: nowrap;
+    border: none; border-radius: 999px; cursor: pointer;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--mock-accent-text, var(--accent));
+    font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    transition: transform .12s ease, background-color .15s ease;
+}
+html[data-theme="ios"] .swipeb-prevchip:active { transform: scale(.95); }
+html[data-theme="ios"] .swipeb-prevchip[hidden] { display: none; }
+html[data-theme="ios"] .bold-weight .input-group { align-items: stretch; text-align: center; }
+html[data-theme="ios"] .bold-weight .input-group > div:first-child { text-align: left; }
+
+/* 初回ヒント */
+.swipeb-hint { display: none; }
+html[data-theme="ios"] .swipeb-hint {
+    display: block; text-align: center; margin-top: 8px;
+    font-size: .6875rem; font-weight: 600; color: var(--text-sub);
+    letter-spacing: .06em; opacity: 1; transition: opacity .6s ease;
+}
+html[data-theme="ios"] .swipeb-hint.gone { opacity: 0; pointer-events: none; }
+
+/* 直接入力 */
+.swipeb-input {
+    width: 2.6em; max-width: 100%; text-align: center;
+    font: inherit; font-variant-numeric: tabular-nums;
+    color: inherit; background: transparent; border: none; outline: none;
+    border-bottom: 3px solid var(--accent, #007AFF);
+    padding: 0; margin: 0; border-radius: 0;
+    -webkit-appearance: none; appearance: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="ios"] .input-display .swipeb-num { transition: none !important; }
+    .swipeb-ghost { transition: none; }
+}
+html[data-theme="ios"] .bold-weight .input-group,
+html[data-theme="ios"] .bold-reps .input-group { display: flex; flex-direction: column; height: 100%; }
+html[data-theme="ios"] .bold-reps .section-label { text-align: center; }
+html[data-theme="ios"] .swipeb-hint { margin-top: auto; padding-top: 10px; }
+html[data-theme="ios"] .bold-weight .swipeb-prevchip { order: 8; }
+
+html[data-theme="ios"] .bold-weight, html[data-theme="ios"] .bold-reps { overflow: hidden; }
+html[data-theme="ios"] .bold-weight .input-display, html[data-theme="ios"] .bold-reps .input-display {
+    font-size: clamp(2.2rem, 11vw, 3.2rem); padding-left: 24px; padding-right: 24px;
+}
+html[data-theme="ios"] .swipeb-input { width: 4.5ch; max-width: 100%; }
+html:not([data-theme="ios"]) .swipeb-ghost { display: none; }
+html[data-theme="ios"] .bold-weight.swipeb-cardio .unit-toggle,
+html[data-theme="ios"] .bold-weight.swipeb-cardio #plateCalcBtn { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="ios"] .swipeb-hint, html[data-theme="ios"] .swipeb-prevchip,
+    html[data-theme="ios"] .input-display { transition: none !important; }
+}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -8381,6 +8483,302 @@ html[data-theme="ios"] .record-skip-btn .skip-sub { color: #48484A; }
     if (window.MutationObserver) {
         new MutationObserver(syncLabels).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
+})();
+
+
+
+/* 案B: 巨大数字スワイプ調整（iOSテーマのみ。senior/他テーマは従来操作のまま）
+   - 左右ドラッグ: 距離に応じて加速。刻み 重量2.5kg(5lb)/回数1
+   - 長押し: 左半分=− / 右半分=＋、押し続けで加速
+   - タップ: 直接入力（数値キーボード）
+   - 前回チップ1つだけ残す。既存 adjustWeight/adjustReps 経由で記録フロー不変 */
+(function () {
+    'use strict';
+    var wArea = document.getElementById('weightSwipeArea');
+    var rArea = document.getElementById('repsSwipeArea');
+    if (!wArea || !rArea || wArea.dataset.swipeb) return;
+    wArea.dataset.swipeb = '1'; rArea.dataset.swipeb = '1';
+
+    var HINT_KEY = 'workout_swipeb_hint_done_v1';
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function isIos() { return document.documentElement.getAttribute('data-theme') === 'ios'; }
+    function buzz() { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} }
+
+    /* --- 前回チップ + ヒント注入 --- */
+    var chip = document.createElement('button');
+    chip.type = 'button'; chip.className = 'swipeb-prevchip'; chip.hidden = true;
+    var wGroup = wArea.closest('.input-group');
+    if (wGroup) wGroup.appendChild(chip);
+
+    var hints = [];
+    [wArea, rArea].forEach(function (area) {
+        var g = area.closest('.input-group');
+        if (!g) return;
+        var h = document.createElement('div');
+        h.className = 'swipeb-hint';
+        h.textContent = 'スワイプ / タップ入力';
+        g.appendChild(h); hints.push(h);
+    });
+    var hintDone = false;
+    try { hintDone = !!localStorage.getItem(HINT_KEY); } catch (e) {}
+    if (hintDone) hints.forEach(function (h) { h.classList.add('gone'); });
+    function dismissHint() {
+        if (hintDone) return; hintDone = true;
+        try { localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
+        hints.forEach(function (h) { h.classList.add('gone'); });
+    }
+
+    function prevSet() {
+        try {
+            var ex = document.getElementById('exerciseSelect').value;
+            var dates = Object.keys(workoutLogs).sort();
+            var last = null, lastDate = '';
+            dates.forEach(function (d) {
+                (workoutLogs[d] || []).forEach(function (s) {
+                    if (s.exerciseName === ex && d < currentDayStr) { last = s; lastDate = d; }
+                });
+            });
+            if (last) return last;
+            var today = (workoutLogs[currentDayStr] || []).filter(function (s) { return s.exerciseName === ex; });
+            return today.length ? today[today.length - 1] : null;
+        } catch (e) { return null; }
+    }
+    function syncChip() {
+        var p = prevSet();
+        if (!p) { chip.hidden = true; return; }
+        var cardio = (typeof currentExerciseIsCardio === 'function') && currentExerciseIsCardio();
+        var wTxt = cardio ? p.weight : ((typeof dispW === 'function') ? dispW(p.weight) : p.weight) + ((typeof wUnitPref === 'function') ? wUnitPref() : 'kg');
+        chip.textContent = '前回 ' + wTxt + ' × ' + p.reps + (cardio ? '分' : '回');
+        chip.hidden = false;
+    }
+    chip.addEventListener('click', function () {
+        var p = prevSet(); if (!p) return;
+        try {
+            var cardio = (typeof currentExerciseIsCardio === 'function') && currentExerciseIsCardio();
+            var targetDisp = cardio ? p.weight : dispW(p.weight);
+            var curDisp = cardio ? currentWeight : dispW(currentWeight);
+            if (targetDisp !== curDisp) adjustWeight(targetDisp - curDisp);
+            if (p.reps !== currentReps) adjustReps(p.reps - currentReps);
+        } catch (e) {}
+        buzz(); roll(wArea, 1); roll(rArea, 1);
+    });
+    function syncAria() {
+        var ios = isIos();
+        [[wArea,'weight'],[rArea,'reps']].forEach(function (pair) {
+            var area=pair[0], kind=pair[1];
+            if (!ios) { ['tabindex','role','aria-label','aria-valuemin','aria-valuenow','aria-valuetext'].forEach(function(a){area.removeAttribute(a);}); return; }
+            var cardio=(typeof currentExerciseIsCardio==='function')&&currentExerciseIsCardio();
+            var v=kind==='reps'?currentReps:(cardio?currentWeight:dispW(currentWeight));
+            area.setAttribute('tabindex','0'); area.setAttribute('role','slider');
+            area.setAttribute('aria-label', kind==='weight'?'重量。左右スワイプ、長押し、タップで入力':'回数。左右スワイプ、長押し、タップで入力');
+            area.setAttribute('aria-valuemin', kind==='reps'?'1':'0');
+            area.setAttribute('aria-valuenow', v);
+            area.setAttribute('aria-valuetext', v + (kind==='reps'?(cardio?'分':'回'):(cardio?' Lv/km':wUnitPref())));
+        });
+        var wc=wArea.closest('.card');
+        if (wc) wc.classList.toggle('swipeb-cardio', ios && (typeof currentExerciseIsCardio==='function') && currentExerciseIsCardio());
+    }
+    syncChip(); syncAria();
+    if (window.MutationObserver) new MutationObserver(function(){syncAria();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    var prevBar = document.getElementById('prevInfoBar');
+    if (prevBar && window.MutationObserver) new MutationObserver(function(){syncChip();syncAria();}).observe(prevBar, { childList: true, subtree: true });
+    setTimeout(syncChip, 800);
+
+    /* --- 数字ロール --- */
+    function numEl(area) {
+        var el = area.querySelector('#weightValue, #repsValue');
+        if (el && !el.classList.contains('swipeb-num')) el.classList.add('swipeb-num');
+        return el;
+    }
+    function roll(area, dir) {
+        if (reduced) return;
+        var el = numEl(area); if (!el || !el.animate) return;
+        if (el.__swipebAnim) { try{el.__swipebAnim.cancel();}catch(e){} }
+        el.__swipebAnim = el.animate([
+            { transform: 'translateY(' + (dir > 0 ? 10 : -10) + 'px)', opacity: .35 },
+            { transform: 'translateY(0)', opacity: 1 }
+        ], { duration: 160, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+
+    /* --- 直接入力 --- */
+    var activeCommit = null, activeInput = null, lastEditEnd = 0;
+    document.addEventListener('pointerdown', function (e) {
+        if (activeCommit && activeInput && !activeInput.contains(e.target)) activeCommit(true);
+    }, true);
+    function openInput(area, kind) {
+        if (area.querySelector('.swipeb-input')) return;
+        var el = numEl(area); if (!el) return;
+        var cardio = (typeof currentExerciseIsCardio === 'function') && currentExerciseIsCardio();
+        var cur = kind === 'weight'
+            ? (cardio ? currentWeight : dispW(currentWeight))
+            : currentReps;
+        var input = document.createElement('input');
+        input.className = 'swipeb-input';
+        input.type = 'text';
+        input.inputMode = kind === 'weight' ? 'decimal' : 'numeric';
+        input.value = cur;
+        input.setAttribute('aria-label', kind === 'weight' ? '重量を直接入力' : '回数を直接入力');
+        el.style.display = 'none';
+        area.removeAttribute('role'); area.removeAttribute('tabindex');
+        el.parentNode.insertBefore(input, el);
+        input.focus(); try { input.setSelectionRange(0, 9999); } catch (e) { input.select(); }
+        var done = false;
+        function commit(save) {
+            if (done) return; done = true;
+            var v = parseFloat(String(input.value).replace(/[０-９．，]/g, function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(',', '.'));
+            input.remove(); el.style.display = ''; activeCommit = null; activeInput = null; lastEditEnd = Date.now(); syncAria();
+            if (save && isFinite(v)) {
+                if (kind === 'weight') {
+                    v = Math.max(0, Math.round(v * 10) / 10);
+                    var curDisp = cardio ? currentWeight : dispW(currentWeight);
+                    if (v !== curDisp) { adjustWeight(v - curDisp); roll(area, v > curDisp ? 1 : -1); }
+                } else {
+                    v = Math.max(1, Math.round(v));
+                    if (v !== currentReps) { adjustReps(v - currentReps); roll(area, v > currentReps ? 1 : -1); }
+                }
+                buzz();
+            }
+            if (typeof updateDisplayValues === 'function') updateDisplayValues();
+        }
+        activeCommit = commit; activeInput = input;
+        input.addEventListener('blur', function () { commit(true); });
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+            else if (e.key === 'Escape') { e.preventDefault(); commit(false); }
+            e.stopPropagation();
+        });
+        ['pointerdown', 'pointermove', 'pointerup', 'touchstart'].forEach(function (t) {
+            input.addEventListener(t, function (e) { e.stopPropagation(); });
+        });
+    }
+
+    /* --- ジェスチャ --- */
+    function setup(area, kind) {
+        ['l', 'r'].forEach(function (side) {
+            var g = document.createElement('span');
+            g.className = 'swipeb-ghost ' + side;
+            g.textContent = side === 'l' ? '−' : '＋';
+            g.setAttribute('aria-hidden', 'true');
+            area.appendChild(g);
+        });
+
+        function stepValue() {
+            if (kind === 'reps') return 1;
+            var cardio = (typeof currentExerciseIsCardio === 'function') && currentExerciseIsCardio();
+            if (cardio) return 0.5;
+            return (typeof isLbUnit === 'function' && isLbUnit()) ? 5 : 2.5;
+        }
+        function fineValue() {
+            if (kind === 'reps') return 1;
+            var cardio = (typeof currentExerciseIsCardio === 'function') && currentExerciseIsCardio();
+            return cardio ? 0.5 : 1; /* 長押しは1kg/1lb刻みで微調整到達可能に */
+        }
+        function applySteps(n, fine, discrete) {
+            if (!n) return;
+            if (kind === 'weight') adjustWeight(n * (fine ? fineValue() : stepValue()));
+            else adjustReps(n);
+            if (discrete) roll(area, n > 0 ? 1 : -1);
+            buzz(); dismissHint(); syncAria();
+        }
+        area.addEventListener('keydown', function (e) {
+            if (!isIos()) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); applySteps(1); }
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); applySteps(-1); }
+            else if (e.key === 'Enter') { e.preventDefault(); openInput(area, kind); }
+        });
+
+        var st = null;
+        function clearTimers() {
+            if (!st) return;
+            clearTimeout(st.longTimer); clearTimeout(st.repeatTimer);
+        }
+        function startRepeat(dir) {
+            st.longPressed = true;
+            area.classList.add('swipeb-active', dir < 0 ? 'swipeb-dir-l' : 'swipeb-dir-r');
+            var delay = 240;
+            (function tick() {
+                if (!st) return;
+                applySteps(dir, true, false);
+                delay = Math.max(55, delay * 0.82);
+                st.repeatTimer = setTimeout(tick, delay);
+            })();
+        }
+        area.addEventListener('pointerdown', function (e) {
+            if (!isIos() || st) return;
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            if (Date.now() - lastEditEnd < 350) return; /* 入力確定タップで再オープンしない */
+            if (e.target.classList && e.target.classList.contains('swipeb-input')) return;
+            e.stopImmediatePropagation();
+            st = {
+                id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: Date.now(),
+                applied: 0, moved: false, base: (kind==='reps'?currentReps:(((typeof currentExerciseIsCardio==='function')&&currentExerciseIsCardio())?currentWeight:dispW(currentWeight))), longPressed: false, longTimer: null, repeatTimer: null
+            };
+            var rect = area.getBoundingClientRect();
+            var dir = (e.clientX - rect.left) < rect.width / 2 ? -1 : 1;
+            st.longTimer = setTimeout(function () {
+                if (st && !st.moved) startRepeat(dir);
+            }, 380);
+        }, true);
+        area.addEventListener('pointermove', function (e) {
+            if (!st || e.pointerId !== st.id) return;
+            e.stopImmediatePropagation();
+            var dx = e.clientX - st.x0, dy = e.clientY - st.y0;
+            if (!st.moved && Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+            if (st.longPressed) { if (Math.hypot(dx, dy) > 24) end(e, true); return; }
+            if (!st.moved && Math.abs(dx) < Math.abs(dy) * 1.2) { /* 縦スクロール優先 */
+                clearTimers(); st = null;
+                area.classList.remove('swipeb-active', 'swipeb-dir-l', 'swipeb-dir-r');
+                return;
+            }
+            if (!st.moved) { try { area.setPointerCapture(e.pointerId); } catch (err) {} }
+            st.moved = true;
+            clearTimeout(st.longTimer);
+            area.classList.add('swipeb-active');
+            area.classList.toggle('swipeb-dir-l', dx < -4);
+            area.classList.toggle('swipeb-dir-r', dx > 4);
+            /* 距離で加速: 基本14px/刻み + 二次項 */
+            var a = Math.abs(dx);
+            var target = Math.sign(dx) * Math.floor(a / 14 + Math.pow(a / 75, 2));
+            if (target !== st.applied) {
+                /* 基準値からの目標値で計算し、下限クランプ後の折り返しワープを防ぐ */
+                var cardio2 = (typeof currentExerciseIsCardio === 'function') && currentExerciseIsCardio();
+                var desired = Math.max(kind === 'reps' ? 1 : 0, Math.round((st.base + target * stepValue()) * 10) / 10);
+                var cur = kind === 'reps' ? currentReps : (cardio2 ? currentWeight : dispW(currentWeight));
+                var delta = Math.round((desired - cur) * 10) / 10;
+                if (Math.abs(delta) > 1e-6) {
+                    if (kind === 'weight') adjustWeight(delta); else adjustReps(delta);
+                    buzz(); dismissHint(); syncAria();
+                }
+                st.applied = target;
+            }
+            if (!reduced) {
+                var el = numEl(area);
+                if (el) el.style.transform = 'translateX(' + Math.max(-8, Math.min(8, dx * 0.08)) + 'px) scale(1.03)';
+            }
+        }, true);
+        function end(e, cancelled) {
+            if (!st || (e.pointerId !== undefined && e.pointerId !== st.id)) return;
+            e.stopImmediatePropagation();
+            var wasTap = !cancelled && !st.moved && !st.longPressed;
+            clearTimers(); st = null;
+            area.classList.remove('swipeb-active', 'swipeb-dir-l', 'swipeb-dir-r');
+            var el = numEl(area);
+            if (el) {
+                el.style.transition = reduced ? '' : 'transform .22s cubic-bezier(.22,1,.36,1)';
+                el.style.transform = '';
+                setTimeout(function () { el.style.transition = ''; }, 240);
+            }
+            if (wasTap) openInput(area, kind);
+        }
+        area.addEventListener('pointerup', function (e) { end(e, false); }, true);
+        area.addEventListener('pointercancel', function (e) { end(e, true); }, true);
+        ['touchstart','touchmove','mousedown'].forEach(function(t){
+            area.addEventListener(t, function(e){ if (isIos()) e.stopImmediatePropagation(); }, true);
+        });
+        area.addEventListener('contextmenu', function (e) { if (isIos()) e.preventDefault(); });
+    }
+    setup(wArea, 'weight');
+    setup(rArea, 'reps');
 })();
     </script>
 </body>
