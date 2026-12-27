@@ -8226,6 +8226,22 @@ html[data-theme="ios"] .bold-hero-stat{padding-right:8px;margin-right:8px}
   html[data-theme="ios"] *,html[data-theme="ios"] *::before,html[data-theme="ios"] *::after{animation:none!important;transition:none!important}
   html[data-theme="ios"] button:active{transform:none}
 }
+
+/* 表示崩れ修正 (2026-12-27): Craft V3で width:50%×2 + gap12px が
+   100%を超え回数カードが下段へ折り返していた。gap込みで収まる幅に戻す。
+   あわせてタブバーの左右余白と横溢れを明示的に保証する。 */
+html[data-theme="ios"] #tab-workout>.bold-weight,
+html[data-theme="ios"] #tab-workout>.bold-reps{
+  width:calc(50% - 6px);flex:0 0 calc(50% - 6px);
+  min-width:0;box-sizing:border-box;margin-right:0}
+html[data-theme="ios"] .bold-weight{border-radius:var(--r-l);border-right:1px solid var(--border)}
+html[data-theme="ios"] .bold-reps{border-radius:var(--r-l)}
+html[data-theme="ios"] body{overflow-x:clip}
+html:not([data-theme="senior"]) .nav-bar{
+  left:16px;right:16px;width:auto;max-width:calc(100vw - 32px);box-sizing:border-box}
+@media (max-width:400px){
+  html:not([data-theme="senior"]) .nav-bar{left:12px;right:12px;max-width:calc(100vw - 24px)}
+}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -8273,7 +8289,7 @@ html[data-theme="ios"] .bold-hero-stat{padding-right:8px;margin-right:8px}
         var origToast = showToast;
         showToast = function (text) {
             if (window.__WORKOUT_MOCK__ && typeof text === 'string' && text.indexOf('通信ライブラリ') >= 0) {
-                text = 'モック表示中（ダミーデータ・実データには接続しません）';
+                return; // モック案内は設定内の注記で示す。初期トーストがヘッダーを覆わないようにする
             }
             var args = Array.prototype.slice.call(arguments); args[0] = text;
             origToast.apply(this, args);
