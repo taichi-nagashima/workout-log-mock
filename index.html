@@ -8350,6 +8350,189 @@ html[data-theme="ios"] .modal.open .modal-content{animation-duration:240ms!impor
 html[data-theme="ios"] .bold-ring .prog{transition-duration:240ms!important}
 html[data-theme="ios"] .bold-ring .track:nth-of-type(3){display:none}
 html[data-theme="ios"] .record-exec-btn{font-size:15px}
+
+/* ============================================================
+   FOCUS V4 (2026-12-27) — 密度を下げて記録に集中
+   ユーザー選択「密度を下げて記録に集中させる」。
+   課題: 記録ボタンがファーストビューでタブバー裏に隠れ毎回スクロール。
+   方針(Dropset参考): 開いた瞬間に 種目・重量・回数・記録 が1画面。
+   - ヒーロー139px → 1行サマリー56px
+   - カテゴリは常時表示をやめ種目ピッカーシート内へ(JSで移動、他テーマ復元)
+   - 種目カード圧縮(第Nセットを上段へ、目安は1行、リセットは前回行へ)
+   - コンソール圧縮、プレート計算は記録後の副次行へ
+   - 記録直下に副次行[休憩タイマー|RPE|プレート]、その下に今日のセット表
+   - セット行はコンパクト化、編集/削除はタップ/スワイプ/長押しで開く
+   - 成果サマリーへの出口を今日のセットカード末尾に追加
+   iOSテーマのみ。senior/他テーマは不変(JSがDOMを復元する)。
+   ============================================================ */
+
+/* --- 順序: 記録フローを先頭に、副次・開始系は下へ --- */
+html[data-theme="ios"] #boldHero{order:0}
+html[data-theme="ios"] #routineSessionBar{order:1}
+html[data-theme="ios"] .bold-exercise{order:2}
+html[data-theme="ios"] .bold-weight{order:3}
+html[data-theme="ios"] .bold-reps{order:4}
+html[data-theme="ios"] .record-action-row{order:5}
+html[data-theme="ios"] #timerCard{order:6}
+html[data-theme="ios"] #rpeToggleBtn{order:7}
+html[data-theme="ios"] #plateCalcBtn{order:8}
+html[data-theme="ios"] #rpeRow{order:9}
+html[data-theme="ios"] #todaySetsCard{order:10}
+html[data-theme="ios"] #startSheetBtn{order:11}
+html[data-theme="ios"] #onboardBanner{order:12}
+
+/* --- ヒーロー: 黒カード139px → 1行サマリー --- */
+html[data-theme="ios"] #boldHero{
+  min-height:56px;padding:8px 16px;border-radius:20px;gap:12px;align-items:center}
+html[data-theme="ios"] .bold-hero-main{display:flex;align-items:baseline;gap:12px;min-width:0}
+html[data-theme="ios"] .bold-hero-date{display:none}
+html[data-theme="ios"] .bold-hero-title{font-size:17px;font-weight:800;margin:0;white-space:nowrap}
+html[data-theme="ios"] .bold-hero-stats{display:flex;align-items:baseline;gap:12px;min-width:0}
+html[data-theme="ios"] .bold-hero-stat{display:flex;align-items:baseline;gap:4px;padding-right:0;margin-right:0;border-right:none;white-space:nowrap}
+html[data-theme="ios"] .bold-hero-stat b{font-size:17px;font-weight:800}
+html[data-theme="ios"] .bold-hero-stat span{font-size:11px}
+html[data-theme="ios"] .bold-ring{width:40px;height:40px}
+html[data-theme="ios"] .bold-ring svg{width:40px;height:40px}
+html[data-theme="ios"] .bold-ring-label b{font-size:11px}
+html[data-theme="ios"] .bold-ring-label span{display:none}
+@media (max-width:400px){
+  html[data-theme="ios"] .bold-hero-main{gap:8px}
+  html[data-theme="ios"] .bold-hero-stats{gap:8px}
+  html[data-theme="ios"] .bold-hero-stat b{font-size:15px}
+}
+
+/* --- ルーティン実行中バー: コンパクトに(記録を押し下げすぎない) --- */
+html[data-theme="ios"] #routineSessionBar{padding:0!important;font-size:13px}
+html[data-theme="ios"] #routineSessionBar .routine-session{padding:10px 12px;border-radius:20px}
+
+/* --- 種目カード圧縮 --- */
+html[data-theme="ios"] .bold-exercise{padding:10px 16px 12px;border-radius:20px}
+html[data-theme="ios"] .bold-exercise>div:first-child{margin-bottom:2px!important}
+html[data-theme="ios"] .bold-exercise .focus-hide-label{display:none}
+html[data-theme="ios"] .bold-exercise #currentSetLabel{font-size:15px;font-weight:800}
+html[data-theme="ios"] .bold-exercise .picker-display{
+  font-size:22px;font-weight:800;line-height:1.2;min-height:44px;
+  padding:4px 28px 4px 0;margin-bottom:0!important}
+html[data-theme="ios"] .bold-exercise .prev-info-bar{
+  margin-top:6px!important;margin-bottom:0!important;padding:8px 0 0!important;
+  font-size:13px;flex-wrap:wrap;gap:8px}
+html[data-theme="ios"] .bold-exercise .focus-reset-btn{
+  flex:0 0 auto;min-height:44px;padding:0 8px;font-size:13px;
+  background:transparent!important;color:var(--label-2)}
+html[data-theme="ios"] .bold-exercise .focus-empty-row{display:none}
+/* 目安(suggest): ラベル+3ピルを1行に */
+html[data-theme="ios"] #suggestRow{
+  margin-top:8px!important;display:flex;align-items:center;gap:8px}
+html[data-theme="ios"] #suggestRow>div:first-child{
+  font-size:11px!important;margin-bottom:0!important;white-space:nowrap;flex:0 0 auto}
+html[data-theme="ios"] #suggestRow>div:last-child{flex-wrap:nowrap!important;flex:1 1 auto;min-width:0}
+html[data-theme="ios"] #suggestRow .sug-pill{
+  flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* --- コンソール圧縮 --- */
+html[data-theme="ios"] .bold-weight,html[data-theme="ios"] .bold-reps{padding:10px 12px 8px}
+html[data-theme="ios"] .bold-weight .input-group>div:first-child{margin-bottom:2px!important;min-height:36px}
+html[data-theme="ios"] .bold-reps .section-label{
+  display:flex;align-items:center;min-height:40px;margin-bottom:2px}
+html[data-theme="ios"] .bold-weight .input-display,html[data-theme="ios"] .bold-reps .input-display{
+  min-height:58px;margin-top:0;padding:4px 2px;font-size:clamp(2.4rem,12vw,3rem)}
+html[data-theme="ios"] .swipeb-hint{margin-top:4px;font-size:11px;line-height:1.4}
+html[data-theme="ios"] .bold-weight .swipeb-prevchip{margin-top:2px}
+html[data-theme="ios"] .bold-weight:has(.swipeb-prevchip:not([hidden])) .swipeb-hint{display:none}
+
+/* --- 記録直後の副次行: [休憩タイマー|RPE|プレート] --- */
+html[data-theme="ios"] #timerCard,html[data-theme="ios"] #rpeToggleBtn,html[data-theme="ios"] #plateCalcBtn{
+  align-self:flex-start;box-sizing:border-box}
+html[data-theme="ios"] #timerCard{width:calc(40% - 8px);padding:0;background:transparent;border:none;box-shadow:none;margin-bottom:0}
+html[data-theme="ios"] #timerCard.focus-expanded{width:100%}
+html[data-theme="ios"] #timerCard>div:first-child{
+  display:flex;align-items:center;gap:6px;min-height:48px;padding:0 6px 0 12px;
+  background:var(--card-bg);border:1px solid var(--border);border-radius:16px;box-sizing:border-box}
+html[data-theme="ios"] #timerCard .section-label{
+  font-size:13px;font-weight:700;color:var(--text-main);white-space:nowrap;margin-bottom:0;min-width:0;
+  overflow:hidden;text-overflow:ellipsis}
+html[data-theme="ios"] #timerCard>div:first-child{cursor:pointer}
+html[data-theme="ios"] #tab-workout:has(#timerCard.focus-expanded) #rpeToggleBtn,
+html[data-theme="ios"] #tab-workout:has(#timerCard.focus-expanded) #plateCalcBtn{width:calc(50% - 6px)}
+/* H3: 有酸素ではプレートを隠し、残り2要素で幅を再配分 */
+html[data-theme="ios"] #tab-workout:has(.bold-weight.swipeb-cardio) #plateCalcBtn{display:none}
+html[data-theme="ios"] #tab-workout:has(.bold-weight.swipeb-cardio) #timerCard{width:calc(55% - 6px)}
+html[data-theme="ios"] #tab-workout:has(.bold-weight.swipeb-cardio) #rpeToggleBtn{width:calc(45% - 6px)}
+html[data-theme="ios"] #timerCurrentLabel{color:var(--label-2)!important;font-weight:600}
+html[data-theme="ios"] #timerToggleBtn{margin-left:auto;flex:0 0 auto;min-width:44px;min-height:44px;padding:0 6px;font-size:13px}
+html[data-theme="ios"] #timerWrap{margin-top:8px!important;padding:12px;background:var(--card-bg);border:1px solid var(--border);border-radius:16px}
+html[data-theme="ios"] #rpeToggleBtn{
+  width:calc(26% - 8px);min-height:48px;margin-bottom:0;padding:0 6px;
+  background:var(--card-bg);border:1px solid var(--border);border-radius:16px;
+  color:var(--text-main);font-size:13px;font-weight:700;white-space:nowrap}
+html[data-theme="ios"] #plateCalcBtn{
+  width:calc(34% - 8px);min-height:48px;margin:0;padding:0 6px;
+  background:var(--card-bg);border:1px solid var(--border);border-radius:16px;
+  color:var(--text-main);font-size:13px;font-weight:700;white-space:nowrap}
+html[data-theme="ios"] #rpeRow{margin-bottom:0!important;padding:4px 2px 0}
+
+/* --- 今日のセット表: コンパクト行+編集/削除は開いて出す --- */
+html[data-theme="ios"] #todaySetsCard{padding:14px 16px 8px;border-radius:20px}
+html[data-theme="ios"] #todaySetsCard>div:first-child{margin-bottom:4px!important}
+html[data-theme="ios"] #todayVolumeLine{margin-bottom:4px!important;font-size:13px}
+html[data-theme="ios"] .today-sets-list{gap:0}
+html[data-theme="ios"] .set-item-card{
+  padding:10px 4px;min-height:56px;align-items:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+html[data-theme="ios"] .set-item-info{flex:1 1 auto;min-width:0;font-size:15px}
+html[data-theme="ios"] .set-item-info>div:first-child{
+  font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="ios"] .set-item-actions{display:none;flex:0 0 auto;gap:6px}
+html[data-theme="ios"] .set-item-card.focus-revealed .set-item-actions{display:flex}
+.focus-set-menu-btn{display:none}
+html[data-theme="ios"] .focus-set-menu-btn{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:44px;height:44px;margin-left:4px;border:none;border-radius:999px;
+  background:transparent;color:var(--label-2);font-size:18px;font-weight:800;cursor:pointer}
+html[data-theme="ios"] .set-item-card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
+/* 成果サマリーへの出口(セット表の末尾) */
+.focus-summary-btn{display:none}
+html[data-theme="ios"] .focus-summary-btn{
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:48px;margin-top:4px;padding:0 4px;background:transparent;border:none;
+  border-top:1px solid var(--sep);color:var(--text-main);
+  font-size:15px;font-weight:700;cursor:pointer;text-align:left}
+html[data-theme="ios"] .focus-summary-btn .focus-summary-chev{color:var(--label-2);font-size:18px}
+
+/* --- カテゴリ: ピッカーシート内では静かなチップ行 --- */
+html[data-theme="ios"] #exercisePickerModal #workoutCatScroll{
+  margin:0 0 12px;padding-bottom:4px}
+html[data-theme="ios"] #exercisePickerModal .cat-btn{min-height:44px;font-size:14px;padding:0 14px}
+
+html[data-theme="ios"] #suggestRow .sug-pill.reco{
+  border:1.5px solid var(--accent);color:var(--mock-accent-text);
+  background:color-mix(in srgb,var(--accent) 10%,transparent)}
+html[data-theme="ios"] #suggestRow>div:first-child{cursor:pointer}
+html[data-theme="ios"] #suggestRow.focus-basis-open{flex-wrap:wrap}
+html[data-theme="ios"] #suggestRow.focus-basis-open>div:first-child{flex:1 1 100%;white-space:normal}
+/* M5 ピッカーのアフォーダンス+カテゴリ横スクロールのフェード */
+html[data-theme="ios"] .bold-exercise .picker-display{
+  background:color-mix(in srgb,var(--text-main) 4%,transparent);
+  border-radius:12px;padding-left:12px;padding-right:36px}
+@media (prefers-color-scheme:dark){
+  html[data-theme="ios"] .bold-exercise .picker-display{background:rgba(255,255,255,.06)}
+  html[data-theme="ios"] #boldHero{background:#1C1C1E}
+}
+html[data-theme="ios"] #exercisePickerModal #workoutCatScroll{
+  -webkit-mask-image:linear-gradient(to right,#000 88%,transparent);
+  mask-image:linear-gradient(to right,#000 88%,transparent)}
+/* M6 0セット時は開始シートを上位へ */
+html[data-theme="ios"] #tab-workout.focus-zero-sets #startSheetBtn{order:1}
+/* M7 コントラスト */
+html[data-theme="ios"] .bold-exercise .prev-info-bar span{color:var(--mock-accent-text)}
+html[data-theme="ios"] .pr-badge{color:#14632E}
+@media (prefers-color-scheme:dark){html[data-theme="ios"] .pr-badge{color:#30D158}}
+/* Low: ヒーロー溢れ防止・RPEチップ1行・セット見出し・区切り統一 */
+html[data-theme="ios"] #boldHero{overflow:hidden}
+html[data-theme="ios"] .bold-hero-main{overflow:hidden}
+html[data-theme="ios"] .rpe-chip{padding:0 12px;font-size:13px}
+html[data-theme="ios"] #todayLogHeaderLabel{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="ios"] .set-item-card{border-bottom:1px solid var(--sep)!important}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -9120,6 +9303,442 @@ html[data-theme="ios"] .record-exec-btn{font-size:15px}
     }
   },true);
   apply();
+})();
+/* FOCUS V4 JS: 密度低下のためのDOM再配置(iOSテーマ時のみ)。
+   - カテゴリチップを種目ピッカーシート内へ移動。他テーマでは元の位置へ復元。
+     シート内のカテゴリは「一時フィルタ」で、本体の種目・入力値・
+     exerciseSelectの選択肢には触れない(キャンセルで元に戻る/ルーティン安全)。
+   - 第Nセットを種目カード上段へ、リセットは第2セット以降のみ上段に表示
+   - プレート計算を記録直後の副次行へ移動(有酸素時はCSSで非表示)
+   - 目安ラベル短縮(根拠はラベルタップで表示)、タイマー/RPEラベル短縮
+   - セット行: ⋯ボタン/タップ/左スワイプ/長押しで編集・削除を開く
+   - 成果サマリー出口ボタンを今日のセットカード末尾に追加
+   senior/他テーマでは全て復元し従来表示に戻す。既存関数は無変更(ラップのみ)。 */
+(function () {
+    'use strict';
+    function isIos() { return document.documentElement.getAttribute('data-theme') === 'ios'; }
+    var applied = false;
+
+    var cat = document.getElementById('workoutCatScroll');
+    var pickerModal = document.getElementById('exercisePickerModal');
+    var pickerSearch = document.getElementById('exercisePickerSearch');
+    var catHome = document.createComment('focus-cat-home');
+    if (cat && cat.parentNode) cat.parentNode.insertBefore(catHome, cat);
+
+    var plate = document.getElementById('plateCalcBtn');
+    var plateHome = document.createComment('focus-plate-home');
+    if (plate && plate.parentNode) plate.parentNode.insertBefore(plateHome, plate);
+
+    var exerciseCard = document.querySelector('.bold-exercise');
+    var headerRow = exerciseCard ? exerciseCard.querySelector(':scope > div:first-child') : null;
+    var headerLabel = headerRow ? headerRow.querySelector('.section-label') : null;
+    var setLabel = document.getElementById('currentSetLabel');
+    var setRow = setLabel ? setLabel.parentNode : null;
+    var resetBtn = setRow ? setRow.querySelector('button') : null;
+    var detailBtn = exerciseCard ? exerciseCard.querySelector('button[onclick*="openCurrentExerciseChart"]') : null;
+    var addBtn = exerciseCard ? exerciseCard.querySelector('button[onclick*="openAddExerciseModal"]') : null;
+    /* 原文は絵文字込みで固定(Craft/Auditの絵文字除去より後に退避すると
+       他テーマ復元時に絵文字が永久消失するため) */
+    var origText = new WeakMap();
+    if (detailBtn) origText.set(detailBtn, '📈 成長曲線・詳細');
+    if (addBtn) origText.set(addBtn, '＋ 種目追加');
+    if (resetBtn) origText.set(resetBtn, 'セット数リセット');
+    if (plate) origText.set(plate, '🏋️ プレート計算');
+
+    /* 成果サマリー出口(常設DOM、表示はCSSでiOSのみ) */
+    var todayCard = document.getElementById('todaySetsCard');
+    if (todayCard && !todayCard.querySelector('.focus-summary-btn')) {
+        var summaryBtn = document.createElement('button');
+        summaryBtn.type = 'button';
+        summaryBtn.className = 'focus-summary-btn';
+        summaryBtn.innerHTML = '<span>本日の成果サマリー</span><span class="focus-summary-chev">›</span>';
+        summaryBtn.addEventListener('click', function () {
+            if (typeof openSummaryModal === 'function') openSummaryModal();
+        });
+        todayCard.appendChild(summaryBtn);
+    }
+
+    function setText(el, text) {
+        if (el && el.textContent !== text) el.textContent = text;
+    }
+    function restoreText(btn) {
+        if (btn && origText.has(btn)) setText(btn, origText.get(btn));
+    }
+
+    function apply() {
+        if (applied) return;
+        applied = true;
+        if (cat && pickerModal && pickerSearch) {
+            pickerSearch.parentNode.insertBefore(cat, pickerSearch);
+        }
+        var tab = document.getElementById('tab-workout');
+        if (plate && tab) tab.appendChild(plate);
+        setText(plate, 'プレート');
+        if (headerLabel) headerLabel.classList.add('focus-hide-label');
+        if (headerRow && setLabel) headerRow.insertBefore(setLabel, headerRow.firstChild);
+        if (headerRow && resetBtn) {
+            resetBtn.classList.add('focus-reset-btn');
+            headerRow.insertBefore(resetBtn, setLabel ? setLabel.nextSibling : headerRow.firstChild);
+        }
+        if (setRow) setRow.classList.add('focus-empty-row');
+        setText(detailBtn, '詳細');
+        setText(addBtn, '＋追加');
+        setText(resetBtn, 'リセット');
+        shortenLabels();
+        decorateSetRows();
+    }
+    function restore() {
+        if (!applied) return;
+        applied = false;
+        if (cat && catHome.parentNode) catHome.parentNode.insertBefore(cat, catHome.nextSibling);
+        if (plate && plateHome.parentNode) plateHome.parentNode.insertBefore(plate, plateHome.nextSibling);
+        if (headerLabel) headerLabel.classList.remove('focus-hide-label');
+        if (setRow && setLabel) setRow.insertBefore(setLabel, setRow.firstChild);
+        if (setRow && resetBtn) {
+            resetBtn.classList.remove('focus-reset-btn');
+            resetBtn.style.display = '';
+            setRow.appendChild(resetBtn);
+        }
+        if (setRow) setRow.classList.remove('focus-empty-row');
+        [detailBtn, addBtn, resetBtn, plate].forEach(restoreText);
+        var timerLabel = document.querySelector('#timerCard .section-label');
+        if (timerLabel && timerLabel.firstChild && timerLabel.firstChild.nodeType === 3) {
+            timerLabel.firstChild.textContent = '休憩タイマー設定 ';
+        }
+        if (typeof syncTimerCurrentLabel === 'function') { try { syncTimerCurrentLabel(); } catch (e) {} }
+        var tBtn = document.getElementById('timerToggleBtn');
+        if (tBtn) {
+            tBtn.removeAttribute('aria-label');
+            setText(tBtn, (timerWrap && timerWrap.style.display !== 'none') ? '▴ 閉じる' : '▾ 開く');
+        }
+        var rBtn = document.getElementById('rpeToggleBtn');
+        if (rBtn) {
+            var rpeRow = document.getElementById('rpeRow');
+            setText(rBtn, (rpeRow && rpeRow.style.display !== 'none')
+                ? '− 詳細（きつさ RPE）を閉じる' : '＋ 詳細（きつさ RPE）');
+        }
+        var timerCardEl = document.getElementById('timerCard');
+        if (timerCardEl) timerCardEl.classList.remove('focus-expanded');
+        var suggest = document.getElementById('suggestRow');
+        if (suggest) suggest.classList.remove('focus-basis-open');
+        if (typeof renderWeightSuggestion === 'function') { try { renderWeightSuggestion(); } catch (e) {} }
+        document.querySelectorAll('.set-item-card.focus-revealed').forEach(function (r) {
+            r.classList.remove('focus-revealed');
+        });
+        decorateSetRows();
+    }
+    function sync() { if (isIos()) apply(); else restore(); }
+
+    /* --- ラベル短縮(副次行・目安)。同値代入を避けObserver無限ループを防ぐ --- */
+    function shortenLabels() {
+        if (!isIos()) return;
+        var timerLabel = document.querySelector('#timerCard .section-label');
+        if (timerLabel) {
+            var node = timerLabel.firstChild;
+            if (node && node.nodeType === 3 && node.textContent.indexOf('休憩タイマー設定') >= 0) {
+                node.textContent = '休憩 ';
+            }
+            var cur = document.getElementById('timerCurrentLabel');
+            if (cur) {
+                var m = cur.textContent.match(/(\d+)\s*秒/);
+                if (m) setText(cur, m[1] + 's');
+            }
+        }
+        var timerBtn = document.getElementById('timerToggleBtn');
+        if (timerBtn) {
+            var tOpen = timerWrap && timerWrap.style.display !== 'none';
+            setText(timerBtn, tOpen ? '▴' : '▾');
+            if (timerBtn.getAttribute('aria-label') !== '休憩タイマー設定') {
+                timerBtn.setAttribute('aria-label', '休憩タイマー設定');
+            }
+        }
+        var rpeBtn = document.getElementById('rpeToggleBtn');
+        if (rpeBtn) {
+            var rpeRowEl = document.getElementById('rpeRow');
+            var open = rpeRowEl && rpeRowEl.style.display !== 'none';
+            setText(rpeBtn, open ? 'RPE −' : 'RPE ＋');
+        }
+        var suggest = document.getElementById('suggestRow');
+        if (suggest && suggest.style.display !== 'none') {
+            var lab = suggest.querySelector(':scope > div:first-child');
+            if (lab && lab.textContent !== '目安' && !suggest.classList.contains('focus-basis-open')) {
+                lab.dataset.basis = lab.textContent;
+                lab.title = lab.textContent;
+                lab.textContent = '目安';
+            }
+        }
+        /* リセットは第2セット以降のみ(第1セットでは無意味なノイズ+誤タップ源) */
+        if (resetBtn && setLabel) {
+            var isFirst = /第\s*1\s*セット/.test(setLabel.textContent);
+            resetBtn.style.display = isFirst ? 'none' : '';
+        }
+        /* 0セット時は開始シートを上位へ(CSS order切替) */
+        var tab = document.getElementById('tab-workout');
+        var badge = document.getElementById('todaySetsCountBadge');
+        if (tab && badge) {
+            tab.classList.toggle('focus-zero-sets', /全\s*0\s*セット/.test(badge.textContent));
+        }
+    }
+    var labelTimer = null;
+    function scheduleLabels() {
+        clearTimeout(labelTimer);
+        labelTimer = setTimeout(function () { shortenLabels(); decorateSetRows(); }, 30);
+    }
+    /* 長文フラッシュ防止: トグル系は実行直後に同期短縮 */
+    ['toggleRpeRow', 'toggleTimerCard', 'setTimer', 'renderWeightSuggestion'].forEach(function (name) {
+        if (typeof window[name] === 'function') {
+            var prev = window[name];
+            window[name] = function () {
+                var v = prev.apply(this, arguments);
+                shortenLabels();
+                return v;
+            };
+        }
+    });
+    /* 目安ラベルタップで根拠を表示/非表示 */
+    var suggestEl0 = document.getElementById('suggestRow');
+    if (suggestEl0) {
+        suggestEl0.addEventListener('click', function (e) {
+            if (!isIos()) return;
+            var lab = suggestEl0.querySelector(':scope > div:first-child');
+            if (!lab || e.target !== lab) return;
+            var open = suggestEl0.classList.toggle('focus-basis-open');
+            lab.textContent = open ? (lab.dataset.basis || lab.title || '目安') : '目安';
+        });
+    }
+    /* タイマー副次ピル全体をタップ可能に(ラベル側のデッドゾーン解消) */
+    var timerCard0 = document.getElementById('timerCard');
+    if (timerCard0) {
+        timerCard0.addEventListener('click', function (e) {
+            if (!isIos()) return;
+            if (e.target.closest('#timerToggleBtn') || e.target.closest('#timerWrap')) return;
+            if (e.target.closest('div') === timerCard0.querySelector(':scope > div:first-child') ||
+                timerCard0.querySelector(':scope > div:first-child').contains(e.target)) {
+                if (typeof toggleTimerCard === 'function') toggleTimerCard();
+            }
+        });
+    }
+
+    /* --- タイマー展開時は副次行から全幅へ --- */
+    var timerWrap = document.getElementById('timerWrap');
+    function syncTimerExpanded() {
+        var timerCard = document.getElementById('timerCard');
+        if (!timerCard || !timerWrap) return;
+        timerCard.classList.toggle('focus-expanded', isIos() && timerWrap.style.display !== 'none');
+    }
+    if (timerWrap && window.MutationObserver) {
+        new MutationObserver(function () { syncTimerExpanded(); scheduleLabels(); })
+            .observe(timerWrap, { attributes: true, attributeFilter: ['style'] });
+    }
+    var rpeRowObs = document.getElementById('rpeRow');
+    if (rpeRowObs && window.MutationObserver) {
+        new MutationObserver(scheduleLabels)
+            .observe(rpeRowObs, { attributes: true, attributeFilter: ['style'] });
+    }
+
+    /* --- ピッカー内カテゴリ: 一時フィルタ(本体に触れない) --- */
+    var pickerCat = '全て';
+    var prevFilterWorkoutCat = (typeof filterWorkoutCat === 'function') ? filterWorkoutCat : null;
+    function syncCatActive() {
+        if (!cat) return;
+        cat.querySelectorAll('.cat-btn').forEach(function (b) {
+            b.classList.toggle('active', b.textContent.trim() === pickerCat);
+        });
+    }
+    function renderPickerTemp() {
+        var listEl = document.getElementById('exercisePickerList');
+        var select = document.getElementById('exerciseSelect');
+        if (!listEl || !select || typeof defaultExercises === 'undefined') return;
+        var q = (pickerSearch && pickerSearch.value || '').trim();
+        var current = select.value;
+        var counts = {};
+        if (typeof workoutLogs !== 'undefined') {
+            Object.values(workoutLogs).forEach(function (day) {
+                (day || []).forEach(function (s) { counts[s.exerciseName] = (counts[s.exerciseName] || 0) + 1; });
+            });
+        }
+        var items = defaultExercises.filter(function (e) {
+            return pickerCat === '全て' || e.category === pickerCat;
+        }).slice().sort(function (a, b) {
+            return (!!b.fav - !!a.fav) || ((counts[b.name] || 0) - (counts[a.name] || 0));
+        });
+        listEl.innerHTML = '';
+        var shown = 0;
+        var lastByEx = (typeof computeCategoryStats === 'function') ? computeCategoryStats().lastByEx : {};
+        items.forEach(function (e) {
+            var label = e.name + ' (' + e.category + ')';
+            if (q && e.name.indexOf(q) < 0 && label.indexOf(q) < 0) return;
+            shown++;
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'exercise-row';
+            var nameSpan = document.createElement('span');
+            nameSpan.textContent = label;
+            nameSpan.style.cssText = 'font-size:0.98rem;' +
+                (e.name === current ? 'font-weight:bold; color:var(--accent);' : '');
+            b.appendChild(nameSpan);
+            var ld = lastByEx[e.name];
+            if (ld && typeof daysBetweenStr === 'function' && typeof getRealTodayStr === 'function') {
+                var dd = daysBetweenStr(ld, getRealTodayStr());
+                var ls = document.createElement('span');
+                ls.textContent = dd === 0 ? '今日実施' : dd === 1 ? '昨日' : dd + '日前';
+                ls.style.cssText = 'font-size:0.72rem; color:var(--text-sub); margin-left:8px;';
+                b.appendChild(ls);
+            }
+            if (e.name === current) {
+                var chk = document.createElement('span');
+                chk.textContent = '✓';
+                chk.style.color = 'var(--accent)';
+                b.appendChild(chk);
+            }
+            b.onclick = function () { selectExerciseFromPicker(e.name); };
+            listEl.appendChild(b);
+        });
+        if (!shown) {
+            var div = document.createElement('div');
+            div.style.cssText = 'color:var(--text-sub); text-align:center; padding:14px; font-size:0.88rem;';
+            div.textContent = '該当する種目がありません';
+            listEl.appendChild(div);
+        }
+    }
+    if (cat) {
+        cat.addEventListener('click', function (e) {
+            if (!isIos()) return;
+            var btn = e.target.closest ? e.target.closest('.cat-btn') : null;
+            if (!btn) return;
+            e.preventDefault();
+            e.stopPropagation();
+            pickerCat = btn.textContent.trim();
+            syncCatActive();
+            renderPickerTemp();
+        }, true);
+    }
+    if (typeof renderExercisePickerList === 'function') {
+        var prevRenderPicker = renderExercisePickerList;
+        renderExercisePickerList = function () {
+            if (isIos()) { renderPickerTemp(); return; }
+            return prevRenderPicker.apply(this, arguments);
+        };
+    }
+    if (typeof openExercisePicker === 'function') {
+        var prevOpenPicker = openExercisePicker;
+        openExercisePicker = function () {
+            if (isIos()) { pickerCat = '全て'; syncCatActive(); }
+            return prevOpenPicker.apply(this, arguments);
+        };
+    }
+    if (typeof selectExerciseFromPicker === 'function') {
+        var prevSelectPicker = selectExerciseFromPicker;
+        selectExerciseFromPicker = function (name) {
+            var select = document.getElementById('exerciseSelect');
+            var exists = select && Array.from(select.options).some(function (o) { return o.value === name; });
+            if (!exists && prevFilterWorkoutCat) {
+                /* 他テーマで絞り込んだ選択肢のままなら全件に戻してから選ぶ */
+                prevFilterWorkoutCat('全て');
+            }
+            return prevSelectPicker.apply(this, arguments);
+        };
+    }
+
+    /* --- セット行: ⋯ボタン/タップ/左スワイプ/長押しで編集・削除を開く --- */
+    var list = document.getElementById('todaySetsList');
+    function decorateSetRows() {
+        if (!list) return;
+        list.querySelectorAll('.set-item-card').forEach(function (row) {
+            row.removeAttribute('tabindex');
+            row.removeAttribute('role');
+            row.removeAttribute('aria-label');
+            var menu = row.querySelector('.focus-set-menu-btn');
+            if (!menu) {
+                menu = document.createElement('button');
+                menu.type = 'button';
+                menu.className = 'focus-set-menu-btn';
+                menu.textContent = '⋯';
+                menu.setAttribute('aria-label', '編集・削除を表示');
+                row.appendChild(menu);
+            }
+            menu.setAttribute('aria-expanded',
+                row.classList.contains('focus-revealed') ? 'true' : 'false');
+        });
+    }
+    function toggleRow(row, force) {
+        var willOpen = (typeof force === 'boolean') ? force : !row.classList.contains('focus-revealed');
+        list.querySelectorAll('.set-item-card.focus-revealed').forEach(function (r) {
+            if (r !== row) {
+                r.classList.remove('focus-revealed');
+                var m = r.querySelector('.focus-set-menu-btn');
+                if (m) m.setAttribute('aria-expanded', 'false');
+            }
+        });
+        row.classList.toggle('focus-revealed', willOpen);
+        var menu = row.querySelector('.focus-set-menu-btn');
+        if (menu) menu.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+    if (list) {
+        var suppressClick = false, startX = 0, startY = 0, pressTimer = null, pressRow = null;
+        list.addEventListener('click', function (e) {
+            if (!isIos() || suppressClick) return;
+            if (e.target.closest('.set-item-actions')) return;
+            var row = e.target.closest('.set-item-card');
+            if (row) toggleRow(row);
+        });
+        list.addEventListener('touchstart', function (e) {
+            if (!isIos() || !e.touches[0]) return;
+            startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+            pressRow = e.target.closest ? e.target.closest('.set-item-card') : null;
+            clearTimeout(pressTimer);
+            if (pressRow && !e.target.closest('.set-item-actions') &&
+                !e.target.closest('.focus-set-menu-btn')) {
+                pressTimer = setTimeout(function () {
+                    toggleRow(pressRow, true);
+                    suppressClick = true;
+                    setTimeout(function () { suppressClick = false; }, 350);
+                }, 450);
+            }
+        }, { passive: true });
+        list.addEventListener('touchmove', function (e) {
+            if (!e.touches[0]) return;
+            if (Math.abs(e.touches[0].clientX - startX) > 10 ||
+                Math.abs(e.touches[0].clientY - startY) > 10) clearTimeout(pressTimer);
+        }, { passive: true });
+        list.addEventListener('touchend', function (e) {
+            clearTimeout(pressTimer);
+            if (!isIos() || !e.changedTouches[0] || !pressRow) return;
+            var dx = e.changedTouches[0].clientX - startX;
+            var dy = e.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5 &&
+                !e.target.closest('.set-item-actions')) {
+                toggleRow(pressRow, dx < 0);
+                suppressClick = true;
+                setTimeout(function () { suppressClick = false; }, 350);
+            }
+        }, { passive: true });
+        if (window.MutationObserver) {
+            new MutationObserver(scheduleLabels).observe(list, { childList: true });
+        }
+    }
+
+    if (window.MutationObserver) {
+        new MutationObserver(function () { sync(); scheduleLabels(); })
+            .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        var suggestEl = document.getElementById('suggestRow');
+        if (suggestEl) new MutationObserver(scheduleLabels)
+            .observe(suggestEl, { childList: true, subtree: true });
+        var rpeBtnEl = document.getElementById('rpeToggleBtn');
+        if (rpeBtnEl) new MutationObserver(scheduleLabels)
+            .observe(rpeBtnEl, { childList: true, characterData: true, subtree: true });
+        var timerCur = document.getElementById('timerCurrentLabel');
+        if (timerCur) new MutationObserver(scheduleLabels)
+            .observe(timerCur, { childList: true, characterData: true, subtree: true });
+        if (setLabel) new MutationObserver(scheduleLabels)
+            .observe(setLabel, { childList: true, characterData: true, subtree: true });
+        var badgeEl = document.getElementById('todaySetsCountBadge');
+        if (badgeEl) new MutationObserver(scheduleLabels)
+            .observe(badgeEl, { childList: true, characterData: true, subtree: true });
+    }
+    sync();
+    syncTimerExpanded();
+    scheduleLabels();
 })();
     </script>
 </body>
