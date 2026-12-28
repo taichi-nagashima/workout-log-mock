@@ -7660,6 +7660,7 @@ html:not([data-theme="senior"]) .mock-set-in { animation: mockSetIn 0.9s ease-ou
 }
 @keyframes mockCheckDraw { to { stroke-dashoffset: 0; } }
 
+
 /* 設定モーダル内のモック注記 */
 .mock-note {
     background: color-mix(in srgb, var(--gold) 14%, transparent);
@@ -8533,6 +8534,243 @@ html[data-theme="ios"] .bold-hero-main{overflow:hidden}
 html[data-theme="ios"] .rpe-chip{padding:0 12px;font-size:13px}
 html[data-theme="ios"] #todayLogHeaderLabel{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-theme="ios"] .set-item-card{border-bottom:1px solid var(--sep)!important}
+
+/* ============================================================
+   TEXTBOOK V5 (2026-12-29) — 「良いUI」完全教本2026 の適用層
+   第6章 3層トークン / 第7章 日本語組版 / 第8-9章 WCAG・ARIA /
+   第10章 8状態 / 第12章 流体・クラフト / 第19章 監査
+   iOSテーマ中心。senior(シンプル)は一切変更しない。
+   ============================================================ */
+
+/* --- 第6章: 3層トークン L1 Primitive → L2 Semantic → L3 Component --- */
+html[data-theme="ios"]{
+  --ref-ink-900:#1D1D1F; --ref-ink-600:#5A5A5E; --ref-paper-50:#F2F2F7;
+  --ref-white:#FFFFFF; --ref-blue-700:#0062CC; --ref-blue-600:#0070E0;
+  --ref-blue-400:#409CFF; --ref-night-950:#0A0A0C; --ref-night-900:#1C1C1E;
+  --ref-night-800:#2C2C2E; --ref-mist-100:#F5F5F7; --ref-mist-400:#AEAEB2;
+  --ios-bg-canvas:var(--ref-paper-50);
+  --ios-surface-1:var(--ref-white);
+  --ios-surface-2:#F7F7FA;
+  --ios-text-primary:var(--ref-ink-900);
+  --ios-text-secondary:var(--ref-ink-600);
+  --ios-accent-solid:var(--ref-blue-700);
+  --ios-accent-text:var(--ref-blue-700);
+  --ios-border-ctrl:#8A8A8E;
+  --ios-hero-bg:#17171A;
+  --ios-hero-text:var(--ref-mist-100);
+  --btn-primary-bg:var(--ios-accent-solid);
+  --btn-primary-text:#FFFFFF;
+  --card-surface-bg:var(--ios-surface-1);
+  --input-border:var(--ios-border-ctrl);
+  /* 既存変数をSemantic経由に寄せる（テーマ切替はここだけ） */
+  --bg-color:var(--ios-bg-canvas);
+  --card-bg:var(--ios-surface-1);
+  --card-hover:var(--ios-surface-2);
+  --text-main:var(--ios-text-primary);
+  --text-sub:var(--ios-text-secondary);
+  --label-2:var(--ios-text-secondary);
+  --mock-accent-text:var(--ios-accent-text);
+}
+@media (prefers-color-scheme:dark){
+  html[data-theme="ios"]{
+    --ios-bg-canvas:var(--ref-night-950);
+    --ios-surface-1:var(--ref-night-900);
+    --ios-surface-2:var(--ref-night-800);
+    --ios-text-primary:var(--ref-mist-100);
+    --ios-text-secondary:var(--ref-mist-400);
+    --ios-accent-solid:var(--ref-blue-600);
+    --ios-accent-text:var(--ref-blue-400);
+    --ios-border-ctrl:#7C7C80;
+    --ios-hero-bg:var(--ref-night-900);
+  }
+}
+
+/* --- 第7章: 日本語組版（iOSフォントを子要素まで効かせる） --- */
+html[data-theme="ios"] body,
+html[data-theme="ios"] button,
+html[data-theme="ios"] input,
+html[data-theme="ios"] select,
+html[data-theme="ios"] textarea{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+html[data-theme="ios"] body{
+  line-height:1.6; line-break:strict; overflow-wrap:anywhere;
+  text-autospace:normal; word-break:normal;
+}
+html[data-theme="ios"] .header-title,
+html[data-theme="ios"] .modal-header h3,
+html[data-theme="ios"] .section-label,
+html[data-theme="ios"] .bold-exercise .picker-display,
+html[data-theme="ios"] .bold-hero-title{
+  font-feature-settings:"palt" 1; font-kerning:normal; text-wrap:balance;
+}
+/* 入力16px未満のiOS自動ズーム防止（第19章#5） */
+html[data-theme="ios"] input,
+html[data-theme="ios"] select,
+html[data-theme="ios"] textarea{font-size:max(16px,1rem)}
+
+/* --- 第8章 SC2.4.11: フォーカスが固定バーに隠れない --- */
+html:not([data-theme="senior"]) :is(button,input,select,textarea,a,[tabindex]){
+  scroll-margin-top:132px; scroll-margin-bottom:116px;
+}
+html[data-theme="ios"] :focus-visible{
+  outline:3px solid var(--ios-accent-text); outline-offset:2px;
+}
+
+/* --- 第4章 von Restorff / 第1章 1画面1主行動:
+   青は記録ボタンだけ。副次操作は無彩色に落とす --- */
+html[data-theme="ios"] .sound-test-btn,
+html[data-theme="ios"] .bold-exercise .action-icon-btn,
+html[data-theme="ios"] .record-skip-btn,
+html[data-theme="ios"] #plateCalcBtn,
+html[data-theme="ios"] #currentSetLabel{color:var(--ios-text-primary)}
+html[data-theme="ios"] .header-title .pro,
+html[data-theme="ios"] .header-title span{color:var(--ios-text-secondary)}
+html[data-theme="ios"] .record-exec-btn{background:var(--btn-primary-bg);color:var(--btn-primary-text)}
+html[data-theme="ios"] .add-ex-btn,
+html[data-theme="ios"] .rpe-chip.active{background:var(--ios-accent-solid)!important;color:#FFF!important}
+html[data-theme="ios"] .record-skip-btn{font-weight:700}
+html[data-theme="ios"] .record-skip-btn small{color:var(--ios-text-secondary);font-weight:500}
+
+/* --- 第6章 ダーク4原則: 純黒同化の解消・明度で階層 --- */
+html[data-theme="ios"] #boldHero,
+html[data-theme="ios"] #weeklyGoalCard{
+  background:var(--ios-hero-bg); color:var(--ios-hero-text);
+  border:1px solid rgba(255,255,255,.10);
+}
+@media (prefers-color-scheme:dark){
+  html[data-theme="ios"] .modal-content{background:var(--ios-surface-1)}
+  html[data-theme="ios"] .modal-content .card{background:var(--ios-surface-2)}
+  html[data-theme="ios"] .nav-item.active{background:var(--ref-mist-100);color:var(--ref-night-950)}
+  html[data-theme="ios"] .cat-btn.active{background:var(--ref-mist-100)!important;color:var(--ref-night-950)!important}
+}
+
+/* --- 第12章 視覚クラフト: 多層ライティング（影の乱用はしない） --- */
+html[data-theme="ios"] .card,
+html[data-theme="ios"] #timerCard>div:first-child,
+html[data-theme="ios"] #rpeToggleBtn,
+html[data-theme="ios"] #plateCalcBtn{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(15,23,42,.05),0 6px 16px -8px rgba(15,23,42,.14);
+}
+@media (prefers-color-scheme:dark){
+  html[data-theme="ios"] .card,
+  html[data-theme="ios"] #timerCard>div:first-child,
+  html[data-theme="ios"] #rpeToggleBtn,
+  html[data-theme="ios"] #plateCalcBtn{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  }
+}
+/* 入力・副次ボタンの境界を判読可能に（SC1.4.11） */
+html[data-theme="ios"] .search-input,
+html[data-theme="ios"] .form-input,
+html[data-theme="ios"] #timerCard>div:first-child,
+html[data-theme="ios"] #rpeToggleBtn,
+html[data-theme="ios"] #plateCalcBtn{border-color:color-mix(in srgb,var(--ios-border-ctrl) 55%,transparent)}
+
+/* --- 第10章 状態UI: 同期ピル / 空状態 / AI由来 / トーストUndo --- */
+.tb-sync-pill{display:none}
+html[data-theme="ios"] .tb-sync-pill{
+  display:inline-flex;align-items:center;gap:6px;min-height:32px;
+  padding:0 10px;border-radius:999px;background:var(--mock-fill);
+  color:var(--ios-text-secondary);font-size:11px;font-weight:700;white-space:nowrap;
+}
+html[data-theme="ios"] .tb-sync-pill::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--success);flex:0 0 auto;
+}
+html[data-theme="ios"] .tb-sync-pill.offline::before{background:var(--gold)}
+.tb-empty{display:none}
+html[data-theme="ios"] .tb-empty{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:28px 16px;text-align:center;color:var(--ios-text-secondary);font-size:14px;line-height:1.6;
+}
+html[data-theme="ios"] .tb-empty button{
+  min-height:44px;padding:0 18px;border:none;border-radius:999px;
+  background:var(--mock-fill);color:var(--ios-text-primary);font-weight:700;cursor:pointer;
+}
+.tb-ai-label{display:none}
+html[data-theme="ios"] .tb-ai-label{
+  display:block;margin:0 0 10px;padding:10px 12px;border-radius:12px;
+  background:var(--mock-fill);color:var(--ios-text-secondary);
+  font-size:12px;line-height:1.6;
+}
+html[data-theme="ios"] .tb-ai-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+html[data-theme="ios"] .tb-ai-check input{width:22px;height:22px;accent-color:var(--ios-accent-solid);flex:0 0 auto}
+html[data-theme="ios"] .tb-ai-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+html[data-theme="ios"] .tb-ai-actions .record-exec-btn{margin:0}
+html[data-theme="ios"] .tb-trend{display:block;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ios-text-primary)}
+html:not([data-theme="senior"]) .toast{display:flex;align-items:center;gap:12px;justify-content:center}
+.tb-toast-action{display:none}
+html:not([data-theme="senior"]) .tb-toast-action{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
+  border:none;border-radius:999px;background:rgba(255,255,255,.18);
+  color:inherit;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+html:not([data-theme="senior"]) .tb-toast-action[hidden]{display:none}
+
+/* --- 第12章 流体シート: グラバー --- */
+.tb-grabber{display:none}
+html[data-theme="ios"] .tb-grabber{
+  display:block;width:36px;height:5px;border-radius:999px;
+  background:color-mix(in srgb,var(--ios-text-secondary) 45%,transparent);
+  margin:0 auto 10px;flex:0 0 auto;touch-action:none;cursor:grab;
+}
+html[data-theme="ios"] .modal-content{will-change:transform}
+html[data-theme="ios"] .close-modal,
+html[data-theme="ios"] .close-btn{min-width:44px;min-height:44px}
+
+/* --- 第12章 Container Queries: ヒーローが自律縮小 --- */
+html[data-theme="ios"] #boldHero{container-type:inline-size}
+@container (max-width:340px){
+  html[data-theme="ios"] .bold-hero-stat b{font-size:14px}
+  html[data-theme="ios"] .bold-hero-title{font-size:15px}
+  html[data-theme="ios"] .bold-ring{width:34px;height:34px}
+}
+
+/* --- 第12章 View Transitions（対応環境のみ・短く） --- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:200ms}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  html:not([data-theme="senior"]) .nav-item svg{transition:none}
+}
+/* 非iOSテーマに残るovershootをsoft settleへ（第12章 臨界減衰） */
+html:not([data-theme="senior"]) .nav-item svg{transition:transform .24s cubic-bezier(.32,.72,0,1)}
+
+/* --- 第19章#1 prefers-contrast --- */
+@media (prefers-contrast:more){
+  html[data-theme="ios"]{
+    --ios-text-secondary:#3A3A3C; --ios-border-ctrl:#3A3A3C;
+    --mock-glass:var(--ios-surface-1);
+  }
+  html[data-theme="ios"] .card{border:1px solid var(--ios-border-ctrl)}
+}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){
+  html[data-theme="ios"]{--ios-text-secondary:#E5E5EA;--ios-border-ctrl:#E5E5EA}
+}
+@media (forced-colors:active){
+  html[data-theme="ios"] .card,
+  html[data-theme="ios"] .record-exec-btn,
+  html[data-theme="ios"] .nav-bar{border:1px solid CanvasText}
+}
+
+html[data-theme="ios"] .tb-ai-check input[type="checkbox"]{width:24px!important;height:24px!important;flex:0 0 24px;accent-color:var(--ios-accent-solid);margin:0;padding:0}
+html[data-theme="ios"] .tb-ai-check>div{min-width:0}
+html[data-theme="ios"] .tb-toast-text{text-align:left;line-height:1.45}
+html[data-theme="ios"] .tb-toast-action{flex:0 0 auto}
+html[data-theme="ios"] .modal-header h3[tabindex="-1"]:focus{outline:none}
+
+/* Textbook V5 review fixes (Antigravity phase2) */
+html:not([data-theme="senior"]) .toast.show .tb-toast-action{pointer-events:auto}
+html[data-theme="ios"] input:not(.swipeb-input),html[data-theme="ios"] select,html[data-theme="ios"] textarea{font-size:max(16px,1rem)!important}
+html[data-theme="ios"] .modal-header{touch-action:none}
+html[data-theme="ios"] .header-title span{color:var(--ios-text-secondary)!important}
+html[data-theme="ios"] .timer-btn.active{background:var(--ios-accent-solid)!important;color:#fff!important}
+html[data-theme="ios"] .search-input,html[data-theme="ios"] .form-input{border:1px solid var(--ios-border-ctrl)!important}
+html[data-theme="ios"] #timerToggleBtn{color:var(--ios-text-primary)!important}
+html[data-theme="ios"] .cal-nav-btn,html[data-theme="ios"] .action-icon-btn:not(.accent):not(.danger){color:var(--ios-text-primary)}
+html[data-theme="ios"] .tb-sync-pill{margin-bottom:10px}
+html:not([data-theme="senior"]) .tb-toast-action{background:color-mix(in srgb,currentColor 16%,transparent)}
+html[data-theme="ios"] .modal-header h3[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+@container (max-width:340px){html[data-theme="ios"] .bold-ring svg{width:34px;height:34px}}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -9474,7 +9712,7 @@ html[data-theme="ios"] .set-item-card{border-bottom:1px solid var(--sep)!importa
         }
         /* 0セット時は開始シートを上位へ(CSS order切替) */
         var tab = document.getElementById('tab-workout');
-        var badge = document.getElementById('todaySetsCountBadge');
+        var badge = document.getElementById('todayTotalSetsBadge');
         if (tab && badge) {
             tab.classList.toggle('focus-zero-sets', /全\s*0\s*セット/.test(badge.textContent));
         }
@@ -9732,13 +9970,678 @@ html[data-theme="ios"] .set-item-card{border-bottom:1px solid var(--sep)!importa
             .observe(timerCur, { childList: true, characterData: true, subtree: true });
         if (setLabel) new MutationObserver(scheduleLabels)
             .observe(setLabel, { childList: true, characterData: true, subtree: true });
-        var badgeEl = document.getElementById('todaySetsCountBadge');
+        var badgeEl = document.getElementById('todayTotalSetsBadge');
         if (badgeEl) new MutationObserver(scheduleLabels)
             .observe(badgeEl, { childList: true, characterData: true, subtree: true });
     }
     sync();
     syncTimerExpanded();
     scheduleLabels();
+})();
+
+/* ============================================================
+   TEXTBOOK V5 (2026-12-29) — 「良いUI」完全教本2026 の適用層
+   第1章 Undo / 第8-9章 ARIA契約 / 第10章 8状態 /
+   第12章 流体シート・View Transitions / 第15章 AI透明性
+   既存関数はラップのみ。senior(シンプル)は一切変更しない。
+   ============================================================ */
+(function () {
+    'use strict';
+    function theme() { return document.documentElement.getAttribute('data-theme'); }
+    function isIos() { return theme() === 'ios'; }
+    function isSenior() { return theme() === 'senior'; }
+    function motionOK() {
+        return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+    function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+    /* ---------- トースト: live region + タイマー競合解消 + Undoアクション ---------- */
+    var toast = document.getElementById('toastMsg');
+    var toastText = null, toastAction = null, toastTimer = null;
+    if (toast) {
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        toastText = document.createElement('span');
+        toastText.className = 'tb-toast-text';
+        toastAction = document.createElement('button');
+        toastAction.type = 'button';
+        toastAction.className = 'tb-toast-action';
+        toastAction.textContent = '元に戻す';
+        toastAction.hidden = true;
+        toast.textContent = '';
+        toast.classList.remove('show');
+        toast.appendChild(toastText);
+        toast.appendChild(toastAction);
+    }
+    function showTbToast(text, actionLabel, onAction, ms) {
+        if (!toast) return;
+        if (!toast.contains(toastText) || !toast.contains(toastAction)) {
+            toast.textContent = '';
+            toast.appendChild(toastText);
+            toast.appendChild(toastAction);
+        }
+        clearTimeout(toastTimer);
+        toastText.textContent = text;
+        try { toastText.innerText = text; } catch (e) {}
+        if (actionLabel && onAction) {
+            toastAction.textContent = actionLabel;
+            toastAction.hidden = false;
+            toastAction.onclick = function () {
+                clearTimeout(toastTimer);
+                toast.classList.remove('show');
+                toastAction.hidden = true;
+                onAction();
+            };
+        } else {
+            toastAction.hidden = true;
+            toastAction.onclick = null;
+        }
+        toast.classList.add('show');
+        toastTimer = setTimeout(function () {
+            toast.classList.remove('show');
+            toastAction.hidden = true;
+        }, ms || 3000);
+    }
+    if (typeof showToast === 'function') {
+        var origShowToast = showToast;
+        showToast = function (text) {
+            if (window.__WORKOUT_MOCK__ && typeof text === 'string' && text.indexOf('通信ライブラリ') >= 0) return;
+            if (isSenior()) { clearTimeout(toastTimer); return origShowToast(text); }
+            showTbToast(text);
+        };
+    }
+
+    /* ---------- 第1章: 削除は即時実行＋Undo（確認モーダルより高速） ---------- */
+    if (typeof deleteSetRecord === 'function') {
+        var origDeleteSet = deleteSetRecord;
+        deleteSetRecord = function (dateStr, index) {
+            if (isSenior() || !workoutLogs[dateStr] || !workoutLogs[dateStr][index]) {
+                return origDeleteSet(dateStr, index);
+            }
+            var snapshot = clone(workoutLogs);
+            var name = workoutLogs[dateStr][index].exerciseName;
+            origDeleteSet(dateStr, index);
+            showTbToast(name + 'のセットを削除しました', '元に戻す', function () {
+                workoutLogs = snapshot;
+                persistLogs();
+                if (typeof syncExerciseCountsFromLogs === 'function') syncExerciseCountsFromLogs();
+                if (typeof onExerciseChange === 'function') onExerciseChange();
+                if (typeof renderCalendar === 'function') renderCalendar();
+                var m = document.getElementById('exerciseModal');
+                if (m && m.classList.contains('open') && typeof openExerciseDetail === 'function') {
+                    openExerciseDetail(currentDetailExName);
+                }
+                showTbToast('削除を取り消しました');
+            }, 5000);
+        };
+    }
+    if (typeof deleteRoutine === 'function') {
+        var origDeleteRoutine = deleteRoutine;
+        deleteRoutine = function (id) {
+            if (isSenior()) return origDeleteRoutine(id);
+            var snapshot = clone(loadRoutines());
+            var target = snapshot.find(function (r) { return r.id === id; });
+            origDeleteRoutine(id);
+            if (!target) return;
+            showTbToast('ルーティン「' + target.name + '」を削除しました', '元に戻す', function () {
+                saveRoutines(snapshot);
+                if (typeof renderRoutineList === 'function') renderRoutineList();
+                showTbToast('削除を取り消しました');
+            }, 5000);
+        };
+    }
+
+    /* ---------- 第9章: モーダル Dialog 契約 ---------- */
+    var modalStack = [];
+    var inertTargets = function () {
+        return [document.querySelector('header'), document.querySelector('.container'),
+                document.querySelector('.nav-bar'), document.getElementById('floatingTimerBar')]
+            .filter(Boolean);
+    };
+    function focusables(modal) {
+        return Array.from(modal.querySelectorAll(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), ' +
+            'textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'))
+            .filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+    }
+    function setupModals() {
+        document.querySelectorAll('.modal').forEach(function (modal) {
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            var h = modal.querySelector('.modal-header h3');
+            if (h) {
+                if (!h.id) h.id = modal.id + 'Title';
+                modal.setAttribute('aria-labelledby', h.id);
+            }
+            modal.querySelectorAll('.close-modal, .close-btn').forEach(function (b) {
+                b.setAttribute('aria-label', '閉じる');
+                if (b.dataset.tbOrigText === undefined) b.dataset.tbOrigText = b.textContent;
+                b.textContent = isIos() ? '✕' : b.dataset.tbOrigText;
+            });
+            var content = modal.querySelector('.modal-content');
+            if (content && !content.querySelector('.tb-grabber')) {
+                var g = document.createElement('div');
+                g.className = 'tb-grabber';
+                g.setAttribute('aria-hidden', 'true');
+                content.insertBefore(g, content.firstChild);
+            }
+        });
+    }
+    function onModalOpen(modal) {
+        if (isSenior() || modalStack.some(function (e) { return e.modal === modal; })) return;
+        var opener = document.activeElement;
+        var prev = modalStack[modalStack.length - 1];
+        if (prev) prev.modal.inert = true;
+        modalStack.push({ modal: modal, opener: opener });
+        if (modalStack.length === 1) {
+            inertTargets().forEach(function (el) { el.inert = true; });
+        }
+        var heading = modal.querySelector('.modal-header h3');
+        if (heading) heading.setAttribute('tabindex', '-1');
+        var first = modal.querySelector('#exercisePickerSearch, #searchMasterInput, #newExNameInput, #routineNameInput')
+            || heading
+            || focusables(modal).filter(function (el) { return !el.classList.contains('close-modal') && !el.classList.contains('close-btn'); })[0]
+            || focusables(modal)[0];
+        if (first) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }, 30);
+    }
+    function onModalClose(modal) {
+        var i = modalStack.findIndex(function (e) { return e.modal === modal; });
+        if (i < 0) return;
+        var entry = modalStack.splice(i, 1)[0];
+        var prev = modalStack[modalStack.length - 1];
+        if (prev) prev.modal.inert = false;
+        if (modalStack.length === 0) {
+            inertTargets().forEach(function (el) { el.inert = false; });
+        }
+        if (entry.opener && document.contains(entry.opener)) {
+            try { entry.opener.focus({ preventScroll: true }); } catch (e) { entry.opener.focus(); }
+        }
+    }
+    setupModals();
+    if (window.MutationObserver) {
+        document.querySelectorAll('.modal').forEach(function (modal) {
+            new MutationObserver(function () {
+                if (modal.classList.contains('open')) onModalOpen(modal);
+                else onModalClose(modal);
+            }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+        });
+    }
+    document.addEventListener('keydown', function (e) {
+        if (isSenior() || modalStack.length === 0) return;
+        var top = modalStack[modalStack.length - 1].modal;
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            var closeBtn = top.querySelector('.close-modal, .close-btn');
+            if (closeBtn) closeBtn.click(); else top.classList.remove('open');
+        } else if (e.key === 'Tab') {
+            var items = focusables(top);
+            if (items.length === 0) return;
+            var first = items[0], last = items[items.length - 1];
+            if (!items.includes(document.activeElement)) {
+                e.preventDefault(); (e.shiftKey ? last : first).focus();
+            } else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+    }, true);
+
+    /* ---------- 第12章: 流体シート（グラバー/ヘッダーを引いて閉じる） ---------- */
+    document.querySelectorAll('.modal').forEach(function (modal) {
+        var content = modal.querySelector('.modal-content');
+        if (!content) return;
+        var startY = 0, lastY = 0, lastT = 0, velocity = 0, dragging = false;
+        function down(e) {
+            if (!isIos() || !modal.classList.contains('open')) return;
+            if (e.target.closest('button, input, select, textarea, a')) return;
+            dragging = true;
+            startY = lastY = e.clientY; lastT = performance.now(); velocity = 0;
+            content.style.transition = 'none';
+            if (content.setPointerCapture && e.pointerId !== undefined) {
+                try { content.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+        }
+        function move(e) {
+            if (!dragging) return;
+            var now = performance.now();
+            var dy = Math.max(0, e.clientY - startY);
+            if (now > lastT) velocity = (e.clientY - lastY) / (now - lastT);
+            lastY = e.clientY; lastT = now;
+            content.style.transform = 'translateY(' + dy + 'px)';
+        }
+        var sheetTimer = null;
+        function cancelDrag() {
+            if (!dragging) return;
+            dragging = false;
+            content.style.transition = 'transform .24s cubic-bezier(.32,.72,0,1)';
+            content.style.transform = '';
+            setTimeout(function () { content.style.transition = ''; }, 260);
+        }
+        function up(e) {
+            if (!dragging) return;
+            dragging = false;
+            if (performance.now() - lastT > 120) velocity = 0;
+            var dy = Math.max(0, (e.clientY || lastY) - startY);
+            content.style.transition = 'transform .24s cubic-bezier(.32,.72,0,1)';
+            if (dy > 90 || velocity > 0.55) {
+                content.style.transform = 'translateY(100%)';
+                setTimeout(function () {
+                    var closeBtn = modal.querySelector('.close-modal, .close-btn');
+                    if (closeBtn) closeBtn.click(); else modal.classList.remove('open');
+                    content.style.transform = ''; content.style.transition = '';
+                }, motionOK() ? 180 : 0);
+            } else {
+                content.style.transform = '';
+                setTimeout(function () { content.style.transition = ''; }, 260);
+            }
+        }
+        content.addEventListener('pointerdown', function (e) {
+            if (e.target.closest('.tb-grabber, .modal-header')) down(e);
+        });
+        content.addEventListener('pointermove', move);
+        content.addEventListener('pointerup', up);
+        content.addEventListener('pointercancel', cancelDrag);
+    });
+
+    /* ---------- タブ: aria-current + View Transitions ---------- */
+    function syncNavAria() {
+        document.querySelectorAll('.nav-item').forEach(function (el) {
+            if (el.classList.contains('active')) el.setAttribute('aria-current', 'page');
+            else el.removeAttribute('aria-current');
+        });
+    }
+    if (typeof switchTab === 'function') {
+        var origSwitchTab = switchTab;
+        switchTab = function (tabId) {
+            var run = function () { origSwitchTab(tabId); syncNavAria(); };
+            var current = document.querySelector('.nav-item.active');
+            if (isIos() && motionOK() && document.startViewTransition && !document.hidden
+                && !(current && current.id === 'nav-' + tabId)) {
+                try {
+                    var vt = document.startViewTransition(run);
+                    if (vt && vt.finished) vt.finished.catch(function () {});
+                } catch (e) { run(); }
+            } else run();
+        };
+    }
+    syncNavAria();
+
+    /* ---------- セマンティック補強 ---------- */
+    function makeKeyboardOperable(el, label) {
+        if (!el || el.dataset.tbKeys) return;
+        el.dataset.tbKeys = '1';
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        if (label) el.setAttribute('aria-label', label);
+        el.addEventListener('keydown', function (e) {
+            if (isSenior() || e.target !== el) return;
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+        });
+    }
+    function syncPressed() {
+        document.querySelectorAll('.cat-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false');
+        });
+        document.querySelectorAll('.unit-toggle button').forEach(function (b) {
+            b.setAttribute('aria-pressed', b.classList.contains('selected') ? 'true' : 'false');
+        });
+        document.querySelectorAll('.theme-opt[data-theme-opt]').forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-theme-opt') === theme() ? 'true' : 'false');
+        });
+        document.querySelectorAll('.fav-btn').forEach(function (b) {
+            var on = b.classList.contains('active');
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.setAttribute('aria-label', on ? 'お気に入りを外す' : 'お気に入りに追加');
+        });
+    }
+    function decorateDynamic() {
+        if (isSenior()) { syncLegend(); return; }
+        makeKeyboardOperable(document.getElementById('headerDateStr'), '今日に戻る');
+        document.querySelectorAll('#timerOptions .timer-btn').forEach(function (b) {
+            makeKeyboardOperable(b, '休憩タイマー ' + (b.textContent || '').trim());
+            b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false');
+        });
+        var tgl = document.getElementById('timerToggleBtn');
+        if (tgl) tgl.setAttribute('aria-controls', 'timerWrap');
+        document.querySelectorAll('#calendarGrid .cal-date').forEach(function (d) {
+            makeKeyboardOperable(d, (d.textContent || '').trim() + '日の記録を見る');
+            if (d.classList.contains('selected')) d.setAttribute('aria-current', 'date');
+            else d.removeAttribute('aria-current');
+        });
+        document.querySelectorAll('#exerciseMasterList .exercise-row').forEach(function (row) {
+            var name = row.querySelector('h4');
+            var info = row.querySelector('.exercise-info') || row;
+            if (!info.dataset.tbKeys) {
+                info.addEventListener('click', function () { row.click(); });
+            }
+            makeKeyboardOperable(info, name ? name.textContent.trim() + 'の詳細を開く' : '種目の詳細を開く');
+        });
+
+        syncPressed();
+        syncLegend();
+        syncSpinbuttons();
+    }
+    var legendCats = ['胸', '背中', '肩', '腕', '脚', 'お尻', '腹筋', '有酸素'];
+    var legendOriginal = null;
+    function syncLegend() {
+        var dots = document.querySelectorAll('.cal-legend-dot');
+        if (!dots.length || typeof THEME_CAT_COLORS === 'undefined') return;
+        if (!legendOriginal) legendOriginal = Array.from(dots).map(function (d) { return d.style.background; });
+        if (isSenior()) {
+            dots.forEach(function (d, i) { d.style.background = legendOriginal[i]; });
+            return;
+        }
+        var map = THEME_CAT_COLORS[theme()] || THEME_CAT_COLORS.kinetic;
+        dots.forEach(function (d, i) { if (map[legendCats[i]]) d.style.background = map[legendCats[i]]; });
+    }
+    function syncSpinbuttons() {
+        if (!isIos()) return;
+        [['weightValue', '重量'], ['repsValue', '回数']].forEach(function (pair) {
+            var el = document.getElementById(pair[0]);
+            if (!el) return;
+            var host = el.closest('.input-display') || el;
+            var num = parseFloat((el.textContent || '').replace(/[^0-9.]/g, ''));
+            host.setAttribute('role', 'spinbutton');
+            host.setAttribute('aria-label', pair[1] + '（スワイプ、長押し、タップ入力、矢印キーで変更）');
+            host.setAttribute('aria-valuemin', '0');
+            if (!isNaN(num)) {
+                host.setAttribute('aria-valuenow', String(num));
+                host.setAttribute('aria-valuetext', el.textContent.trim());
+            }
+            host.removeAttribute('aria-valuemax');
+        });
+    }
+    if (typeof toggleRpeRow === 'function') {
+        var origToggleRpe = toggleRpeRow;
+        toggleRpeRow = function () {
+            origToggleRpe();
+            var btn = document.getElementById('rpeToggleBtn');
+            var row = document.getElementById('rpeRow');
+            if (btn && row) {
+                btn.setAttribute('aria-expanded', row.style.display !== 'none' ? 'true' : 'false');
+                btn.setAttribute('aria-controls', 'rpeRow');
+            }
+        };
+    }
+    var rpeBtn = document.getElementById('rpeToggleBtn');
+    if (rpeBtn) { rpeBtn.setAttribute('aria-expanded', 'false'); rpeBtn.setAttribute('aria-controls', 'rpeRow'); }
+    ['searchMasterInput', 'exercisePickerSearch'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('aria-label', '種目名・マシン名で検索');
+    });
+
+    /* ---------- 第10章 Empty: マスター検索0件に次の1歩 ---------- */
+    if (typeof renderMasterList === 'function') {
+        var origRenderMaster = renderMasterList;
+        renderMasterList = function () {
+            var r = origRenderMaster.apply(this, arguments);
+            decorateDynamic();
+            var list = document.getElementById('exerciseMasterList');
+            if (isIos() && list && list.querySelectorAll('.exercise-row').length === 0
+                && !list.querySelector('.tb-empty')) {
+                var empty = document.createElement('div');
+                empty.className = 'tb-empty';
+                empty.innerHTML = '<span>一致する種目がありません。<br>検索語を変えるか、絞り込みを解除してください。</span>';
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = '絞り込みを解除';
+                btn.onclick = function () {
+                    var input = document.getElementById('searchMasterInput');
+                    if (input) input.value = '';
+                    if (typeof filterMasterCat === 'function') filterMasterCat('全て');
+                    renderMasterList();
+                };
+                empty.appendChild(btn);
+                list.appendChild(empty);
+            }
+            return r;
+        };
+    }
+    if (typeof renderCalendar === 'function') {
+        var origRenderCalendar = renderCalendar;
+        renderCalendar = function () {
+            var r = origRenderCalendar.apply(this, arguments);
+            decorateDynamic();
+            return r;
+        };
+    }
+
+    /* ---------- 第10章 Error/Disabled: 入力保持・理由の近接表示 ---------- */
+    if (typeof saveEditedSet === 'function') {
+        var origSaveEdited = saveEditedSet;
+        saveEditedSet = function () {
+            if (isSenior()) return origSaveEdited();
+            var w = document.getElementById('editSetWeightInput');
+            var r = document.getElementById('editSetRepsInput');
+            var modal = document.getElementById('editSetModal');
+            var err = modal && modal.querySelector('.tb-inline-error');
+            var bad = null, msg = '';
+            if (!w || isNaN(parseFloat(w.value)) || parseFloat(w.value) < 0) { bad = w; msg = '重量を0以上の数値で入力してください。入力内容は保持しています。'; }
+            else if (!r || isNaN(parseInt(r.value, 10)) || parseInt(r.value, 10) < 1) { bad = r; msg = '回数を1以上の整数で入力してください。入力内容は保持しています。'; }
+            if (bad) {
+                if (!err && modal) {
+                    err = document.createElement('p');
+                    err.className = 'tb-inline-error';
+                    err.setAttribute('role', 'alert');
+                    err.style.cssText = 'color:var(--danger);font-size:13px;line-height:1.6;margin:10px 0 0;';
+                    bad.parentNode.appendChild(err);
+                }
+                if (err) err.textContent = msg;
+                bad.setAttribute('aria-invalid', 'true');
+                bad.focus();
+                return;
+            }
+            if (err) err.textContent = '';
+            if (w) w.removeAttribute('aria-invalid');
+            if (r) r.removeAttribute('aria-invalid');
+            return origSaveEdited();
+        };
+    }
+    if (typeof openSummaryModal === 'function') {
+        var origOpenSummary = openSummaryModal;
+        openSummaryModal = function () {
+            var r = origOpenSummary.apply(this, arguments);
+            if (!isSenior()) {
+                var logs = workoutLogs[currentDayStr] || [];
+                var copyBtn = document.querySelector('#summaryModal button[onclick*="copySummaryText"]');
+                if (copyBtn) {
+                    copyBtn.disabled = logs.length === 0;
+                    copyBtn.setAttribute('aria-describedby', 'tbSummaryHint');
+                    var hint = document.getElementById('tbSummaryHint');
+                    if (!hint) {
+                        hint = document.createElement('p');
+                        hint.id = 'tbSummaryHint';
+                        hint.style.cssText = 'font-size:12px;color:var(--text-sub);margin:8px 0 0;';
+                        copyBtn.parentNode.appendChild(hint);
+                    }
+                    hint.textContent = logs.length === 0 ? '1セット以上記録するとコピーできます。' : '';
+                }
+            }
+            return r;
+        };
+    }
+
+    /* ---------- 第10章 Offline/状態可視化: 同期ピル（設定内） ---------- */
+    var settings = document.getElementById('settingsModal');
+    var syncPill = null;
+    if (settings) {
+        var content = settings.querySelector('.modal-content');
+        var header = settings.querySelector('.modal-header');
+        syncPill = document.createElement('span');
+        syncPill.className = 'tb-sync-pill';
+        syncPill.setAttribute('role', 'status');
+        if (content && header) content.insertBefore(syncPill, header.nextSibling);
+    }
+    function syncOnline() {
+        if (!syncPill) return;
+        var online = navigator.onLine !== false;
+        syncPill.classList.toggle('offline', !online);
+        syncPill.textContent = online
+            ? 'この端末に保存中（モック・ダミーデータ）'
+            : 'オフライン・この端末に保存中';
+    }
+    window.addEventListener('online', function () { syncOnline(); if (!isSenior()) showTbToast('オンラインに戻りました'); });
+    window.addEventListener('offline', function () { syncOnline(); if (!isSenior()) showTbToast('オフラインです。記録はこの端末に保存されます'); });
+    syncOnline();
+
+    /* ---------- 第15章 AI透明性: 由来・個別採否・承認ゲート ---------- */
+    function selectedAiItems() {
+        return Array.from(document.querySelectorAll('#aiMenuBody .tb-ai-check input:checked'))
+            .map(function (c) { return aiMenuItems[Number(c.dataset.index)]; })
+            .filter(Boolean);
+    }
+    window.tbStartAiOnce = function () {
+        var items = selectedAiItems();
+        if (!items.length) { showTbToast('開始する種目を1つ以上選んでください'); return; }
+        activeRoutine = {
+            id: 'tb_ai_once', name: '今日のメニュー（今回だけ）', idx: 0,
+            items: items.map(function (it) { return { name: it.name, sets: it.sets, reps: it.reps, rest: it.rest }; })
+        };
+        if (typeof closeAiMenu === 'function') closeAiMenu();
+        if (typeof closeStartSheet === 'function') closeStartSheet();
+        if (typeof applyRoutineItem === 'function') applyRoutineItem();
+        showTbToast('今回だけのメニューを開始しました（保存していません）');
+    };
+    window.tbStartAiSave = function () {
+        var items = selectedAiItems();
+        if (!items.length) { showTbToast('開始する種目を1つ以上選んでください'); return; }
+        aiMenuItems = items;
+        if (typeof startAiMenu === 'function') startAiMenu();
+    };
+    if (typeof openAiMenu === 'function') {
+        var origOpenAi = openAiMenu;
+        openAiMenu = function () {
+            var r = origOpenAi.apply(this, arguments);
+            var modal = document.getElementById('aiMenuModal');
+            var body = document.getElementById('aiMenuBody');
+            var startBtn = modal && modal.querySelector('button[onclick*="startAiMenu"], button[onclick*="tbStartAi"]');
+            if (!modal || !body) return r;
+            var oldLabel = modal.querySelector('.tb-ai-label');
+            if (oldLabel) oldLabel.remove();
+            var oldActions = modal.querySelector('.tb-ai-actions');
+            if (oldActions) oldActions.remove();
+            if (!isIos()) {
+                if (startBtn) {
+                    startBtn.textContent = 'このメニューで開始する';
+                    startBtn.setAttribute('onclick', 'startAiMenu()');
+                    startBtn.style.display = '';
+                }
+                return r;
+            }
+            var label = document.createElement('p');
+            label.className = 'tb-ai-label';
+            label.textContent = '自動生成の根拠: 部位の回復度・目標設定・これまでの記録から、この端末内で算出しました。開始前に種目を外せます。';
+            body.parentNode.insertBefore(label, body);
+            Array.from(body.children).slice(1).forEach(function (row, i) {
+                var wrap = document.createElement('label');
+                wrap.className = 'tb-ai-check';
+                var cb = document.createElement('input');
+                cb.type = 'checkbox'; cb.checked = true; cb.dataset.index = String(i);
+                cb.setAttribute('aria-label', (aiMenuItems[i] ? aiMenuItems[i].name : '種目') + 'を含める');
+                row.parentNode.insertBefore(wrap, row);
+                wrap.appendChild(cb);
+                row.style.flex = '1';
+                wrap.appendChild(row);
+            });
+            if (startBtn) {
+                startBtn.style.display = 'none';
+                var actions = document.createElement('div');
+                actions.className = 'tb-ai-actions';
+                actions.innerHTML =
+                    '<button type="button" class="record-exec-btn" onclick="tbStartAiOnce()">今回だけ開始（保存しない）</button>' +
+                    '<button type="button" class="record-skip-btn" style="min-height:48px;" onclick="tbStartAiSave()">ルーティンに保存して開始</button>';
+                startBtn.parentNode.appendChild(actions);
+            }
+            return r;
+        };
+    }
+
+    /* ---------- 第17章 可視化: トレンド要約・progressbar ---------- */
+    if (typeof renderGrowthChartSvg === 'function') {
+        var origChart = renderGrowthChartSvg;
+        renderGrowthChartSvg = function (exName) {
+            var r = origChart.apply(this, arguments);
+            if (isIos()) {
+                var container = document.getElementById('growthChartContainer');
+                var exObj = (typeof defaultExercises !== 'undefined')
+                    ? defaultExercises.find(function (e) { return e.name === exName; }) : null;
+                var cardio = exObj && exObj.category === '有酸素';
+                var unit = cardio ? 'kg' : (typeof wUnitPref === 'function' ? wUnitPref() : 'kg');
+                var conv = function (v) { return cardio ? v : (typeof dispW === 'function' ? dispW(v) : v); };
+                var daily = {};
+                Object.keys(workoutLogs).sort().forEach(function (date) {
+                    (workoutLogs[date] || []).forEach(function (s) {
+                        if (s.exerciseName === exName) {
+                            var val = (typeof currentChartMetric !== 'undefined' && currentChartMetric !== 'weight')
+                                ? Math.round(s.weight * (1 + s.reps / 40) * 10) / 10 : s.weight;
+                            daily[date] = Math.max(daily[date] || 0, val);
+                        }
+                    });
+                });
+                var vals = Object.keys(daily).sort().slice(-10).map(function (d) { return conv(daily[d]); });
+                var svg = container && container.querySelector('svg');
+                if (container && vals.length) {
+                    var first = vals[0], last = vals[vals.length - 1];
+                    var diff = Math.round((last - first) * 10) / 10;
+                    var trend = document.createElement('span');
+                    trend.className = 'tb-trend';
+                    trend.textContent = '直近' + vals.length + '回: ' + first + unit + ' → ' + last + unit
+                        + (vals.length > 1 ? '（' + (diff >= 0 ? '+' : '') + diff + unit + '）' : '');
+                    var oldTrend = container.parentNode.querySelector(':scope > .tb-trend');
+                    if (oldTrend) oldTrend.remove();
+                    container.parentNode.insertBefore(trend, container);
+                    if (svg) {
+                        svg.setAttribute('role', 'img');
+                        svg.setAttribute('aria-label', exName + 'の成長曲線。' + trend.textContent);
+                    }
+                }
+            }
+            return r;
+        };
+    }
+    function decorateBars() {
+        if (isSenior()) return;
+        document.querySelectorAll('.rec-bar-track').forEach(function (track) {
+            var fill = track.querySelector('.rec-bar-fill');
+            var pct = fill ? parseFloat(fill.style.width) : NaN;
+            track.setAttribute('role', 'progressbar');
+            track.setAttribute('aria-valuemin', '0');
+            track.setAttribute('aria-valuemax', '100');
+            if (!isNaN(pct)) track.setAttribute('aria-valuenow', String(Math.round(pct)));
+        });
+    }
+    ['renderRecovery', 'renderCategoryVolume'].forEach(function (name) {
+        if (typeof window[name] === 'function') {
+            var orig = window[name];
+            window[name] = function () {
+                var r = orig.apply(this, arguments);
+                decorateBars();
+                return r;
+            };
+        }
+    });
+
+    /* ---------- テーマ切替時の再同期 ---------- */
+    if (window.MutationObserver) {
+        new MutationObserver(function () {
+            setupModals(); decorateDynamic(); decorateBars(); syncNavAria();
+            if (isSenior()) {
+                var hint = document.getElementById('tbSummaryHint');
+                if (hint) hint.textContent = '';
+                var copyBtn = document.querySelector('#summaryModal button[onclick*="copySummaryText"]');
+                if (copyBtn) copyBtn.disabled = false;
+                document.querySelectorAll('.tb-inline-error').forEach(function (e) { e.textContent = ''; });
+                document.querySelectorAll('[aria-invalid="true"]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+                inertTargets().forEach(function (el) { el.inert = false; });
+                modalStack.forEach(function (e) { e.modal.inert = false; });
+                modalStack = [];
+            } else {
+                document.querySelectorAll('.modal.open').forEach(function (m) { onModalOpen(m); });
+            }
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        var setsList = document.getElementById('todaySetsList');
+        if (setsList) new MutationObserver(decorateDynamic).observe(setsList, { childList: true });
+    }
+    decorateDynamic();
+    decorateBars();
 })();
     </script>
 </body>
