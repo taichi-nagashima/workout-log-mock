@@ -5998,7 +5998,7 @@ window.__WORKOUT_MOCK__ = true;
             if (remaining <= 0) {
                 clearInterval(timerInterval);
                 timerInterval = null;
-                timeLeftEl.innerText = '0秒 (完了！)';
+                timeLeftEl.innerText = '完了！';
                 bar.classList.add('alarm');
                 releaseScreenWakeLock();
 
@@ -8265,6 +8265,12 @@ html[data-theme="ios"] .ft-left{font-size:15px;font-weight:600;white-space:nowra
 html[data-theme="ios"] #floatingTimeLeft{font-size:17px!important;font-variant-numeric:tabular-nums}
 html[data-theme="ios"] .ft-controls{display:flex;gap:8px}
 html[data-theme="ios"] .ft-btn{min-height:44px;padding:0 12px;font-size:13px}
+/* TIMER ZERO FIX (2026-12-29): iOSバーはleft/right配置(transform:none)なのに
+   alarmパルス(timerPulse)がtranslateX(-50%)を上書きし、ゼロ到達で半分画面外へずれていた */
+html[data-theme="ios"] .floating-timer-bar{flex-wrap:nowrap}
+html[data-theme="ios"] .floating-timer-bar.alarm{border-color:var(--gold);animation:timerPulseIos .7s infinite alternate}
+@keyframes timerPulseIos{from{transform:scale(1)}to{transform:scale(1.015)}}
+@media (prefers-reduced-motion: reduce){html[data-theme="ios"] .floating-timer-bar.alarm{animation:none}}
 
 /* 3) トースト: ヘッダーを覆っていた→タブバー上へ */
 html[data-theme="ios"] .toast{
