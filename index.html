@@ -8919,6 +8919,22 @@ html[data-theme="ios"] .v6-seg button{min-height:44px}
  html[data-theme="ios"] .v6-routine button,html[data-theme="ios"] .v6-start .main{background:#f2f2f7;color:#1c1c1e}
  html[data-theme="ios"] .v6-chip .done{color:#30d158}
 }
+
+/* V6.1 compact dock (2026-12-29): フローティング記録ドック1行化
+   旧: 記録60+即記録44+余白=約134pxが上部表示時の情報を覆っていた
+   新: 記録52+即記録52を横並び、ドック高約64px。44px以上・親指圏維持 */
+html[data-theme="ios"] .record-action-row{flex-direction:row!important;align-items:stretch;gap:8px!important;padding:6px;border-radius:18px;bottom:calc(82px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--ios-surface-1) 92%,transparent);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+html[data-theme="ios"] .record-action-row .record-exec-btn{flex:1 1 auto;min-width:0;width:auto!important;min-height:52px!important;padding:0 10px;border-radius:14px!important;font-size:1.02rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="ios"] .record-action-row .record-skip-btn{flex:0 0 auto;min-width:72px;min-height:52px!important;padding:4px 12px;border-radius:14px;background:rgba(120,120,128,.14)!important;display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:1px;line-height:1.15}
+html[data-theme="ios"] .record-action-row .record-skip-btn .skip-sub{display:block!important;margin-left:0;font-size:.62rem}
+@media (prefers-reduced-transparency:reduce){html[data-theme="ios"] .record-action-row{background:var(--ios-surface-1);backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* V6.1 fixes (Antigravity review): トーストがドックに重なりUndoが即記録を奪う問題ほか */
+html[data-theme="ios"]:has(#tab-workout.active) .toast{bottom:calc(156px + env(safe-area-inset-bottom))}
+html[data-theme="ios"] #tab-workout :is(button,input,select,textarea,a){scroll-margin-bottom:156px}
+html[data-theme="ios"] .record-action-row .record-skip-btn .skip-sub{font-size:.6875rem}
+@media (prefers-contrast:more){html[data-theme="ios"] .record-action-row{background:var(--ios-surface-1);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--ios-border-ctrl,#3A3A3C)}}
+@media (prefers-color-scheme:dark){html[data-theme="ios"] .record-action-row{box-shadow:0 6px 20px rgba(0,0,0,.4)}}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -11168,6 +11184,16 @@ html[data-theme="ios"] .v6-seg button{min-height:44px}
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     var selLogs = document.getElementById('selectedDateLogs');
     if (selLogs) new MutationObserver(function () { setTimeout(updateHistory, 60); }).observe(selLogs, { childList: true, subtree: true });
+})();
+
+/* V6.1: トーストを記録ドックの実位置の上へ逃がす（sticky前後で位置が変わるため実測） */
+(function(){var toast=document.getElementById('toastMsg');if(!toast)return;
+ function place(){var ios=document.documentElement.getAttribute('data-theme')==='ios';
+  var tab=document.getElementById('tab-workout');var dock=document.querySelector('.record-action-row');
+  if(!ios||!tab||!tab.classList.contains('active')||!dock||!toast.classList.contains('show')){toast.style.bottom='';return;}
+  var r=dock.getBoundingClientRect();toast.style.bottom=Math.max(96,Math.round(window.innerHeight-r.top+8))+'px';}
+ new MutationObserver(place).observe(toast,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('scroll',function(){if(toast.classList.contains('show'))place();},{passive:true});
 })();
 </script>
 </body>
