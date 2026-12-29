@@ -8777,6 +8777,148 @@ html[data-theme="ios"] .tb-sync-pill{margin-bottom:10px}
 html:not([data-theme="senior"]) .tb-toast-action{background:color-mix(in srgb,currentColor 16%,transparent)}
 html[data-theme="ios"] .modal-header h3[tabindex="-1"]:focus:not(:focus-visible){outline:none}
 @container (max-width:340px){html[data-theme="ios"] .bold-ring svg{width:34px;height:34px}}
+
+
+/* ============================================================
+   TEXTBOOK V6 (2026-12-29) — 大胆改修層（iosテーマのみ）
+   教科書原則を「目に見える構造」へ: コックピット/開始推薦/
+   セットレール/履歴グラフ/スパークライン。senior不変。
+   ============================================================ */
+.v6-only{display:none}
+html[data-theme="ios"] .v6-only{display:block}
+html[data-theme="ios"] #boldHero{display:none!important}
+/* --- 今日: ステータスストリップ --- */
+html[data-theme="ios"] .v6-strip{display:flex;align-items:center;gap:10px;background:var(--ios-surface,#fff);border-radius:16px;padding:12px 16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.v6-strip .v6-date{font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.v6-strip .v6-meta{color:var(--ios-text-secondary,#6e6e73);font-size:.85rem;font-variant-numeric:tabular-nums}
+.v6-strip .v6-week{margin-left:auto;text-align:right}
+.v6-strip .v6-week b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.v6-strip .v6-week span{display:block;font-size:.68rem;color:var(--ios-text-secondary,#6e6e73);font-weight:700}
+.v6-progress{height:6px;border-radius:3px;background:rgba(120,120,128,.18);overflow:hidden;margin:0 2px 14px}
+html[data-theme="ios"] .v6-progress{display:block}
+.v6-progress i{display:block;height:100%;background:#34C759;border-radius:3px;transition:width .24s cubic-bezier(.32,.72,0,1)}
+/* --- 今日: 種目キュー --- */
+html[data-theme="ios"] .v6-queue{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.v6-queue::-webkit-scrollbar{display:none}
+.v6-chip{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:999px;border:0;background:rgba(120,120,128,.14);color:var(--ios-text-primary,#1c1c1e);font-weight:700;font-size:.92rem;cursor:pointer}
+.v6-chip.cur{background:#1c1c1e;color:#fff}
+.v6-chip .done{color:#34C759;margin-right:4px}
+.v6-chip.add{background:transparent;border:1.5px dashed rgba(120,120,128,.5);color:var(--ios-text-secondary,#6e6e73)}
+/* --- 今日: 開始推薦ステージ --- */
+html[data-theme="ios"] .v6-start{background:var(--ios-surface,#fff);border-radius:20px;padding:18px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.v6-start .k{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--ios-text-secondary,#6e6e73)}
+.v6-start h2{margin:4px 0 4px;font-size:1.5rem;letter-spacing:-.02em;line-height:1.25}
+.v6-start p{margin:0 0 12px;color:var(--ios-text-secondary,#6e6e73);font-size:.9rem;line-height:1.6}
+.v6-start .row{display:flex;gap:8px}
+.v6-start .main{flex:1;min-height:52px;border:0;border-radius:14px;background:#0062CC;color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+.v6-start .sub{min-height:52px;padding:0 16px;border:0;border-radius:14px;background:rgba(120,120,128,.14);font-weight:700;cursor:pointer;color:var(--ios-text-primary,#1c1c1e)}
+/* --- 今日: セット進捗レール --- */
+html[data-theme="ios"] .v6-rail{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.v6-pill{min-height:44px;padding:10px 14px;border-radius:12px;border:0;background:rgba(52,199,89,.14);color:#1c7a38;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer;font-size:.95rem}
+.v6-pill.next{background:transparent;border:1.5px dashed rgba(120,120,128,.55);color:var(--ios-text-secondary,#6e6e73)}
+/* --- 今日: 計器コンソール統合＋目盛り＋差分/PR --- */
+html[data-theme="ios"] .bold-weight,html[data-theme="ios"] .bold-reps{border-radius:20px!important}
+html[data-theme="ios"] .v6-dial{height:14px;margin:6px 14px 0;background:repeating-linear-gradient(90deg,rgba(120,120,128,.55) 0 1.5px,transparent 1.5px 12px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+html[data-theme="ios"] .v6-diff{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:6px;font-size:.82rem;font-weight:700;color:var(--ios-text-secondary,#6e6e73);font-variant-numeric:tabular-nums;min-height:20px}
+.v6-pr{background:#34C759;color:#fff;border-radius:6px;padding:1px 7px;font-size:.72rem;font-weight:800;letter-spacing:.04em}
+/* 記録CTA全幅化＋即記録はテキスト化 */
+html[data-theme="ios"] .record-action-row{flex-direction:column!important;gap:6px!important}
+html[data-theme="ios"] .record-exec-btn{width:100%!important;min-height:60px!important;border-radius:16px!important;font-size:1.08rem!important}
+html[data-theme="ios"] .record-skip-btn{background:transparent!important;box-shadow:none!important;min-height:44px!important;color:var(--ios-text-secondary,#6e6e73)!important;font-weight:700}
+html[data-theme="ios"] .record-skip-btn .skip-sub{display:inline!important;margin-left:6px}
+/* --- 履歴: 黒カード廃止→リズム帯＋グラフ --- */
+html[data-theme="ios"] #weeklyGoalCard{display:none!important}
+html[data-theme="ios"] .v6-rhythm{background:var(--ios-surface,#fff);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.v6-rhythm .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.v6-rhythm .head b{font-size:1.05rem}
+.v6-rhythm .head span{color:var(--ios-text-secondary,#6e6e73);font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
+.v6-days{display:flex;justify-content:space-between}
+.v6-day{text-align:center;width:40px}
+.v6-day span{display:block;font-size:.72rem;font-weight:700;color:var(--ios-text-secondary,#6e6e73);margin-bottom:6px}
+.v6-day i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0 auto;border-radius:50%;background:rgba(120,120,128,.12);font-style:normal;font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
+.v6-day.on i{background:#1c1c1e;color:#fff}
+.v6-day.today i{box-shadow:0 0 0 2px #0062CC}
+html[data-theme="ios"] .v6-chart{background:var(--ios-surface,#fff);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.v6-seg{display:flex;background:rgba(120,120,128,.14);border-radius:11px;padding:2px;margin-bottom:14px}
+.v6-seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:700;font-size:.92rem;cursor:pointer;color:var(--ios-text-primary,#1c1c1e)}
+.v6-seg button[aria-pressed="true"]{background:var(--ios-surface,#fff);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.v6-chart .sum{font-size:.92rem;line-height:1.6;margin:0 0 10px}
+.v6-chart .sum b{font-variant-numeric:tabular-nums}
+.v6-chart svg{width:100%;height:auto;display:block}
+.v6-chart .val{min-height:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;margin-top:6px}
+.v6-hbar{display:grid;grid-template-columns:44px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}
+.v6-hbar .track{height:16px;border-radius:8px;background:rgba(120,120,128,.14);overflow:hidden}
+.v6-hbar .fill{height:100%;background:#8e8e93;border-radius:8px}
+.v6-hbar.max .fill{background:#1c1c1e}
+.v6-hbar b{text-align:right;font-variant-numeric:tabular-nums}
+/* --- 種目: セグメント＋スパークライン行 --- */
+html[data-theme="ios"] .v6-master-seg{margin:0 0 12px}
+html[data-theme="ios"] .v6-routines{display:none}
+html[data-theme="ios"] .v6-routines.show{display:block}
+.v6-routine{background:var(--ios-surface,#fff);border-radius:16px;padding:14px 16px;margin:0 0 10px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.v6-routine .info{flex:1;min-width:0}
+.v6-routine b{display:block;font-size:1rem}
+.v6-routine span{color:var(--ios-text-secondary,#6e6e73);font-size:.83rem}
+.v6-routine button{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#0062CC;color:#fff;font-weight:800;cursor:pointer}
+html[data-theme="ios"] .exercise-row{position:relative}
+.v6-spark{display:flex;align-items:center;gap:8px;margin-left:auto;padding-right:6px}
+.v6-spark b{font-variant-numeric:tabular-nums;font-size:.95rem;white-space:nowrap}
+.v6-spark small{display:block;color:var(--ios-text-secondary,#6e6e73);font-size:.68rem;font-weight:700;text-align:right}
+@media (prefers-reduced-motion:reduce){.v6-progress i{transition:none}}
+
+/* V6 fixes round1 */
+html[data-theme="ios"] .v6-seg{display:flex}
+html[data-theme="ios"] .v6-strip{padding:10px 16px;margin-bottom:8px;align-items:center}
+html[data-theme="ios"] .v6-progress{margin-bottom:10px}
+html[data-theme="ios"] .v6-queue{padding-bottom:8px}
+html[data-theme="ios"] .v6-rail{margin-bottom:8px}
+html[data-theme="ios"] #prevInfoBar{display:none!important}
+html[data-theme="ios"] .v6-rhythm .head b{white-space:nowrap}
+html[data-theme="ios"] .v6-rhythm .head span{white-space:nowrap;font-size:.8rem}
+html[data-theme="ios"] .exercise-info{min-width:0;flex:1}
+html[data-theme="ios"] .exercise-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="ios"] .v6-spark{flex:0 0 auto}
+html[data-theme="ios"] .card:has(#statDays),html[data-theme="ios"] .card:has(#statVolume){display:none!important}
+
+/* V6 fixes round2 */
+html[data-theme="ios"] .v6-strip,html[data-theme="ios"] .v6-start,html[data-theme="ios"] .v6-rhythm,html[data-theme="ios"] .v6-chart,html[data-theme="ios"] .v6-routine{background:var(--ios-surface-1)}
+html[data-theme="ios"] .v6-seg button[aria-pressed="true"]{background:var(--ios-surface-1)}
+html[data-theme="ios"] .stats-grid{display:none!important}
+html[data-theme="ios"] .record-skip-btn{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:6px}
+html[data-theme="ios"] .record-skip-btn .skip-sub{display:inline!important}
+html[data-theme="ios"] #tab-workout.v6-zero #startSheetBtn{display:none!important}
+html[data-theme="ios"] .v6-start{padding:16px}
+html[data-theme="ios"] .exercise-info h4{font-size:1rem;line-height:1.35}
+.v6-chip.cur{background:#1c1c1e}
+@media (prefers-color-scheme:dark){html[data-theme="ios"] .v6-chip.cur{background:#f2f2f7;color:#1c1c1e}html[data-theme="ios"] .v6-day.on i{background:#f2f2f7;color:#1c1c1e}html[data-theme="ios"] .v6-hbar.max .fill{background:#f2f2f7}}
+html[data-theme="ios"] .exercise-info h4{font-size:.98rem}
+
+/* V6 fixes round3 (Antigravity review) */
+.v6-seg{display:none}
+html[data-theme="ios"] .v6-seg{display:flex}
+.v6-spark{display:none}
+html[data-theme="ios"] .v6-spark{display:flex}
+html[data-theme="ios"] .v6-meta-hide{display:none!important}
+html[data-theme="ios"] .record-action-row{position:sticky;bottom:88px;z-index:30;background:var(--ios-surface-1);border-radius:20px;padding:10px;box-shadow:0 8px 28px rgba(0,0,0,.14);margin-top:12px}
+html[data-theme="ios"] .record-action-row .record-skip-btn{background:transparent!important;box-shadow:none!important;min-height:44px!important;color:var(--ios-text-secondary)!important;font-weight:700;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:6px}
+html[data-theme="ios"] .swipeb-prevchip{display:none!important}
+html[data-theme="ios"] .v6-seg button{min-height:44px}
+.v6-pr{background:#177245;white-space:nowrap}
+.v6-chip .done{color:#177245}
+.v6-diff{flex-wrap:wrap}
+.v6-bar{fill:#c7c7cc}.v6-bar.hot{fill:#1c1c1e}.v6-pt{fill:#1c1c1e}.v6-pt.max{fill:#177245}
+.v6-chart text{fill:#6e6e73}
+.v6-routine button{background:#1c1c1e}
+.v6-start .main{background:#1c1c1e}
+@media (prefers-color-scheme:dark){
+ html[data-theme="ios"] .v6-bar{fill:#48484a}html[data-theme="ios"] .v6-bar.hot{fill:#f2f2f7}
+ html[data-theme="ios"] .v6-pt{fill:#f2f2f7}html[data-theme="ios"] .v6-pt.max{fill:#30d158}
+ html[data-theme="ios"] .v6-chart text{fill:#aeaeb2}
+ html[data-theme="ios"] .v6-seg button[aria-pressed="true"]{background:#3a3a3c}
+ html[data-theme="ios"] .v6-pill{color:#30d158;background:rgba(48,209,88,.16)}
+ html[data-theme="ios"] .v6-routine button,html[data-theme="ios"] .v6-start .main{background:#f2f2f7;color:#1c1c1e}
+ html[data-theme="ios"] .v6-chip .done{color:#30d158}
+}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -10649,6 +10791,384 @@ html[data-theme="ios"] .modal-header h3[tabindex="-1"]:focus:not(:focus-visible)
     decorateDynamic();
     decorateBars();
 })();
-    </script>
+    
+
+
+
+
+
+/* TEXTBOOK V6 — 大胆改修層（iosテーマのみ表示。senior/他テーマ不変） */
+(function () {
+    'use strict';
+    function isIos() { return document.documentElement.getAttribute('data-theme') === 'ios'; }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function logs() { try { return (typeof workoutLogs !== 'undefined') ? workoutLogs : {}; } catch (e) { return {}; } }
+    function todayStr() { try { return (typeof currentDayStr !== 'undefined') ? currentDayStr : null; } catch (e) { return null; } }
+    function catOf(name) {
+        try { var e = (typeof defaultExercises !== 'undefined' ? defaultExercises : []).find(function (x) { return x.name === name; }); return e ? e.category : ''; } catch (err) { return ''; }
+    }
+    function curEx() { var s = document.getElementById('exerciseSelect'); return s ? s.value : ''; }
+    function fmtDate(ds) { var d = new Date(ds + 'T00:00:00'); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + '日月火水木金土'[d.getDay()]; }
+
+    /* ---------- 今日タブ ---------- */
+    var tab = document.getElementById('tab-workout');
+    if (!tab || document.getElementById('v6Strip')) return;
+    var strip = document.createElement('div');
+    strip.id = 'v6Strip'; strip.className = 'v6-only v6-strip'; strip.setAttribute('aria-label', '今日のサマリー');
+    var prog = document.createElement('div'); prog.className = 'v6-only v6-progress'; prog.setAttribute('role', 'progressbar'); prog.setAttribute('aria-label', '今週の目標達成率'); prog.setAttribute('aria-valuemin', '0'); prog.setAttribute('aria-valuemax', '100'); prog.innerHTML = '<i id="v6ProgFill"></i>';
+    var queue = document.createElement('div'); queue.id = 'v6Queue'; queue.className = 'v6-only v6-queue'; queue.setAttribute('aria-label', '今日の種目キュー');
+    var start = document.createElement('section'); start.id = 'v6Start'; start.className = 'v6-only v6-start';
+    var rail = document.createElement('div'); rail.id = 'v6Rail'; rail.className = 'v6-only v6-rail'; rail.setAttribute('aria-label', 'セット進捗');
+    var hero = document.getElementById('boldHero');
+    var anchor = hero ? hero.nextSibling : tab.firstChild;
+    [strip, prog, queue, start].forEach(function (el) { tab.insertBefore(el, anchor); });
+    var wCard = document.querySelector('.bold-weight');
+    if (wCard) tab.insertBefore(rail, wCard); else tab.insertBefore(rail, anchor);
+
+    /* 計器: 目盛り＋差分/PR */
+    ['weightSwipeArea', 'repsSwipeArea'].forEach(function (id, idx) {
+        var area = document.getElementById(id); if (!area) return;
+        var dial = document.createElement('div'); dial.className = 'v6-only v6-dial'; dial.setAttribute('aria-hidden', 'true');
+        area.parentNode.insertBefore(dial, area.nextSibling);
+        if (idx === 0) {
+            var diff = document.createElement('div'); diff.id = 'v6Diff'; diff.className = 'v6-only v6-diff';
+            dial.parentNode.insertBefore(diff, dial.nextSibling);
+        }
+    });
+
+    function weekDone() {
+        var L = logs(), done = 0;
+        var sun = new Date(); sun.setDate(sun.getDate() - sun.getDay());
+        for (var i = 0; i < 7; i++) {
+            var d = new Date(sun); d.setDate(sun.getDate() + i);
+            var k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            if ((L[k] || []).length) done++;
+        }
+        return done;
+    }
+    function recommend() {
+        var L = logs(), lastByCat = {}, cats = ['胸', '背中', '脚', '肩', '腕', 'お尻', '腹筋'];
+        Object.keys(L).sort().forEach(function (ds) {
+            (L[ds] || []).forEach(function (s) { var c = catOf(s.exerciseName); if (c) lastByCat[c] = ds; });
+        });
+        var best = null, bestDays = -1, now = new Date(todayStr() + 'T00:00:00');
+        cats.forEach(function (c) {
+            var days = lastByCat[c] ? Math.round((now - new Date(lastByCat[c] + 'T00:00:00')) / 864e5) : 99;
+            if (days > bestDays) { bestDays = days; best = c; }
+        });
+        return { cat: best, days: bestDays };
+    }
+    function updateToday() {
+        if (!isIos()) return;
+        try {
+            var L = logs(), ds = todayStr(), today = L[ds] || [];
+            var vol = today.reduce(function (a, s) { return a + (Number(s.weight) || 0) * (Number(s.reps) || 0); }, 0);
+            var goal = 3; try { if (typeof getWeeklyGoal === 'function') goal = getWeeklyGoal() || 3; } catch (e) {}
+            var done = weekDone();
+            strip.innerHTML = '<div class="v6-meta" style="font-size:.95rem;color:inherit"><b>' + (ds === keyOf(new Date()) ? '今日' : fmtDate(ds)) + ' ' + today.length + 'セット</b> · ' + Math.round(vol).toLocaleString('ja-JP') + 'kg 総負荷</div>' +
+                '<div class="v6-week"><b>' + done + '/' + goal + '</b><span>今週</span></div>';
+            var fill = document.getElementById('v6ProgFill');
+            if (fill) { var pctW = Math.min(100, goal ? done / goal * 100 : 0); fill.style.width = pctW + '%'; prog.setAttribute('aria-valuenow', String(Math.round(pctW))); }
+
+            /* キュー: 今日の種目（実施順）＋現在の種目＋追加 */
+            var names = [];
+            today.forEach(function (s) { if (names.indexOf(s.exerciseName) < 0) names.push(s.exerciseName); });
+            var cur = curEx();
+            if (cur && names.indexOf(cur) < 0) names.unshift(cur);
+            else if (cur) { names.splice(names.indexOf(cur), 1); names.unshift(cur); }
+            queue.innerHTML = names.map(function (n) {
+                var cnt = today.filter(function (s) { return s.exerciseName === n; }).length;
+                return '<button type="button" class="v6-chip' + (n === cur ? ' cur' : '') + '" data-ex="' + esc(n) + '" aria-pressed="' + (n === cur) + '">' +
+                    (cnt ? '<span class="done">✓' + cnt + '</span>' : '') + esc(n) + '</button>';
+            }).join('') + '<button type="button" class="v6-chip add" id="v6QueueAdd">＋ 種目</button>';
+            queue.querySelectorAll('[data-ex]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var sel = document.getElementById('exerciseSelect');
+                    if (sel) { sel.value = b.getAttribute('data-ex'); if (typeof onExerciseChange === 'function') onExerciseChange(); }
+                    setTimeout(updateToday, 40);
+                });
+            });
+            var add = document.getElementById('v6QueueAdd');
+            if (add) add.addEventListener('click', function () { if (typeof openExercisePicker === 'function') openExercisePicker(); });
+
+            tab.classList.toggle('v6-zero', today.length === 0);
+            /* 開始推薦: 0セット時のみ前面 */
+            if (today.length === 0) {
+                var rec = recommend();
+                start.style.display = '';
+                start.innerHTML = '<div class="k">今日のおすすめ</div>' +
+                    '<h2>' + esc(rec.cat) + 'の日</h2>' +
+                    '<p>前回の' + esc(rec.cat) + 'から' + (rec.days >= 99 ? 'しばらく' : rec.days + '日') + '経過しています。回復が進んだ部位から始めると、重量が伸びやすくなります。</p>' +
+                    '<div class="row"><button type="button" class="main" id="v6StartMain">メニューを見て開始</button>' +
+                    '<button type="button" class="sub" id="v6StartAi">AI提案</button></div>';
+                var m = document.getElementById('v6StartMain'), a = document.getElementById('v6StartAi');
+                if (m) m.addEventListener('click', function () { if (typeof openStartSheet === 'function') openStartSheet(); });
+                if (a) a.addEventListener('click', function () { if (typeof openAiMenu === 'function') openAiMenu(); });
+            } else { start.style.display = 'none'; start.innerHTML = ''; }
+
+            /* セットレール: 現在種目の完了セット＋次 */
+            var mine = today.map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return x.s.exerciseName === cur; });
+            rail.style.display = mine.length ? '' : 'none';
+            rail.innerHTML = mine.map(function (x) {
+                return '<button type="button" class="v6-pill" data-idx="' + x.i + '" aria-label="第' + x.s.setNum + 'セット ' + x.s.weight + 'kg ' + x.s.reps + '回を編集">' +
+                    esc(x.s.weight) + '×' + esc(x.s.reps) + ' ✓</button>';
+            }).join('') + '<span class="v6-pill next">次 第' + (mine.length + 1) + 'セット</span>';
+            rail.querySelectorAll('[data-idx]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    if (typeof openEditSetModal === 'function') openEditSetModal(ds, Number(b.getAttribute('data-idx')));
+                });
+            });
+            updateDiff();
+        } catch (e) {}
+    }
+    function updateDiff() {
+        var el = document.getElementById('v6Diff'); if (!el || !isIos()) return;
+        try {
+            var cur = curEx(), L = logs(), ds = todayStr();
+            var wEl = document.getElementById('weightValue');
+            var wDisp = wEl ? parseFloat(wEl.textContent) : NaN;
+            var unit = 'kg'; try { if (typeof wUnitPref === 'function') unit = wUnitPref(); } catch (e) {}
+            var w = isNaN(wDisp) ? NaN : (unit === 'lb' ? wDisp / 2.2046226 : wDisp);
+            var cardio = catOf(cur) === '有酸素';
+            var prev = null, pr = 0;
+            Object.keys(L).sort().forEach(function (d) {
+                (L[d] || []).forEach(function (x) {
+                    if (x.exerciseName !== cur) return;
+                    if (Number(x.weight) > pr) pr = Number(x.weight);
+                    if (d < ds) prev = x;
+                });
+            });
+            if (!prev) {
+                var todays = (L[ds] || []).filter(function (x) { return x.exerciseName === cur; });
+                if (todays.length) prev = todays[todays.length - 1];
+            }
+            function dw(kg) { return unit === 'lb' ? Math.round(kg * 2.2046226 * 2) / 2 : kg; }
+            var html = '';
+            if (prev && !isNaN(w)) {
+                var d = Math.round((w - Number(prev.weight)) * 10) / 10;
+                var dDisp = unit === 'lb' ? Math.round(d * 2.2046226 * 2) / 2 : d;
+                html += '<span>前回 ' + (cardio ? esc(prev.weight) + '×' + esc(prev.reps) : dw(Number(prev.weight)) + unit + '×' + esc(prev.reps)) +
+                    (!cardio && d !== 0 ? '（' + (dDisp > 0 ? '+' : '') + dDisp + unit + '）' : '') + '</span>';
+            } else { html += '<span>初回挑戦</span>'; }
+            if (!cardio && pr && !isNaN(w)) {
+                if (w > pr + 0.15) html += '<span class="v6-pr">PR更新ペース</span>';
+                else if (pr - w > 0.15) html += '<span>PR ' + dw(pr) + unit + 'まであと' + (Math.round((pr - w) * 10) / 10) + 'kg</span>';
+                else html += '<span>PRタイ</span>';
+            }
+            el.innerHTML = html;
+            var dial = document.querySelector('.bold-weight .v6-dial');
+            if (dial && !isNaN(wDisp)) dial.style.backgroundPositionX = Math.round(wDisp * 6) + 'px';
+        } catch (e) {}
+    }
+
+    /* ---------- 履歴タブ ---------- */
+    var cal = document.getElementById('tab-calendar');
+    var chartMode = 'vol';
+    if (cal && !document.getElementById('v6Rhythm')) {
+        var rhythm = document.createElement('section'); rhythm.id = 'v6Rhythm'; rhythm.className = 'v6-only v6-rhythm';
+        var chart = document.createElement('section'); chart.id = 'v6Chart'; chart.className = 'v6-only v6-chart';
+        cal.insertBefore(chart, cal.firstChild); cal.insertBefore(rhythm, cal.firstChild);
+    }
+    function weekKey(d) { var s = new Date(d); s.setDate(s.getDate() - s.getDay()); return s; }
+    function keyOf(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function updateHistory() {
+        if (!isIos() || !cal) return;
+        try {
+            var L = logs(), goal = 3; try { if (typeof getWeeklyGoal === 'function') goal = getWeeklyGoal() || 3; } catch (e) {}
+            var sun = weekKey(new Date()), todayK = keyOf(new Date()), done = 0, daysHtml = '';
+            for (var i = 0; i < 7; i++) {
+                var d = new Date(sun); d.setDate(sun.getDate() + i);
+                var k = keyOf(d), on = (L[k] || []).length > 0; if (on) done++;
+                daysHtml += '<div class="v6-day' + (on ? ' on' : '') + (k === todayK ? ' today' : '') + '"><span>' + '日月火水木金土'[i] + '</span><i>' + d.getDate() + '</i></div>';
+            }
+            var streak = ''; var st = document.getElementById('streakText'); if (st) streak = st.textContent.trim().replace('でトレーニング中','').replace('トレーニング中','');
+            var mDays = 0, mVol = 0, mk = keyOf(new Date()).slice(0, 7);
+            Object.keys(L).forEach(function (d) { if (d.slice(0, 7) === mk && (L[d] || []).length) { mDays++; (L[d] || []).forEach(function (x) { mVol += (Number(x.weight) || 0) * (Number(x.reps) || 0); }); } });
+            document.getElementById('v6Rhythm').innerHTML =
+                '<div class="head"><b>今週のリズム</b><span>' + done + '/' + goal + '回達成' + (streak ? ' · ' + esc(streak) : '') + '</span></div>' +
+                '<div style="font-size:.82rem;color:var(--ios-text-secondary);margin:-6px 0 10px;font-variant-numeric:tabular-nums">今月 ' + mDays + '日 · ' + Math.round(mVol).toLocaleString('ja-JP') + 'kg 総負荷</div>' +
+                '<div class="v6-days">' + daysHtml + '</div>';
+
+            var seg = '<div class="v6-seg" role="group" aria-label="グラフ切替">' +
+                [['vol', '総負荷'], ['e1rm', '主要種目'], ['cat', '部位']].map(function (m) {
+                    return '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (chartMode === m[0]) + '">' + m[1] + '</button>';
+                }).join('') + '</div>';
+            var body = '', sum = '';
+            if (chartMode === 'vol') {
+                var weeks = [];
+                for (var wi = 7; wi >= 0; wi--) {
+                    var ws = weekKey(new Date()); ws.setDate(ws.getDate() - wi * 7);
+                    var v = 0;
+                    for (var di = 0; di < 7; di++) { var dd = new Date(ws); dd.setDate(ws.getDate() + di); (L[keyOf(dd)] || []).forEach(function (s) { v += (Number(s.weight) || 0) * (Number(s.reps) || 0); }); }
+                    weeks.push({ label: wi === 0 ? '今週' : (ws.getMonth() + 1) + '/' + ws.getDate(), v: Math.round(v) });
+                }
+                var max = Math.max.apply(null, weeks.map(function (x) { return x.v; }).concat([1]));
+                var lastAvg = weeks.slice(4).reduce(function (a, x) { return a + x.v; }, 0) / 4;
+                sum = '今週の総負荷は <b>' + weeks[7].v.toLocaleString('ja-JP') + 'kg</b>（先週 ' + weeks[6].v.toLocaleString('ja-JP') + 'kg）。直近4週平均 ' + Math.round(lastAvg).toLocaleString('ja-JP') + 'kg。今週だけ黒く強調しています。';
+                body = '<svg viewBox="0 0 320 150" role="img" aria-label="週次総負荷の棒グラフ">' + weeks.map(function (x, i) {
+                    var h = Math.max(3, x.v / max * 104), x0 = 12 + i * 38;
+                    return '<rect class="v6-bar' + (i === 7 ? ' hot' : '') + '" tabindex="0" role="button" aria-label="' + x.label + ' ' + x.v.toLocaleString('ja-JP') + 'kg" data-val="' + x.label + ' ' + x.v.toLocaleString('ja-JP') + 'kg" x="' + x0 + '" y="' + (118 - h) + '" width="26" height="' + h + '" rx="5"/>' +
+                        '<text x="' + (x0 + 13) + '" y="136" text-anchor="middle" font-size="10">' + x.label + '</text>';
+                }).join('') + '</svg>';
+            } else if (chartMode === 'e1rm') {
+                var counts = {};
+                Object.keys(L).forEach(function (d) { (L[d] || []).forEach(function (s) { counts[s.exerciseName] = (counts[s.exerciseName] || 0) + 1; }); });
+                var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || '';
+                var pts = [];
+                Object.keys(L).sort().forEach(function (d) {
+                    var best = 0;
+                    (L[d] || []).forEach(function (s) { if (s.exerciseName === top) best = Math.max(best, Number(s.weight) * (1 + Number(s.reps) / 40)); });
+                    if (best) pts.push({ d: d, v: Math.round(best * 10) / 10 });
+                });
+                pts = pts.slice(-8);
+                if (pts.length) {
+                    var mn = Math.min.apply(null, pts.map(function (p) { return p.v; })), mx = Math.max.apply(null, pts.map(function (p) { return p.v; }));
+                    var range = Math.max(1, mx - mn);
+                    var xy = pts.map(function (p, i) { return [20 + i * (280 / Math.max(1, pts.length - 1)), 112 - (p.v - mn) / range * 84]; });
+                    sum = '<b>' + esc(top) + '</b> の推定1RMは最新 <b>' + pts[pts.length - 1].v + 'kg</b>（最高 ' + mx + 'kg）。点をタップすると日付と値が出ます。';
+                    body = '<svg viewBox="0 0 320 150" role="img" aria-label="推定1RMの推移">' +
+                        '<polyline points="' + xy.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#8e8e93" stroke-width="2.5" stroke-linejoin="round"/>' +
+                        xy.map(function (p, i) {
+                            var isMax = pts[i].v === mx;
+                            return '<circle class="v6-pt' + (isMax ? ' max' : '') + '" tabindex="0" role="button" aria-label="' + esc(fmtDate(pts[i].d)) + ' ' + pts[i].v + 'kg" data-val="' + esc(fmtDate(pts[i].d)) + ' ' + pts[i].v + 'kg" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isMax ? 6 : 4.5) + '"/>';
+                        }).join('') + '</svg>';
+                } else { sum = '記録が増えると推移が出ます。'; }
+            } else {
+                var since = new Date(); since.setDate(since.getDate() - 29);
+                var byCat = {};
+                Object.keys(L).forEach(function (d) {
+                    if (new Date(d + 'T00:00:00') < since) return;
+                    (L[d] || []).forEach(function (s) { var c = catOf(s.exerciseName) || 'その他'; byCat[c] = (byCat[c] || 0) + 1; });
+                });
+                var rows = Object.keys(byCat).map(function (c) { return { c: c, n: byCat[c] }; }).sort(function (a, b) { return b.n - a.n; });
+                var mx2 = rows.length ? rows[0].n : 1;
+                var least = rows.length ? rows[rows.length - 1] : null;
+                sum = '直近30日の部位別セット数。' + (least ? '一番少ないのは <b>' + esc(least.c) + ' ' + least.n + 'セット</b> です。' : '');
+                body = rows.length ? rows.map(function (r, i) {
+                    return '<div class="v6-hbar' + (i === 0 ? ' max' : '') + '"><span>' + esc(r.c) + '</span><div class="track"><div class="fill" style="width:' + Math.round(r.n / mx2 * 100) + '%"></div></div><b>' + r.n + 'セット</b></div>';
+                }).join('') : '<p class="sum">直近30日の記録がありません。</p>';
+            }
+            var chartEl = document.getElementById('v6Chart');
+            chartEl.innerHTML = seg + '<p class="sum">' + sum + '</p>' + body + '<div class="val" id="v6ChartVal" aria-live="polite"></div>';
+            chartEl.querySelectorAll('[data-mode]').forEach(function (b) {
+                b.addEventListener('click', function () { chartMode = b.getAttribute('data-mode'); updateHistory(); });
+            });
+            chartEl.querySelectorAll('.v6-bar,.v6-pt').forEach(function (el) {
+                el.style.cursor = 'pointer';
+                el.addEventListener('click', function () { document.getElementById('v6ChartVal').textContent = el.getAttribute('data-val'); });
+                el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); document.getElementById('v6ChartVal').textContent = el.getAttribute('data-val'); } });
+            });
+        } catch (e) {}
+    }
+
+    /* ---------- 種目タブ ---------- */
+    var master = document.getElementById('tab-master');
+    if (master && !document.getElementById('v6MasterSeg')) {
+        var segEl = document.createElement('div');
+        segEl.id = 'v6MasterSeg'; segEl.className = 'v6-only v6-seg v6-master-seg'; segEl.setAttribute('role', 'group'); segEl.setAttribute('aria-label', '種目とルーティンの切替');
+        segEl.innerHTML = '<button type="button" data-seg="ex" aria-pressed="true">種目</button><button type="button" data-seg="routine" aria-pressed="false">ルーティン</button>';
+        master.insertBefore(segEl, master.firstChild);
+        var panel = document.createElement('div'); panel.id = 'v6Routines'; panel.className = 'v6-only v6-routines';
+        segEl.parentNode.insertBefore(panel, segEl.nextSibling);
+        segEl.querySelectorAll('[data-seg]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                segEl.querySelectorAll('[data-seg]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+                var routine = b.getAttribute('data-seg') === 'routine';
+                panel.classList.toggle('show', routine);
+                var cnt = document.getElementById('totalExCount'); if (cnt && cnt.parentNode) cnt.parentNode.style.display = routine ? 'none' : '';
+                ['searchMasterInput', 'masterCatScroll', 'exerciseMasterList'].forEach(function (id) {
+                    var el = document.getElementById(id); if (!el) return;
+                    var wrap = id === 'searchMasterInput' ? el.parentNode : el;
+                    wrap.style.display = routine ? 'none' : '';
+                });
+                if (routine) renderRoutines();
+            });
+        });
+    }
+    function renderRoutines() {
+        var panel = document.getElementById('v6Routines'); if (!panel) return;
+        try {
+            var list = (typeof allRoutines === 'function') ? allRoutines() : [];
+            panel.innerHTML = '<div class="v6-routine"><div class="info"><b>ルーティンを管理</b><span>新規作成・編集・削除は今日タブの開始シートからもできます</span></div><button type="button" id="v6RoutineNew">＋ 新規</button></div>' + list.map(function (r) {
+                var items = r.items || r.exercises || [];
+                return '<div class="v6-routine"><div class="info"><b>' + esc(r.name) + '</b><span>' + items.length + '種目' +
+                    (items.length ? ' · ' + esc(items.slice(0, 3).map(function (i) { return i.name || i.exerciseName || ''; }).join(' / ')) : '') + '</span></div>' +
+                    '<button type="button" data-rid="' + esc(r.id) + '">開始</button></div>';
+            }).join('') || '<p>ルーティンがありません。</p>';
+            var nb = document.getElementById('v6RoutineNew');
+            if (nb) nb.addEventListener('click', function () { if (typeof openRoutineEditor === 'function') openRoutineEditor(); });
+            panel.querySelectorAll('[data-rid]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    if (typeof switchTab === 'function') switchTab('workout');
+                    if (typeof startRoutine === 'function') startRoutine(b.getAttribute('data-rid'));
+                    setTimeout(updateToday, 80);
+                });
+            });
+        } catch (e) {}
+    }
+    function decorateMaster() {
+        if (!isIos()) return;
+        try {
+            var L = logs();
+            document.querySelectorAll('#exerciseMasterList .exercise-row').forEach(function (row) {
+                if (row.querySelector('.v6-spark')) return;
+                var h = row.querySelector('h4'); if (!h) return;
+                row.querySelectorAll('.exercise-meta span').forEach(function (sp) { var t = sp.textContent; if (t.indexOf('成長曲線') >= 0 || t.indexOf('セット記録') >= 0 || t.trim() === '·') sp.classList.add('v6-meta-hide'); });
+                var name = h.textContent.trim(), series = [], pr = 0;
+                Object.keys(L).sort().forEach(function (d) {
+                    var best = 0;
+                    (L[d] || []).forEach(function (s) { if (s.exerciseName === name) { best = Math.max(best, Number(s.weight) || 0); pr = Math.max(pr, Number(s.weight) || 0); } });
+                    if (best) series.push(best);
+                });
+                series = series.slice(-6);
+                var spark = document.createElement('div'); spark.className = 'v6-only v6-spark';
+                if (series.length >= 2) {
+                    var mn = Math.min.apply(null, series), mx = Math.max.apply(null, series), rg = Math.max(1, mx - mn);
+                    var pts = series.map(function (v, i) { return (2 + i * (44 / (series.length - 1))).toFixed(1) + ',' + (17 - (v - mn) / rg * 14).toFixed(1); }).join(' ');
+                    spark.innerHTML = '<svg width="48" height="20" viewBox="0 0 48 20" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linejoin="round"/></svg>' +
+                        '<div><b>' + pr + 'kg</b><small>PR</small></div>';
+                } else if (pr) {
+                    spark.innerHTML = '<div><b>' + pr + 'kg</b><small>PR</small></div>';
+                } else {
+                    spark.innerHTML = '<div><b>—</b><small>記録なし</small></div>';
+                }
+                var fav = row.querySelector('.fav-btn');
+                if (fav) row.insertBefore(spark, fav); else row.appendChild(spark);
+            });
+        } catch (e) {}
+    }
+
+    /* ---------- 更新トリガ ---------- */
+    function updateAll() { updateToday(); updateHistory(); decorateMaster(); }
+    updateAll(); setTimeout(updateAll, 600); setTimeout(updateAll, 1800);
+    var setsList = document.getElementById('todaySetsList');
+    if (setsList) new MutationObserver(function () { setTimeout(updateAll, 30); }).observe(setsList, { childList: true, subtree: true });
+    var masterList = document.getElementById('exerciseMasterList');
+    if (masterList) new MutationObserver(function () { setTimeout(decorateMaster, 30); }).observe(masterList, { childList: true });
+    var wVal = document.getElementById('weightValue');
+    if (wVal) new MutationObserver(updateDiff).observe(wVal, { childList: true, characterData: true, subtree: true });
+    var sel = document.getElementById('exerciseSelect');
+    if (sel) sel.addEventListener('change', function () { setTimeout(updateToday, 40); });
+    if (typeof switchTab === 'function') {
+        var prevSwitch = switchTab;
+        switchTab = function () { var v = prevSwitch.apply(this, arguments); setTimeout(updateAll, 60); return v; };
+    }
+    new MutationObserver(function () {
+        if (!isIos()) {
+            ['searchMasterInput', 'masterCatScroll', 'exerciseMasterList'].forEach(function (id) {
+                var el = document.getElementById(id); if (!el) return;
+                (id === 'searchMasterInput' ? el.parentNode : el).style.display = '';
+            });
+            var cnt2 = document.getElementById('totalExCount'); if (cnt2 && cnt2.parentNode) cnt2.parentNode.style.display = '';
+            var panel2 = document.getElementById('v6Routines'); if (panel2) panel2.classList.remove('show');
+            var seg2 = document.getElementById('v6MasterSeg');
+            if (seg2) seg2.querySelectorAll('[data-seg]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-seg') === 'ex')); });
+        }
+        setTimeout(updateAll, 60);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    var selLogs = document.getElementById('selectedDateLogs');
+    if (selLogs) new MutationObserver(function () { setTimeout(updateHistory, 60); }).observe(selLogs, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
