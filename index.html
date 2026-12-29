@@ -8946,6 +8946,185 @@ html[data-theme="ios"] .v6-start .row{flex:0 0 auto;gap:6px}
 html[data-theme="ios"] .v6-start .main{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:12px;font-size:.92rem}
 html[data-theme="ios"] .v6-start .sub{white-space:nowrap;min-height:44px;padding:0 12px;border-radius:12px;font-size:.92rem}
 
+
+/* V6.3 audit loop R2 (2026-12-29): 占有面積・重複・空洞の削減 (iosのみ) */
+/* ヘッダー: 巨大な円ピル→控えめな小ボタン、日付は文字のみ */
+html[data-theme="ios"] header{padding:8px 16px!important;min-height:0!important;background:color-mix(in srgb,var(--bg-color,#F2F2F7) 92%,transparent)!important}
+html[data-theme="ios"] .header-right{gap:6px!important;align-items:center}
+html[data-theme="ios"] header .sound-test-btn{min-height:44px!important;height:44px;padding:0 12px!important;border-radius:12px!important;font-size:.82rem!important;font-weight:700}
+html[data-theme="ios"] .date-badge{background:transparent!important;padding:0 2px!important;font-size:.8rem!important;color:var(--ios-text-secondary)!important;font-variant-numeric:tabular-nums}
+/* ストリップ/キュー圧縮 */
+html[data-theme="ios"] .v6-strip{padding:8px 14px!important;margin-bottom:6px!important;border-radius:14px}
+html[data-theme="ios"] .v6-progress{margin-bottom:8px!important}
+html[data-theme="ios"] .v6-queue{padding-bottom:6px!important;gap:6px}
+html[data-theme="ios"] .v6-chip{padding:8px 13px;font-size:.88rem;max-width:62vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="ios"] .v6-rail{gap:6px;margin-bottom:6px!important}
+html[data-theme="ios"] .v6-pill{min-height:40px;padding:7px 12px;font-size:.9rem}
+/* 種目カード: 名前は1行、詳細/追加は小ボタン */
+html[data-theme="ios"] .bold-exercise{padding:10px 14px 12px!important;margin-bottom:10px!important}
+html[data-theme="ios"] .bold-exercise .picker-display{font-size:1.08rem!important;line-height:1.3!important;padding:10px 34px 10px 12px!important;min-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:12px!important}
+html[data-theme="ios"] .bold-exercise .action-icon-btn,html[data-theme="ios"] .bold-exercise button:not(.picker-display){min-height:44px!important;padding:0 12px!important;border-radius:12px!important;font-size:.85rem!important}
+html[data-theme="ios"] .sug-pill{min-height:40px!important;padding:6px 12px!important;font-size:.85rem!important}
+/* コンソール空洞削減: 目盛り廃止、高さ圧縮 */
+html[data-theme="ios"] .v6-dial{display:none!important}
+html[data-theme="ios"] .bold-weight,html[data-theme="ios"] .bold-reps{padding:12px 12px 10px!important;margin-bottom:10px!important}
+html[data-theme="ios"] .bold-weight .input-group,html[data-theme="ios"] .bold-reps .input-group{gap:2px!important}
+html[data-theme="ios"] .input-display{min-height:0!important;padding:2px 0!important}
+html[data-theme="ios"] .swipeb-hint{margin-top:2px!important;padding-top:2px!important}
+html[data-theme="ios"] .v6-diff{margin-top:2px;min-height:18px;font-size:.8rem}
+html[data-theme="ios"] .unit-toggle button{min-height:36px!important}
+/* 副次行: 休憩セレクトの巨大▼円を通常化 */
+html[data-theme="ios"] #timerCard,html[data-theme="ios"] #rpeToggleBtn,html[data-theme="ios"] #plateCalcBtn{min-height:44px!important;height:44px;border-radius:12px!important;font-size:.9rem!important}
+html[data-theme="ios"] #timerCard select{appearance:none;-webkit-appearance:none;background:transparent!important;border:0!important;min-height:44px;padding:0 22px 0 4px!important;font-size:.95rem!important;font-weight:700}
+html[data-theme="ios"] #timerCard{padding:0 6px 0 12px!important;display:flex;align-items:center}
+/* 記録済みセット行圧縮 */
+html[data-theme="ios"] #todaySetsCard{padding:14px!important}
+html[data-theme="ios"] .today-sets-list .set-item-card,html[data-theme="ios"] #todaySetsList>*{padding-top:8px!important;padding-bottom:8px!important}
+/* 最下部の黒い開始ボタン→副次ボタン化 */
+html[data-theme="ios"] #startSheetBtn{background:var(--ios-surface-1)!important;color:var(--ios-text-primary)!important;min-height:48px!important;border-radius:14px!important;font-size:.95rem!important;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;border:1px solid rgba(120,120,128,.18)!important}
+/* モーダル共通: 閉じる円を小さく、見出し圧縮 */
+html[data-theme="ios"] .modal-content{padding:14px 16px calc(16px + env(safe-area-inset-bottom))!important}
+html[data-theme="ios"] .modal-header{margin-bottom:10px!important}
+html[data-theme="ios"] .close-btn,html[data-theme="ios"] .close-modal{width:44px!important;height:44px!important;min-width:44px;border-radius:12px!important;font-size:1rem!important}
+/* ピッカー: カテゴリ円→ピル、行圧縮 */
+html[data-theme="ios"] .cat-btn{min-height:40px!important;padding:7px 14px!important;border-radius:999px!important;font-size:.9rem!important}
+html[data-theme="ios"] #exercisePickerList .exercise-row{min-height:52px!important;padding:10px 4px!important}
+/* 設定: テーマカード圧縮 */
+html[data-theme="ios"] .theme-opt{padding:12px 14px!important;margin-bottom:8px!important;border-radius:14px!important}
+html[data-theme="ios"] .theme-opt .tdesc{font-size:.82rem!important;line-height:1.45!important}
+/* 履歴: チャート空洞削減、要約圧縮 */
+html[data-theme="ios"] .v6-rhythm{padding:12px 14px!important;margin-bottom:10px!important}
+html[data-theme="ios"] .v6-chart{padding:12px 14px!important;margin-bottom:10px!important}
+html[data-theme="ios"] .v6-seg{margin-bottom:8px!important}
+html[data-theme="ios"] .v6-chart .sum{font-size:.88rem;line-height:1.5;margin-bottom:4px!important}
+html[data-theme="ios"] .v6-hbar{margin:5px 0!important}
+html[data-theme="ios"] .v6-hbar .track{height:12px}
+/* 種目行: 語中折れ防止、記録なし弱化、星は無彩色寄り */
+html[data-theme="ios"] .exercise-info h4{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="ios"] .exercise-row{padding:10px 14px!important;min-height:60px!important}
+html[data-theme="ios"] .v6-spark small{font-size:.65rem}
+html[data-theme="ios"] #tab-master .action-icon-btn.accent,html[data-theme="ios"] .search-row .action-icon-btn{background:rgba(120,120,128,.14)!important;color:var(--ios-text-primary)!important}
+/* ルーティンカード圧縮、列挙は2行まで */
+html[data-theme="ios"] .v6-routine{padding:11px 14px!important;margin-bottom:8px!important;border-radius:14px}
+html[data-theme="ios"] .v6-routine span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
+html[data-theme="ios"] .v6-routine button{min-height:44px;padding:0 14px;border-radius:12px}
+/* ルーティン編集: 種目名が読める2段組み(本番修正のモック反映) */
+html[data-theme="ios"] #routineModal .ri-name{flex:1 1 100%!important;width:100%!important;min-height:48px;font-size:1rem!important;text-overflow:ellipsis}
+html[data-theme="ios"] #routineModal .ri-sets,html[data-theme="ios"] #routineModal .ri-reps,html[data-theme="ios"] #routineModal .ri-rest{min-height:44px;text-align:center}
+/* AIメニュー: チェック標的拡大、名前折れ防止 */
+html[data-theme="ios"] #aiMenuModal input[type="checkbox"]{width:28px!important;height:28px!important;flex:0 0 auto}
+html[data-theme="ios"] #aiMenuModal label{min-height:48px}
+/* サマリー: 橙・青ピル弱化 */
+html[data-theme="ios"] #summaryModal .modal-content{line-height:1.55}
+@media (prefers-color-scheme:dark){
+ html[data-theme="ios"] #startSheetBtn{border-color:rgba(255,255,255,.14)!important}
+ html[data-theme="ios"] .record-skip-btn{color:#d1d1d6!important}
+}
+html[data-theme="ios"] .routine-item-row{display:flex!important;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(120,120,128,.08);border-radius:14px;padding:8px}
+html[data-theme="ios"] .routine-item-row .ri-sets,html[data-theme="ios"] .routine-item-row .ri-reps,html[data-theme="ios"] .routine-item-row .ri-rest{flex:1 1 0;min-width:0;width:auto!important}
+html[data-theme="ios"] .routine-item-row .action-icon-btn{min-width:44px;min-height:44px;border-radius:12px!important}
+/* --- Antigravity R1 追加 --- */
+html[data-theme="ios"] body{overflow-wrap:break-word}
+html[data-theme="ios"] .mock-check-fx{display:none!important}
+html[data-theme="ios"]:has(.modal.open) #toastMsg{opacity:0!important;pointer-events:none!important}
+html[data-theme="ios"] .modal .record-exec-btn{min-height:48px!important;padding:12px 16px!important;border-radius:14px!important;font-size:.95rem!important}
+html[data-theme="ios"] #plateModal :is(#plateBarA,#plateBarB){border-radius:12px!important;padding:0 14px;min-height:44px}
+html[data-theme="ios"] #plateModal :is(#plateBarA,#plateBarB)[aria-pressed="true"]{background:#1c1c1e!important;color:#fff!important}
+html[data-theme="ios"] .v6-same-ex{display:none!important}
+html[data-theme="ios"] .v6-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+html[data-theme="ios"] .v6-rail::-webkit-scrollbar{display:none}
+html[data-theme="ios"] .v6-pill{flex:0 0 auto;display:inline-flex;align-items:center}
+html[data-theme="ios"] #timerToggleBtn{background:transparent!important;color:var(--ios-text-secondary)!important;border-radius:8px!important;min-width:44px;min-height:44px}
+html[data-theme="ios"] .calendar-header .action-icon-btn{background:transparent!important;border-radius:8px!important;padding:0 8px!important;font-size:.85rem!important;color:var(--ios-text-secondary)!important;min-height:44px}
+html[data-theme="ios"] .calendar-header .action-icon-btn.accent{color:var(--ios-text-primary)!important;font-weight:700}
+html[data-theme="ios"] #selectedDateLogs .action-icon-btn{background:transparent!important;border-radius:8px!important;padding:0 8px!important;font-size:.8rem!important;min-height:44px}
+html[data-theme="ios"] #recoveryCard,html[data-theme="ios"] #catVolCard{padding:8px 16px!important}
+html[data-theme="ios"] :is(#recoveryCollapseBtn,#catVolCollapseBtn){background:transparent!important;color:var(--ios-text-secondary)!important;font-size:.82rem!important;padding:0 6px!important;min-height:44px;border-radius:8px!important}
+html[data-theme="ios"] .summary-banner-btn{color:var(--ios-text-primary)!important;min-height:48px}
+html[data-theme="ios"] #summaryCardContent p{margin:0!important;padding:7px 0;border-bottom:1px solid rgba(120,120,128,.18);line-height:1.5}
+html[data-theme="ios"] #summaryCardContent p:last-child{border-bottom:none}
+html[data-theme="ios"] .v6-routine-head{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 10px}
+html[data-theme="ios"] .v6-routine-head b{font-size:1.05rem}
+html[data-theme="ios"] .v6-routine-head button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#1c1c1e;color:#fff;font-weight:800;cursor:pointer}
+html[data-theme="ios"] #settingsModal .mock-note{background:transparent!important;border-left:2px solid rgba(120,120,128,.5);border-radius:0!important;padding:2px 0 2px 10px!important;margin:0 0 12px!important;font-size:.78rem!important;line-height:1.5!important;color:var(--ios-text-secondary)!important}
+html[data-theme="ios"] #startSheetBody .card{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:4px 0 14px!important;margin-bottom:12px!important;border-bottom:1px solid rgba(120,120,128,.18)!important}
+html[data-theme="ios"] #startSheetBody .card:last-child{border-bottom:none!important}
+html[data-theme="ios"] #recCollapseBtn,html[data-theme="ios"] #routineCollapseBtn{display:none!important}
+html[data-theme="ios"] #recommendBody .timer-btn{border-radius:12px!important;padding:8px 12px!important;min-height:44px;font-size:.88rem!important;white-space:normal;text-align:left}
+html[data-theme="ios"] #aiMenuModal .modal-content > p:not(.tb-ai-label){display:none!important}
+html[data-theme="ios"] #aiMenuModal .tb-ai-label{font-size:.8rem!important;padding:8px 10px!important;margin-bottom:8px!important;line-height:1.5}
+html[data-theme="ios"] #aiMenuBody .tb-ai-check{gap:4px!important;padding:6px 0!important}
+html[data-theme="ios"] #aiMenuBody .tb-ai-check > div{flex-direction:column!important;align-items:flex-start!important;gap:2px!important}
+html[data-theme="ios"] .tb-ai-check input[type="checkbox"]{-webkit-appearance:none;appearance:none;width:44px!important;height:44px!important;flex:0 0 44px;margin:0 0 0 -10px;background:transparent;border:none;position:relative;display:inline-flex;align-items:center;justify-content:center}
+html[data-theme="ios"] .tb-ai-check input[type="checkbox"]::before{content:"";width:22px;height:22px;border-radius:6px;border:1.5px solid rgba(120,120,128,.6)}
+html[data-theme="ios"] .tb-ai-check input[type="checkbox"]:checked::before{border-color:#0062CC;background:#0062CC}
+html[data-theme="ios"] .tb-ai-check input[type="checkbox"]:checked::after{content:"";position:absolute;width:6px;height:11px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+html[data-theme="ios"] .fav-btn{color:rgba(120,120,128,.35)!important}
+html[data-theme="ios"] .fav-btn.active{color:var(--ios-text-primary)!important}
+html[data-theme="ios"] #tab-master > div:has(#totalExCount){display:none!important}
+html[data-theme="ios"] .v6-chart .val:empty{display:none}
+html[data-theme="ios"] .v6-chart .val{min-height:0;font-size:.82rem;margin-top:4px}
+@media (prefers-color-scheme:dark){
+ html[data-theme="ios"] #plateModal :is(#plateBarA,#plateBarB)[aria-pressed="true"]{background:#f2f2f7!important;color:#1c1c1e!important}
+ html[data-theme="ios"] .v6-routine-head button{background:#f2f2f7;color:#1c1c1e}
+}
+/* V6.3 audit loop R3 */
+html[data-theme="ios"] header{background:var(--bg-color,#F2F2F7)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid rgba(120,120,128,.18)}
+html[data-theme="ios"] header .sound-test-btn{font-size:0!important;background:rgba(120,120,128,.14)!important;border-radius:12px!important;min-height:44px!important;padding:0 12px!important}
+html[data-theme="ios"] header .sound-test-btn::before{font-size:.85rem!important;font-weight:700}
+html[data-theme="ios"] #toastMsg{top:calc(64px + env(safe-area-inset-top))!important;bottom:auto!important;padding:9px 16px!important;font-size:.85rem!important;max-width:calc(100vw - 32px)}
+html[data-theme="ios"] body.has-floating-timer #toastMsg{top:calc(128px + env(safe-area-inset-top))!important}
+html[data-theme="ios"] .cat-btn{border-radius:12px!important;padding:0 14px!important;min-height:44px!important;height:44px;font-size:.9rem!important}
+html[data-theme="ios"] #exercisePickerList .exercise-row,html[data-theme="ios"] #exerciseMasterList .exercise-row{min-height:56px!important;padding:8px 12px!important}
+html[data-theme="ios"] .exercise-info h4{font-size:1rem!important;line-height:1.3!important}
+html[data-theme="ios"] #tab-master .add-ex-btn{background:rgba(120,120,128,.16)!important;color:var(--ios-text-primary)!important;border-radius:12px!important;min-height:44px!important;font-weight:700}
+html[data-theme="ios"] #routineList .routine-row .action-icon-btn.accent{background:#1c1c1e!important;color:#fff!important;border-radius:12px!important;padding:0 16px!important;min-height:44px!important}
+html[data-theme="ios"] #startSheetBody .action-icon-btn{border-radius:12px!important;min-height:44px!important;padding:0 14px!important}
+html[data-theme="ios"] .tb-ai-check input[type="checkbox"]{margin:0!important}
+html[data-theme="ios"] #summaryCardContent span[style*="var(--accent)"]{background:rgba(120,120,128,.16)!important;color:var(--ios-text-secondary)!important;font-weight:700}
+html[data-theme="ios"] #summaryCardContent p[style*="var(--gold)"]{color:var(--ios-text-secondary)!important}
+html[data-theme="ios"] #settingsModal .theme-opt{padding:10px 12px!important;margin-bottom:8px!important;border-radius:14px!important;gap:10px!important}
+html[data-theme="ios"] #settingsModal .theme-opt .dot{width:12px!important;height:12px!important}
+html[data-theme="ios"] #settingsModal .theme-opt .tname{font-size:.95rem!important}
+html[data-theme="ios"] #settingsModal .theme-opt .tdesc{font-size:.78rem!important;line-height:1.35!important;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+html[data-theme="ios"] #settingsModal .record-skip-btn{min-height:48px!important;padding:10px!important;margin-bottom:16px!important;border-radius:14px!important}
+html[data-theme="ios"] #selectedDateLogs > .card{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:8px 0 10px!important;margin-bottom:6px!important;border-bottom:1px solid rgba(120,120,128,.18)!important}
+html[data-theme="ios"] #selectedDateLogs > .card:last-child{border-bottom:none!important}
+html[data-theme="ios"] #selectedDateLogs > .card > div:last-child > div{background:transparent!important;border:none!important;border-radius:0!important;padding:4px 0!important;min-height:44px!important;box-shadow:none!important}
+html[data-theme="ios"] #recoveryCard,html[data-theme="ios"] #catVolCard{padding:6px 16px!important;margin-bottom:10px!important}
+html[data-theme="ios"] #recoveryCard > div:first-child,html[data-theme="ios"] #catVolCard > div:first-child{margin-bottom:0!important;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+html[data-theme="ios"] .sug-pill{font-size:.8rem!important;padding:6px 8px!important;white-space:nowrap}
+html[data-theme="ios"] .bold-reps{position:relative}
+html[data-theme="ios"] .bold-reps::after{content:"スワイプ / タップ入力";display:block;text-align:center;font-size:.8rem;color:var(--ios-text-secondary);margin-top:2px;padding-top:2px}
+html[data-theme="ios"] .v6-routine{padding:11px 14px!important;margin-bottom:8px!important}
+html[data-theme="ios"] .v6-routine button{min-height:48px!important;padding:0 16px!important;border-radius:12px!important}
+html[data-theme="ios"] .v6-routine .info span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-color-scheme:dark){
+ html[data-theme="ios"] #routineList .routine-row .action-icon-btn.accent{background:#f2f2f7!important;color:#1c1c1e!important}
+}
+/* V6.3 audit loop R4 */
+html[data-theme="ios"] header .sound-test-btn[title="設定"]::before{content:"設定"}
+html[data-theme="ios"]:has(.floating-timer-bar.active) #toastMsg{top:calc(132px + env(safe-area-inset-top))!important}
+html[data-theme="ios"] #suggestRow{gap:5px!important}
+html[data-theme="ios"] #suggestRow .sug-pill{font-size:.78rem!important;padding:6px 4px!important;min-height:40px!important}
+html[data-theme="ios"] #settingsModal .record-skip-btn{height:48px!important}
+html[data-theme="ios"] #exerciseMasterList .exercise-row{padding:7px 12px!important}
+html[data-theme="ios"] .exercise-meta{font-size:.8rem!important;margin-top:1px!important}
+html[data-theme="ios"] .bold-reps .v6-reps-hint{text-align:center;font-size:.8rem;color:var(--ios-text-secondary);margin-top:14px}
+html[data-theme="ios"] .floating-timer-bar .ft-btn{border-radius:12px!important;min-height:44px!important;padding:0 14px!important}
+/* V6.3 audit loop R5 */
+html[data-theme="ios"] #exercisePickerLabel{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block}
+html[data-theme="ios"] .bold-exercise .picker-display{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html[data-theme="ios"]:has(.floating-timer-bar.active) #toastMsg{top:calc(150px + env(safe-area-inset-top))!important}
+html[data-theme="ios"] .nav-bar{background:var(--ios-surface-1,#fff)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="ios"] .bold-reps{display:flex!important;flex-direction:column!important}
+html[data-theme="ios"] .bold-reps .v6-reps-hint{margin-top:auto!important;padding-top:10px}
+@media (prefers-color-scheme:dark){html[data-theme="ios"] .nav-bar{background:#1c1c1e!important}}
+
+html[data-theme="ios"] .bold-reps::after{display:none!important}
+
+html[data-theme="ios"] .unit-toggle button{min-height:44px!important;height:44px}
+html[data-theme="ios"] .fav-btn{min-width:44px!important;min-height:44px!important}
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -11031,11 +11210,12 @@ html[data-theme="ios"] .v6-start .sub{white-space:nowrap;min-height:44px;padding
                 }
                 var max = Math.max.apply(null, weeks.map(function (x) { return x.v; }).concat([1]));
                 var lastAvg = weeks.slice(4).reduce(function (a, x) { return a + x.v; }, 0) / 4;
-                sum = '今週の総負荷は <b>' + weeks[7].v.toLocaleString('ja-JP') + 'kg</b>（先週 ' + weeks[6].v.toLocaleString('ja-JP') + 'kg）。直近4週平均 ' + Math.round(lastAvg).toLocaleString('ja-JP') + 'kg。今週だけ黒く強調しています。';
-                body = '<svg viewBox="0 0 320 150" role="img" aria-label="週次総負荷の棒グラフ">' + weeks.map(function (x, i) {
-                    var h = Math.max(3, x.v / max * 104), x0 = 12 + i * 38;
-                    return '<rect class="v6-bar' + (i === 7 ? ' hot' : '') + '" tabindex="0" role="button" aria-label="' + x.label + ' ' + x.v.toLocaleString('ja-JP') + 'kg" data-val="' + x.label + ' ' + x.v.toLocaleString('ja-JP') + 'kg" x="' + x0 + '" y="' + (118 - h) + '" width="26" height="' + h + '" rx="5"/>' +
-                        '<text x="' + (x0 + 13) + '" y="136" text-anchor="middle" font-size="10">' + x.label + '</text>';
+                sum = '今週 <b>' + weeks[7].v.toLocaleString('ja-JP') + 'kg</b> · 先週 ' + weeks[6].v.toLocaleString('ja-JP') + 'kg · 4週平均 ' + Math.round(lastAvg).toLocaleString('ja-JP') + 'kg';
+                body = '<svg viewBox="0 0 320 132" role="img" aria-label="週次総負荷の棒グラフ">' + weeks.map(function (x, i) {
+                    var h = Math.max(3, x.v / max * 86), x0 = 12 + i * 38;
+                    return '<text x="' + (x0 + 13) + '" y="' + (96 - h) + '" text-anchor="middle" font-size="9" font-weight="' + (i === 7 ? '800' : '600') + '">' + (x.v >= 1000 ? (Math.round(x.v / 100) / 10) + 'k' : x.v) + '</text>' +
+                        '<rect class="v6-bar' + (i === 7 ? ' hot' : '') + '" tabindex="0" role="button" aria-label="' + x.label + ' ' + x.v.toLocaleString('ja-JP') + 'kg" data-val="' + x.label + ' ' + x.v.toLocaleString('ja-JP') + 'kg" x="' + x0 + '" y="' + (102 - h) + '" width="26" height="' + h + '" rx="5"/>' +
+                        '<text x="' + (x0 + 13) + '" y="120" text-anchor="middle" font-size="10">' + x.label + '</text>';
                 }).join('') + '</svg>';
             } else if (chartMode === 'e1rm') {
                 var counts = {};
@@ -11051,13 +11231,16 @@ html[data-theme="ios"] .v6-start .sub{white-space:nowrap;min-height:44px;padding
                 if (pts.length) {
                     var mn = Math.min.apply(null, pts.map(function (p) { return p.v; })), mx = Math.max.apply(null, pts.map(function (p) { return p.v; }));
                     var range = Math.max(1, mx - mn);
-                    var xy = pts.map(function (p, i) { return [20 + i * (280 / Math.max(1, pts.length - 1)), 112 - (p.v - mn) / range * 84]; });
-                    sum = '<b>' + esc(top) + '</b> の推定1RMは最新 <b>' + pts[pts.length - 1].v + 'kg</b>（最高 ' + mx + 'kg）。点をタップすると日付と値が出ます。';
-                    body = '<svg viewBox="0 0 320 150" role="img" aria-label="推定1RMの推移">' +
+                    var xy = pts.map(function (p, i) { return [34 + i * (268 / Math.max(1, pts.length - 1)), 100 - (p.v - mn) / range * 82]; });
+                    sum = '<b>' + esc(top) + '</b> 推定1RM 最新 <b>' + pts[pts.length - 1].v + 'kg</b> · 最高 ' + mx + 'kg';
+                    body = '<svg viewBox="0 0 320 132" role="img" aria-label="推定1RMの推移">' +
+                        '<text x="2" y="22" font-size="9">' + mx + '</text><text x="2" y="104" font-size="9">' + mn + '</text>' +
+                        '<line x1="26" y1="18" x2="312" y2="18" stroke="rgba(120,120,128,.25)" stroke-width="1"/><line x1="26" y1="100" x2="312" y2="100" stroke="rgba(120,120,128,.25)" stroke-width="1"/>' +
                         '<polyline points="' + xy.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="none" stroke="#8e8e93" stroke-width="2.5" stroke-linejoin="round"/>' +
                         xy.map(function (p, i) {
                             var isMax = pts[i].v === mx;
-                            return '<circle class="v6-pt' + (isMax ? ' max' : '') + '" tabindex="0" role="button" aria-label="' + esc(fmtDate(pts[i].d)) + ' ' + pts[i].v + 'kg" data-val="' + esc(fmtDate(pts[i].d)) + ' ' + pts[i].v + 'kg" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isMax ? 6 : 4.5) + '"/>';
+                            return '<circle class="v6-pt' + (isMax ? ' max' : '') + '" tabindex="0" role="button" aria-label="' + esc(fmtDate(pts[i].d)) + ' ' + pts[i].v + 'kg" data-val="' + esc(fmtDate(pts[i].d)) + ' ' + pts[i].v + 'kg" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (isMax ? 6 : 4.5) + '"/>' +
+                                '<text x="' + p[0].toFixed(1) + '" y="118" text-anchor="middle" font-size="9">' + esc(pts[i].d.slice(5).replace('-', '/')) + '</text>';
                         }).join('') + '</svg>';
                 } else { sum = '記録が増えると推移が出ます。'; }
             } else {
@@ -11070,7 +11253,7 @@ html[data-theme="ios"] .v6-start .sub{white-space:nowrap;min-height:44px;padding
                 var rows = Object.keys(byCat).map(function (c) { return { c: c, n: byCat[c] }; }).sort(function (a, b) { return b.n - a.n; });
                 var mx2 = rows.length ? rows[0].n : 1;
                 var least = rows.length ? rows[rows.length - 1] : null;
-                sum = '直近30日の部位別セット数。' + (least ? '一番少ないのは <b>' + esc(least.c) + ' ' + least.n + 'セット</b> です。' : '');
+                sum = '直近30日 · 最少は <b>' + (least ? esc(least.c) + ' ' + least.n + 'セット' : '—') + '</b>';
                 body = rows.length ? rows.map(function (r, i) {
                     return '<div class="v6-hbar' + (i === 0 ? ' max' : '') + '"><span>' + esc(r.c) + '</span><div class="track"><div class="fill" style="width:' + Math.round(r.n / mx2 * 100) + '%"></div></div><b>' + r.n + 'セット</b></div>';
                 }).join('') : '<p class="sum">直近30日の記録がありません。</p>';
@@ -11116,7 +11299,7 @@ html[data-theme="ios"] .v6-start .sub{white-space:nowrap;min-height:44px;padding
         var panel = document.getElementById('v6Routines'); if (!panel) return;
         try {
             var list = (typeof allRoutines === 'function') ? allRoutines() : [];
-            panel.innerHTML = '<div class="v6-routine"><div class="info"><b>ルーティンを管理</b><span>新規作成・編集・削除は今日タブの開始シートからもできます</span></div><button type="button" id="v6RoutineNew">＋ 新規</button></div>' + list.map(function (r) {
+            panel.innerHTML = '<div class="v6-routine-head"><b>ルーティン</b><button type="button" id="v6RoutineNew">＋ 新規</button></div>' + list.map(function (r) {
                 var items = r.items || r.exercises || [];
                 return '<div class="v6-routine"><div class="info"><b>' + esc(r.name) + '</b><span>' + items.length + '種目' +
                     (items.length ? ' · ' + esc(items.slice(0, 3).map(function (i) { return i.name || i.exerciseName || ''; }).join(' / ')) : '') + '</span></div>' +
@@ -11148,16 +11331,15 @@ html[data-theme="ios"] .v6-start .sub{white-space:nowrap;min-height:44px;padding
                     if (best) series.push(best);
                 });
                 series = series.slice(-6);
+                if (!pr) return;
                 var spark = document.createElement('div'); spark.className = 'v6-only v6-spark';
                 if (series.length >= 2) {
                     var mn = Math.min.apply(null, series), mx = Math.max.apply(null, series), rg = Math.max(1, mx - mn);
-                    var pts = series.map(function (v, i) { return (2 + i * (44 / (series.length - 1))).toFixed(1) + ',' + (17 - (v - mn) / rg * 14).toFixed(1); }).join(' ');
-                    spark.innerHTML = '<svg width="48" height="20" viewBox="0 0 48 20" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linejoin="round"/></svg>' +
+                    var pts = series.map(function (v, i) { return (2 + i * (32 / (series.length - 1))).toFixed(1) + ',' + (17 - (v - mn) / rg * 14).toFixed(1); }).join(' ');
+                    spark.innerHTML = '<svg width="36" height="20" viewBox="0 0 36 20" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="#8e8e93" stroke-width="2" stroke-linejoin="round"/></svg>' +
                         '<div><b>' + pr + 'kg</b><small>PR</small></div>';
                 } else if (pr) {
                     spark.innerHTML = '<div><b>' + pr + 'kg</b><small>PR</small></div>';
-                } else {
-                    spark.innerHTML = '<div><b>—</b><small>記録なし</small></div>';
                 }
                 var fav = row.querySelector('.fav-btn');
                 if (fav) row.insertBefore(spark, fav); else row.appendChild(spark);
@@ -11205,6 +11387,40 @@ html[data-theme="ios"] .v6-start .sub{white-space:nowrap;min-height:44px;padding
   var r=dock.getBoundingClientRect();toast.style.bottom=Math.max(96,Math.round(window.innerHeight-r.top+8))+'px';}
  new MutationObserver(place).observe(toast,{attributes:true,attributeFilter:['class']});
  window.addEventListener('scroll',function(){if(toast.classList.contains('show'))place();},{passive:true});
+})();
+
+/* V6.3 audit loop: プレート選択状態 / モーダル時のトースト消去 / 同種目名繰り返し抑制 */
+(function(){
+ function ios(){return document.documentElement.getAttribute('data-theme')==='ios';}
+ function plateState(which){
+   var a=document.getElementById('plateBarA'),b=document.getElementById('plateBarB');
+   if(a)a.setAttribute('aria-pressed',String(which!=='b'));
+   if(b)b.setAttribute('aria-pressed',String(which==='b'));
+ }
+ if(typeof openPlateCalc==='function'){var _o=openPlateCalc;openPlateCalc=function(){var v=_o.apply(this,arguments);plateState('a');return v;};}
+ if(typeof setPlateBar==='function'){var _s=setPlateBar;setPlateBar=function(w){var v=_s.apply(this,arguments);plateState(w);return v;};}
+ var toast=document.getElementById('toastMsg');
+ if(toast){
+   new MutationObserver(function(){
+     if(ios()&&toast.classList.contains('show')&&document.querySelector('.modal.open'))toast.classList.remove('show');
+   }).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+ }
+ function sameEx(){
+   if(!ios())return;
+   var prev='';
+   document.querySelectorAll('#todaySetsList .set-item-card').forEach(function(card){
+     var nameEl=card.querySelector('.set-item-info > div:first-child');
+     if(!nameEl)return;
+     var n=nameEl.textContent.trim();
+     var hide=n===prev; if(nameEl.classList.contains('v6-same-ex')!==hide)nameEl.classList.toggle('v6-same-ex',hide);
+     prev=n;
+   });
+   var rail=document.getElementById('v6Rail'); if(rail)rail.scrollLeft=rail.scrollWidth;
+ }
+ var list=document.getElementById('todaySetsList');
+ if(list)new MutationObserver(function(){setTimeout(sameEx,40);}).observe(list,{childList:true,subtree:true});
+ var rc=document.querySelector('.bold-reps'); if(rc&&!rc.querySelector('.v6-reps-hint')){var h=document.createElement('div');h.className='v6-only v6-reps-hint';h.textContent='スワイプ / タップ入力';rc.appendChild(h);}
+ setTimeout(sameEx,800);
 })();
 </script>
 </body>
