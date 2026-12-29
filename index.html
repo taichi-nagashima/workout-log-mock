@@ -8935,6 +8935,17 @@ html[data-theme="ios"] #tab-workout :is(button,input,select,textarea,a){scroll-m
 html[data-theme="ios"] .record-action-row .record-skip-btn .skip-sub{font-size:.6875rem}
 @media (prefers-contrast:more){html[data-theme="ios"] .record-action-row{background:var(--ios-surface-1);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--ios-border-ctrl,#3A3A3C)}}
 @media (prefers-color-scheme:dark){html[data-theme="ios"] .record-action-row{box-shadow:0 6px 20px rgba(0,0,0,.4)}}
+/* V6.2 compact start (2026-12-29): 開始推薦は脇役。旧199-222px→約60pxの1行ストリップ */
+html[data-theme="ios"] .v6-start{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:16px;margin-bottom:10px}
+html[data-theme="ios"] .v6-start .txt{flex:1 1 auto;min-width:130px}
+html[data-theme="ios"] .v6-start .k{display:block;font-size:.6875rem;line-height:1.3}
+html[data-theme="ios"] .v6-start .ttl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+html[data-theme="ios"] .v6-start .ttl b{font-size:1rem;letter-spacing:-.01em}
+html[data-theme="ios"] .v6-start .why{margin-left:7px;color:var(--ios-text-secondary,#6e6e73);font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+html[data-theme="ios"] .v6-start .row{flex:0 0 auto;gap:6px}
+html[data-theme="ios"] .v6-start .main{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:12px;font-size:.92rem}
+html[data-theme="ios"] .v6-start .sub{white-space:nowrap;min-height:44px;padding:0 12px;border-radius:12px;font-size:.92rem}
+
     </style>
     <script id="mock-layer-js">
 /* ============================================================
@@ -10833,7 +10844,7 @@ html[data-theme="ios"] .record-action-row .record-skip-btn .skip-sub{font-size:.
     strip.id = 'v6Strip'; strip.className = 'v6-only v6-strip'; strip.setAttribute('aria-label', '今日のサマリー');
     var prog = document.createElement('div'); prog.className = 'v6-only v6-progress'; prog.setAttribute('role', 'progressbar'); prog.setAttribute('aria-label', '今週の目標達成率'); prog.setAttribute('aria-valuemin', '0'); prog.setAttribute('aria-valuemax', '100'); prog.innerHTML = '<i id="v6ProgFill"></i>';
     var queue = document.createElement('div'); queue.id = 'v6Queue'; queue.className = 'v6-only v6-queue'; queue.setAttribute('aria-label', '今日の種目キュー');
-    var start = document.createElement('section'); start.id = 'v6Start'; start.className = 'v6-only v6-start';
+    var start = document.createElement('section'); start.id = 'v6Start'; start.className = 'v6-only v6-start'; start.setAttribute('aria-label', '今日のおすすめ');
     var rail = document.createElement('div'); rail.id = 'v6Rail'; rail.className = 'v6-only v6-rail'; rail.setAttribute('aria-label', 'セット進捗');
     var hero = document.getElementById('boldHero');
     var anchor = hero ? hero.nextSibling : tab.firstChild;
@@ -10912,10 +10923,10 @@ html[data-theme="ios"] .record-action-row .record-skip-btn .skip-sub{font-size:.
             if (today.length === 0) {
                 var rec = recommend();
                 start.style.display = '';
-                start.innerHTML = '<div class="k">今日のおすすめ</div>' +
-                    '<h2>' + esc(rec.cat) + 'の日</h2>' +
-                    '<p>前回の' + esc(rec.cat) + 'から' + (rec.days >= 99 ? 'しばらく' : rec.days + '日') + '経過しています。回復が進んだ部位から始めると、重量が伸びやすくなります。</p>' +
-                    '<div class="row"><button type="button" class="main" id="v6StartMain">メニューを見て開始</button>' +
+                /* V6.2: おすすめは開始時だけの脇役。1行ストリップに圧縮し、メインは記録コンソール */
+                start.innerHTML = '<div class="txt"><span class="k">今日のおすすめ</span>' +
+                    '<span class="ttl"><b>' + esc(rec.cat) + 'の日</b><span class="why">' + (rec.days >= 99 ? 'しばらくぶり' : '前回から' + rec.days + '日') + '</span></span></div>' +
+                    '<div class="row"><button type="button" class="main" id="v6StartMain" aria-label="メニューを見て開始">メニュー</button>' +
                     '<button type="button" class="sub" id="v6StartAi">AI提案</button></div>';
                 var m = document.getElementById('v6StartMain'), a = document.getElementById('v6StartAi');
                 if (m) m.addEventListener('click', function () { if (typeof openStartSheet === 'function') openStartSheet(); });
